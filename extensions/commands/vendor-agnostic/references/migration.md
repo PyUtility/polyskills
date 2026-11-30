@@ -164,7 +164,7 @@ govern every record this command writes or moves. What follows is the part a mig
     routing row in `AGENTS.md` names that directory, and the report explains the old-location warning of the check.
   * **Naming.** One file per decision, named `XXXX-imperative-title.md`: a four-digit sequence number, then the title
     in lowercase kebab-case, starting with its verb. "Use PostgreSQL for Sessions" becomes
-    `0003-use-postgresql-for-sessions.md`, and `ADR Title` and the `#` heading read `Use PostgreSQL for Sessions`.
+    `0003-use-postgresql-for-sessions.md`, and `File Title` and the `#` heading read `Use PostgreSQL for Sessions`.
   * **Numbers.** A record that already carries a number keeps it. Decisions without one take the next free numbers in
     the order they were accepted, oldest first. A record is never deleted. A missing one is a question for the user,
     and the default is to renumber the records after the gap and update every link to them, as `make-adr` does.

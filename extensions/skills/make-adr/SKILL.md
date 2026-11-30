@@ -243,7 +243,7 @@ Rules for every round:
     update every link to them: the index, the `ADR-XXXX` references and links in other records, and every other file
     in the repository that names them. Say that commits and issues outside the repository keep the old numbers.
   * **Title**: a short imperative phrase in Title Case that names the choice, not the problem: "Use PostgreSQL for
-    Session Storage", not "Session Storage Discussion". The same text goes in `ADR Title` and in the `#` heading. An
+    Session Storage", not "Session Storage Discussion". The same text goes in `File Title` and in the `#` heading. An
     addition never changes the title or the file name.
   * **Slug**: the title in lowercase kebab-case, ASCII only, without punctuation, starting with the verb:
     `0007-use-postgresql-for-session-storage.md`. Keep it under about 50 characters by dropping filler words.

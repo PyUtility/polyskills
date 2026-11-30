@@ -19,7 +19,7 @@ Additional Change**).
 
 | Field | Value |
 | :---: | --- |
-| `ADR Title` | The imperative title, the same text as the `#` heading |
+| `File Title` | The imperative title, the same text as the `#` heading |
 | `ADR Status` | `PROPOSED` or `ACCEPTED`, as set at the confirmation |
 | `Created On` | `YYYY-MM-DD (Author Name)`: the date the record was first created, from the system clock, and the name from `git config user.name`. Ask for the name when git has none, and never write an email address. It never changes, because every addition carries its own date |
 | `Document Tag(s)` | Two to five lowercase kebab-case tags, comma-separated, for the areas, technologies, and qualities the decision touches. Reuse the tags in the index before adding a new one: a coding assistant finds records by them |
@@ -93,7 +93,7 @@ the record stays word for word: the addition only adds lines.
      Decision Outcome belong to the first decision: the choice and the options of an addition stay in its entry. When
      a line belongs to an optional section the record left out, add that section in its template place.
   3. **Update the frontmatter.** Add the new tags to `Document Tag(s)` and the new links and sources to
-     `Related Link(s)`. `ADR Title`, `ADR Status`, and `Created On` stay as they are.
+     `Related Link(s)`. `File Title`, `ADR Status`, and `Created On` stay as they are.
   4. **Update the index row** when the tags changed.
 
 An addition that still needs the approval of others starts `YYYY-MM-DD (Proposed):`; drop the marker once it is
@@ -115,7 +115,7 @@ layout and is never reformatted unasked.
 ## Checks Before Saving
 
   - [ ] The file is `<number>-<slug>.md` in the decisions directory, and the slug matches the title.
-  - [ ] The frontmatter parses as YAML, and `ADR Title` matches the `#` heading.
+  - [ ] The frontmatter parses as YAML, and `File Title` matches the `#` heading.
   - [ ] No template text is left: every `[` outside code opens a Markdown link, no line is a bare `{` or `}`, and no
     line starts with `*(`.
   - [ ] Each ✅ and ❌ names a driver, and the outcome names one of the considered options.
