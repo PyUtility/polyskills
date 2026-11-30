@@ -19,7 +19,7 @@ here is built. The files are Markdown, templates, and a few scripts, read by Cla
 | `extensions/skills.md` | `extensions/skills/` | Adding, changing, or registering a skill |
 | `extensions/agents.md` | `extensions/agents/` | Changing the Python or SQL agent suites |
 | `extensions/commands.md` | `extensions/commands/` | Changing `/vendor-agnostic`, or adding a command |
-| `extensions/hooks.md` | `extensions/hooks/` | Changing the Better Comments hook, or adding a hook |
+| `extensions/hooks.md` | `extensions/hooks/` | Changing a hook, or adding one |
 
 </div>
 

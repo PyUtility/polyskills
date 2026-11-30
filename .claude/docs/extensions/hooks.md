@@ -6,11 +6,19 @@
 
 <div align = "justify">
 
-`extensions/hooks/<Tool> (<Kind of Tool>)/` holds one hook per tool it serves. The only hook today is
-`Better Comments (VS Code Extension)/`, two scripts that keep the comment tags of the `code-modification-rule` skill in
-sync between the VS Code settings and this repository. Read this before changing it or adding a hook.
+`extensions/hooks/<Tool> (<Kind of Tool>)/` holds one hook per folder. There are two, and they share nothing. Read this
+before changing either or adding a hook.
 
-## How It Works
+<div align = "center">
+
+| Hook | Runs | Language | Does |
+| :---: | :---: | :---: | --- |
+| `Better Comments (VS Code Extension)/` | On demand | Python | Syncs the comment tags of `code-modification-rule` between the VS Code settings and this repository |
+| `Tasks Checker (Claude Code Hook)/` | Claude Code `Stop` | POSIX sh | Asks Claude to tick the tasks a turn completed in a Markdown checklist |
+
+</div>
+
+## Better Comments
 
   * `pull.py` brings the tags of `settings.json.template` into the VS Code settings, and `push.py` proposes the tags
     added locally as a pull request, much like `git pull` and `git push`. The template is the source of truth.
@@ -19,20 +27,35 @@ sync between the VS Code settings and this repository. Read this before changing
     Linux. They need Python 3.9 or later and a git client on the `PATH`, and `push.py` creates the pull request itself
     when a signed-in GitHub CLI (`gh`) is present.
 
+## Tasks Checker
+
+  * `tasks-checker.sh` reads the checklist from `$TASKS_CHECKER_FILE`, `docs/tasks.md`, or `tasks.md`, and counts the
+    lines that start with `- [ ]`. It never edits the checklist: Claude judges what is done and ticks it.
+  * It asks only when the work outside the checklist changed since the last check and the checklist did not. The
+    fingerprint lives in `<git dir>/tasks-checker`, and `stop_hook_active` keeps it from looping.
+  * It needs only git and a POSIX shell, and exits `0` on every error. The plugin does not register it: a project copies
+    the script into `.claude/hooks/` and merges `settings.json.template`.
+  * It knows nothing of the commands or skills of this library, and none of them depends on it. Keep it that way.
+
 ## Commands
 
 ```shell
 $ cd "extensions/hooks/Better Comments (VS Code Extension)"
 $ python -m unittest discover -s tests -t .
+
+$ cd "extensions/hooks/Tasks Checker (Claude Code Hook)"
+$ sh tests/test.sh
 ```
 
-On 2026-11-26 the suite ran 54 tests in about a minute.
+On 2026-11-26 the Better Comments suite ran 54 tests in about a minute. On 2026-11-30 the Tasks Checker suite passed 19
+of 19 in Git Bash and in WSL with dash.
 
 ## Pitfalls And Limits
 
-  * The folder name holds spaces and parentheses, so quote it in every command.
-  * CI runs neither these tests nor flake8 on this folder, because `.flake8` excludes `extensions/`. Run both by hand.
-  * A new hook needs a folder named after its tool, a `README.md` that says when it runs and how to call it, a badge in
-    `extensions/hooks/README.md`, and the `HOOKS` count badge of the root `README.md`.
+  * The folder names hold spaces and parentheses, so quote them in every command.
+  * CI runs neither suite, nor flake8 on these folders, because `.flake8` excludes `extensions/`. Run them by hand.
+  * `.gitattributes` keeps `*.sh` on LF line endings. A script checked out with CRLF fails in `sh`.
+  * A new hook needs a folder named after its tool, a `README.md` that says when it runs and how to call it, a badge and
+    a row in `extensions/hooks/README.md`, and the `HOOKS` count badge of the root `README.md`.
 
 </div>

@@ -88,7 +88,7 @@ docs/
     PRODUCT.md                   domain logic, user flows, product requirements
     decisions/                   README.md and one XXXX-imperative-title.md per decision
     <component>.md, <group>/     one page per component, mirroring the code
-    gaps-and-risks.md, tasks/    only when there is something to hold
+    gaps-and-risks.md, tasks.md  only when there is something to hold
 ```
 
 Create a folder only when it holds a file. `.agents/agents/` and `.agents/skills/` always exist, with a `.gitkeep` while
@@ -257,7 +257,7 @@ Keep it short, in this order:
 | [`resources/CLAUDE.md.template`](resources/CLAUDE.md.template), [`GEMINI.md.template`](resources/GEMINI.md.template), [`copilot-instructions.md.template`](resources/copilot-instructions.md.template) | The entry points |
 | [`resources/SKILL.md.template`](resources/SKILL.md.template), [`agent.md.template`](resources/agent.md.template) | A shared skill, a shared agent |
 | [`resources/pointer-skill.md.template`](resources/pointer-skill.md.template), [`pointer-agent.md.template`](resources/pointer-agent.md.template) | The Claude Code pointers |
-| [`resources/docs/`](resources/docs/) | The pages: `README`, `ARCHITECTURE`, `PRODUCT`, a component page, gaps and risks, decisions (copies of the `make-adr` templates), tasks |
+| [`resources/docs/`](resources/docs/) | The pages: `README`, `ARCHITECTURE`, `PRODUCT`, a component page, gaps and risks, decisions (copies of the `make-adr` templates), the task checklist |
 | [`references/migration.md`](references/migration.md) | Inventory, the map, where content goes, re-pointing, deleting |
 | [`references/vendors.md`](references/vendors.md) | What each vendor reads, shared frontmatter, native agent files |
 | [`references/links.md`](references/links.md) | Pointer files, symlinks, and why junctions are banned |

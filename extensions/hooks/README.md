@@ -3,6 +3,7 @@
 # AI Hooks Extensions
 
 [![Better Comments](https://img.shields.io/badge/Better-%20Comments-007ACC?style=plastic&logo=visualstudiocode)](Better%20Comments%20%28VS%20Code%20Extension%29/README.md)
+[![Tasks Checker](https://img.shields.io/badge/Tasks-%20Checker-D97757?style=plastic&logo=anthropic)](Tasks%20Checker%20%28Claude%20Code%20Hook%29/README.md)
 
 </div>
 
@@ -19,6 +20,7 @@ with a `README.md` that documents when the hook runs, how to register or call it
 | Hook | Tool | Runs | Purpose |
 | :---: | :---: | :---: | --- |
 | [Better Comments](Better%20Comments%20%28VS%20Code%20Extension%29/README.md) | VS Code extension | On demand | Syncs the comment tags of the `code-modification-rule` skill with the VS Code settings |
+| [Tasks Checker](Tasks%20Checker%20%28Claude%20Code%20Hook%29/README.md) | Claude Code | On `Stop` | Asks Claude to tick the tasks a turn completed in a Markdown checklist |
 
 </div>
 

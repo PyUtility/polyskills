@@ -14,6 +14,7 @@ read ONLY the specific target file(s) required for the active task.
   * {The contract every change keeps, in one line, with the page that explains it}.
   * Fix and improve only what exists. Record what is missing in `docs/gaps-and-risks.md` and ask before acting.
   * Each fact lives in one file. Change it there, and update the page a change affects as its last step.
+  * When a change completes a task in `docs/tasks.md`, tick it there with the date, in the same change.
   * Edit shared skills and agents only under `.agents/`; the files in vendor folders only point at them.
 
 ## Shared Agents And Skills Registry
@@ -53,4 +54,4 @@ Read the row that matches the task, never a whole directory.
 | Product scope, domain rules, user flows | `docs/PRODUCT.md` |
 | Why something is the way it is | `docs/decisions/README.md`, then the matching record |
 | Known gaps, open questions, risks | `docs/gaps-and-risks.md` |
-| Open tasks | `docs/tasks/README.md` |
+| Open and completed tasks | `docs/tasks.md` |

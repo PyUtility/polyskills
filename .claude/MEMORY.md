@@ -11,6 +11,8 @@ checkout path. `CLAUDE.md` imports it, so it loads on every request: keep it sho
     owner often approves a subset and holds the rest, so implement only what was approved and name what still waits.
   * When a rule change touches what a template holds, update the template in the same change, unasked. The owner had
     to ask for this more than once.
+  * A hook and a command stay independent: neither names, links, nor needs the other. Asked on 2026-11-30 for the
+    Tasks Checker hook and `/vendor-agnostic`.
 
 ## Environment
 

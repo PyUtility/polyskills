@@ -6,8 +6,8 @@
 
 <div align = "justify">
 
-The package tests live in `polyskills/tests/` and run with `unittest`. The Better Comments hook has a suite of its own,
-covered in `extensions/hooks.md`. Read this before adding a test, changing a workflow, or running the live tests.
+The package tests live in `polyskills/tests/` and run with `unittest`. Each hook has a suite of its own, covered in
+`extensions/hooks.md`. Read this before adding a test, changing a workflow, or running the live tests.
 
 ## Commands
 

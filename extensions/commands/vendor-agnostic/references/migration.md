@@ -79,7 +79,7 @@ that git ignores and that therefore stay untouched. Then wait.
 | Detail about one component | `docs/<component>.md`, in folders that mirror the code |
 | A decision with its reason | `docs/decisions/XXXX-imperative-title.md` |
 | A known gap, risk, open question, or wrong code comment | `docs/gaps-and-risks.md` |
-| A task with its done criteria | `docs/tasks/<task>.md` |
+| A task with its done criteria | `docs/tasks.md`, under the date it was opened |
 | A repeatable workflow | `.agents/skills/<name>/SKILL.md` |
 | A role with a mandate | `.agents/agents/<role>.md` |
 | Anything only one vendor can use | That vendor's folder or entry point |
@@ -88,7 +88,7 @@ that git ignores and that therefore stay untouched. Then wait.
 </div>
 
 A page that would hold fewer than about 20 lines of prose is folded into the page above it. One past 200 lines is split
-along its parts. `docs/gaps-and-risks.md` and `docs/tasks/` exist only when there is something to put in them. In a
+along its parts. `docs/gaps-and-risks.md` and `docs/tasks.md` exist only when there is something to put in them. In a
 public repository, and where `docs/` is published, a security weakness goes into the report and never into a page.
 
 ## Splitting An Always-Loaded File
