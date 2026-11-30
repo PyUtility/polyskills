@@ -84,10 +84,11 @@ README.md                        for end users; stays at the root
 .github/copilot-instructions.md  entry point: names AGENTS.md
 docs/
     README.md                    setup, local development, repository overview, the agent files
-    ARCHITECTURE.md              system design, tech stack, data flow, boundaries
+    ARCHITECTURE.md              system design, tech stack, components, data flow, boundaries
     PRODUCT.md                   domain logic, user flows, product requirements
     decisions/                   README.md and one XXXX-imperative-title.md per decision
-    <component>.md, <group>/     one page per component, mirroring the code
+    components/                  JavaScript or TypeScript only: one page per component, mirroring the code
+    <topic>.md                   a part split out of a page past 200 lines
     gaps-and-risks.md, tasks.md  only when there is something to hold
 ```
 
@@ -144,7 +145,8 @@ Copilot CLI, which defeats the rule.
 
 ## Modes
 
-The mode follows from the repository. State it before the map.
+The mode follows from the repository. State it before the map, and say whether the repository gets `docs/components/`
+(see [migration](references/migration.md)).
 
 <div align = "center">
 
@@ -152,7 +154,7 @@ The mode follows from the repository. State it before the map.
 | :---: | --- | --- |
 | Create | No instruction file exists | Survey the code and the READMEs, and write the layout |
 | Migrate | Instruction files or scattered documents exist, and `AGENTS.md` does not route | The full workflow |
-| Refresh | `AGENTS.md` already routes into `docs/` | Run the check, show what would change, and after approval fix what drifted and wire the vendors that were named. Nothing is restructured. |
+| Refresh | `AGENTS.md` already routes into `docs/` | Run the check, show what would change, and after approval fix what drifted and wire the vendors that were named. Nothing is restructured, except the component pages of an earlier run (see [migration](references/migration.md)). |
 
 </div>
 
@@ -193,7 +195,9 @@ location. Then stop and wait. Continue only with what the user approved.
 Work one destination file at a time, and tick its rows off in the map.
 
   1. Architecture, tech stack, and boundaries go to `docs/ARCHITECTURE.md`; product rules and domain logic to
-     `docs/PRODUCT.md`; onboarding, environment, and local commands to `docs/README.md`; component detail to its page.
+     `docs/PRODUCT.md`; onboarding, environment, and local commands to `docs/README.md`. Component detail goes to its
+     page under `docs/components/` when the repository has that folder, and to the Components section of
+     `docs/ARCHITECTURE.md` when it does not.
   2. Historical decisions become records in the format of the `make-adr` skill, `XXXX-imperative-title.md`, numbered
      in the order they were accepted, with that date in `Created On`; when the text has none, take it from `git log`
      and say so in the record. A decision that only adds to an existing record joins it as a dated additional change
@@ -257,7 +261,8 @@ Keep it short, in this order:
 | [`resources/CLAUDE.md.template`](resources/CLAUDE.md.template), [`GEMINI.md.template`](resources/GEMINI.md.template), [`copilot-instructions.md.template`](resources/copilot-instructions.md.template) | The entry points |
 | [`resources/SKILL.md.template`](resources/SKILL.md.template), [`agent.md.template`](resources/agent.md.template) | A shared skill, a shared agent |
 | [`resources/pointer-skill.md.template`](resources/pointer-skill.md.template), [`pointer-agent.md.template`](resources/pointer-agent.md.template) | The Claude Code pointers |
-| [`resources/docs/`](resources/docs/) | The pages: `README`, `ARCHITECTURE`, `PRODUCT`, a component page, gaps and risks, decisions (copies of the `make-adr` templates), the task checklist |
+| [`resources/docs/`](resources/docs/) | The pages: `README`, `ARCHITECTURE`, `PRODUCT`, gaps and risks, decisions (copies of the `make-adr` templates), the task checklist |
+| [`resources/docs/components/page.md.template`](resources/docs/components/page.md.template) | One page per component, only in a repository whose code is mostly JavaScript or TypeScript |
 | [`references/migration.md`](references/migration.md) | Inventory, the map, where content goes, re-pointing, deleting |
 | [`references/vendors.md`](references/vendors.md) | What each vendor reads, shared frontmatter, native agent files |
 | [`references/links.md`](references/links.md) | Pointer files, symlinks, and why junctions are banned |
@@ -296,6 +301,7 @@ instruction block, and a note in italics under each optional section.
   - [ ] Is every entry point under 15 lines, with a hand-over its vendor really loads?
   - [ ] Does `AGENTS.md` hold at most ten guardrails, the registry, the routing table, and the "DO NOT read" sentence?
   - [ ] Does every fact stand in one file, with every old copy gone?
+  - [ ] Does `docs/components/` exist only where the code is mostly JavaScript or TypeScript?
   - [ ] Do shared skills and agents carry only shared frontmatter, with every old limit kept in a vendor file?
   - [ ] Do the vendor folders point at `.agents/` in a way that works on every machine the repository is cloned to?
   - [ ] Did every hook, workflow, ignore file, and manifest that named an old path get the new one?

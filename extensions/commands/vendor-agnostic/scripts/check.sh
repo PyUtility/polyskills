@@ -241,6 +241,29 @@ check_pages() {
         [ -n "$reached" ] || warn "$page is reachable neither from AGENTS.md nor from a docs index"
     done
 
+    # component pages belong to a repository whose code is mostly
+    # JavaScript or TypeScript; vendored and built code does not count
+    if printf '%s\n' "$FILES" | grep -q '^docs/components/'; then
+        sources=$(printf '%s\n' "$FILES" | grep -vE '(^|/)(vendor|dist|build|node_modules)/|\.min\.js$')
+        script=$(printf '%s\n' "$sources" | grep -cE '\.(js|jsx|mjs|cjs|ts|tsx)$')
+        other=$(printf '%s\n' "$sources" |
+            grep -cE '\.(py|go|rs|java|kt|kts|scala|rb|php|cs|fs|c|cc|cpp|cxx|h|hpp|m|mm|swift|dart|ex|exs|erl|hs|lua|pl|r|jl)$')
+        if ! printf '%s\n' "$sources" | grep -qE '(^|/)package\.json$'; then
+            warn "docs/components/ exists, but git tracks no package.json; component pages are for a JavaScript or TypeScript repository"
+        elif [ "$script" -le "$other" ]; then
+            warn "docs/components/ exists, but only $script of $((script + other)) source files are JavaScript or TypeScript; fold the pages into docs/ARCHITECTURE.md"
+        fi
+    fi
+
+    # earlier versions of the command wrote component pages straight into
+    # docs/; the component template is the only one with this heading
+    printf '%s\n' "$FILES" | grep -E '^docs/.*\.md$' | grep -vE '^docs/(components|archive|decisions)/' |
+        while IFS= read -r page; do
+            [ -f "$page" ] || continue
+            grep -q '^## Pitfalls And Limits' "$page" &&
+                warn "$page looks like a component page; move it into docs/components/, or fold it into docs/ARCHITECTURE.md"
+        done
+
     # a record is XXXX-imperative-title.md; renaming one needs the user's approval
     printf '%s\n' "$FILES" | grep -E '^docs/decisions/[^/]+\.md$' | while IFS= read -r page; do
         case "${page##*/}" in
@@ -624,23 +647,42 @@ check_placeholders() {
         grep -E '^(AGENTS|SKILLS|CLAUDE|GEMINI)\.md$|^\.github/copilot-instructions\.md$|^docs/.*\.md$|(^|/)\.agents/(skills/[^/]+/SKILL|agents/[^/]+)\.md$' |
         while IFS= read -r file; do
             [ -f "$file" ] || continue
+            # a root file routes, so a placeholder there counts even in code
             case "$file" in */*) strict=0 ;; *) strict=1 ;; esac
+            case "$file" in docs/*) page=1 ;; *) page=0 ;; esac
             # decision records come from the make-adr templates, which mark
             # template text with [...], a bare { ... } block, and *(...)* notes
             case "$file" in docs/decisions/*) adr=1 ;; *) adr=0 ;; esac
-            found=$(awk -v strict="$strict" -v adr="$adr" '
+            # a one-word placeholder is found by its word, so a new one in a
+            # template needs its word in the lists below
+            found=$(awk -v strict="$strict" -v page="$page" -v adr="$adr" '
+                function flag(at) { hit[at] = 1 }
                 { sub(/\r$/, "") }
-                /^[ \t]*(```|~~~)/ { fence = !fence; next }
-                fence { next }
-                /\{\{ OPTIONAL/ || /^\}\}$/ { printf "%s ", FNR; next }
+                /^[ \t]*(```|~~~)/ { fence = !fence; pending = 0; next }
+                fence {
+                    # a fenced line that holds nothing but a placeholder
+                    if (/^[ \t]*\$ \{[^{}]+\}[ \t]*$/ || /^[ \t]*\{[A-Z][^{}]*\}:?[ \t]*$/ || /\{what lives there\}/) flag(FNR)
+                    next
+                }
+                /\{\{ OPTIONAL/ || /^\}\}$/ { flag(FNR); next }
                 adr && (/^[ \t]*[{}][ \t]*$/ || /^\*\(/ ||
                     /Imperative Short Title|GIT Author Name/ ||
                     /\[(e\.g\.|Option [0-9X]|Describe a|One-sentence|Strength Tied|Weakness Tied|YYYY-MM-DD|PROPOSED [|]|Short paragraph|concise summary|Where this|How existing|How we will|Condition that|Two to Five|ADR-XXXX,|\.\.\.)/) {
-                    printf "%s ", FNR; next
+                    flag(FNR); next
                 }
-                strict && /\{(command|skill|role|component|group|name|page|path|source|link|code path|code dir)\}/ { printf "%s ", FNR; next }
-                { gsub(/`[^`]*`/, "") }
-                /\{[A-Z][A-Za-z-]*( [^{}]*)?\}/ { printf "%s ", FNR }
+                strict && /\{(command|skill|role|component|group|name|page|path|source|link|code path|code dir)\}/ { flag(FNR); next }
+                page && (/`\{(code path|code dir|command|path)\}`/ || /`\{file\}:\{line\}`/) { flag(FNR) }
+                {
+                    gsub(/``[^`]*``/, "")
+                    gsub(/`[^`]*`/, "")
+                    # a placeholder wrapped over lines closes on a later one
+                    if (pending && /\}/) { flag(pending); pending = 0 }
+                    if (/^[ \t]*$/) pending = 0
+                    if (/\{[A-Z][A-Za-z-]*( [^{}]*)?\}/ || /\{[a-z]+ [^{}]*\}/ ||
+                        /\{(command|skill|role|component|group|name|page|path|source|link|version|anchor|file|line|number|phrase)\}/) flag(FNR)
+                    if (/\{[A-Z][^{}]*$/ || /\{[a-z]+ [^{}]*$/) pending = FNR
+                }
+                END { for (at = 1; at <= NR; at++) if (at in hit) printf "%s ", at }
             ' "$file")
             [ -n "$found" ] && fail "$file still holds template text on line(s) ${found% }"
         done

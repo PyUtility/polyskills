@@ -47,11 +47,12 @@ Read the row that matches the task, never a whole directory.
 
 | Task Touches | Read |
 | :---: | --- |
-| `{code path}` | `docs/{component}.md` |
-| `{code dir}/<name>/` for {name}, {name}, {name} | `docs/{group}/<name>.md` |
+| `{code path}` | `docs/components/{component}.md` |
+| `{code dir}/<name>/` for {name}, {name}, {name} | `docs/components/{group}/<name>.md` |
 | Setup, local development, environment, the agent files themselves | `docs/README.md` |
-| System design, tech stack, data flow, boundaries, build and deploy | `docs/ARCHITECTURE.md` |
+| System design, tech stack, components, data flow, boundaries, build and deploy | `docs/ARCHITECTURE.md` |
 | Product scope, domain rules, user flows | `docs/PRODUCT.md` |
+| {The topic of a page split out of another, or its code path} | `docs/{page}.md` |
 | Why something is the way it is | `docs/decisions/README.md`, then the matching record |
 | Known gaps, open questions, risks | `docs/gaps-and-risks.md` |
 | Open and completed tasks | `docs/tasks.md` |

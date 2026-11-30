@@ -32,6 +32,9 @@
   * Its two decision templates in `resources/docs/decisions/` are exact copies of the `make-adr` templates. Change them
     in `extensions/skills/make-adr/resources/` first, then copy them over. `check.sh` knows the `make-adr` placeholders
     and flags a half-filled record under `docs/decisions/`.
+  * Its component page template, `resources/docs/components/page.md.template`, serves only a repository whose code is
+    mostly JavaScript or TypeScript. Every other repository keeps component detail in `docs/ARCHITECTURE.md`, so a
+    change to what a component page holds also touches `ARCHITECTURE.md.template`.
 
 ## Pitfalls And Limits
 
@@ -39,5 +42,9 @@
     repository, not in this one.
   * The template markers differ inside the command: `{name}` and `{{ OPTIONAL: ... }}` in its own templates, the
     `make-adr` markers in the two decision templates.
+  * `check.sh` finds a one-word lower-case placeholder only by its word. A new one in a template, such as `{owner}`,
+    needs its word in the lists of `check_placeholders`, or a page that keeps it passes.
+  * `check.sh` takes a page with the heading `## Pitfalls And Limits` outside `docs/components/` for a component page
+    left by an earlier run. Keep that heading out of every other template.
 
 </div>

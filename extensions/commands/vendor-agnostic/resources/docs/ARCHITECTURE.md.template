@@ -16,7 +16,7 @@ product does is in [PRODUCT.md](PRODUCT.md). When this page and the code disagre
 | If You Are Changing | Read | Primary Source |
 | :---: | --- | --- |
 | {An area} | [{Section}](#{anchor}) | `{code path}` |
-| {A component with its own page} | [{page}.md]({page}.md) | `{code path}` |
+| {A component with its own page} | [{page}.md](components/{page}.md) | `{code path}` |
 
 </div>
 
@@ -44,9 +44,15 @@ product does is in [PRODUCT.md](PRODUCT.md). When this page and the code disagre
 
 | Component | Path | Role | Page |
 | :---: | :---: | --- | :---: |
-| {Component} | `{code path}` | {What it does and what depends on it} | [{page}.md]({page}.md) |
+| {Component} | `{code path}` | {What it does and what depends on it} | [{page}.md](components/{page}.md) |
 
 </div>
+
+{{ OPTIONAL: without `docs/components/`, in place of the Page column above, once per component that needs it
+### {Component}
+
+{What a change to it needs that the code does not show quickly: its invariants, run order, traps, and limits.}
+}}
 
 ## Data Flow
 

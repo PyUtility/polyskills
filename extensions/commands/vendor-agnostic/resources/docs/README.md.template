@@ -65,6 +65,9 @@ $ {first run command}
 | [ARCHITECTURE.md](ARCHITECTURE.md) | System design, tech stack, data flow, boundaries, build and deploy |
 | [PRODUCT.md](PRODUCT.md) | Domain rules, user flows, product requirements |
 | [decisions/](decisions/README.md) | Every architecture decision, numbered, with its context and the alternatives it beat |
+{{ OPTIONAL: when the repository has `docs/components/`
+| [components/](components/) | One page per component, in folders that mirror the code |
+}}
 | [{page}.md]({page}.md) | {What it covers} |
 
 </div>

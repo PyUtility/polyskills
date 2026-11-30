@@ -76,7 +76,7 @@ that git ignores and that therefore stay untouched. Then wait.
 | Purpose, domain terms, user flows, product rules | `docs/PRODUCT.md` |
 | Design, tech stack, data flow, boundaries, build, deploy, CI, versioning | `docs/ARCHITECTURE.md` |
 | Prerequisites, setup, environment variables, local commands, platform notes, the agent files | `docs/README.md` |
-| Detail about one component | `docs/<component>.md`, in folders that mirror the code |
+| Detail about one component | `docs/components/<component>.md` (see **Component Pages**), or else `docs/ARCHITECTURE.md`, Components |
 | A decision with its reason | `docs/decisions/XXXX-imperative-title.md` |
 | A known gap, risk, open question, or wrong code comment | `docs/gaps-and-risks.md` |
 | A task with its done criteria | `docs/tasks.md`, under the date it was opened |
@@ -88,8 +88,35 @@ that git ignores and that therefore stay untouched. Then wait.
 </div>
 
 A page that would hold fewer than about 20 lines of prose is folded into the page above it. One past 200 lines is split
-along its parts. `docs/gaps-and-risks.md` and `docs/tasks.md` exist only when there is something to put in them. In a
-public repository, and where `docs/` is published, a security weakness goes into the report and never into a page.
+along its parts. A section, a subsystem, or a layer moves to a topic page, `docs/<topic>.md` in lowercase kebab-case,
+with its own routing row and a one-line summary left behind. A component page becomes a folder of member pages under
+`docs/components/`. Without `docs/components/`, a split never makes a page for a single component: the topic page takes
+a whole subsystem with its components. `docs/gaps-and-risks.md` and `docs/tasks.md` exist only when there is something
+to put in them. In a public repository, and where `docs/` is published, a security weakness goes into the report and
+never into a page.
+
+## Component Pages
+
+`docs/components/` exists only in a repository whose code is mostly JavaScript or TypeScript, such as a Node.js
+service, a React application, or a set of scripts, and only when that code splits into components a task changes on
+their own. Each component then gets one page there, from
+[`page.md.template`](../resources/docs/components/page.md.template). State the verdict and its evidence with the mode.
+
+  * **Evidence.** A `package.json` at the root or in each workspace package, and most of the source files git tracks
+    end in `.js`, `.jsx`, `.mjs`, `.cjs`, `.ts`, or `.tsx`. Vendored code, build output, and generated files do not
+    count.
+  * **Mixed repositories.** When JavaScript is one part among others, such as a Python service with a React front end,
+    ask the user in the map.
+  * **Components.** A component is a part of the code that a task changes on its own: a React component or a set of
+    them, a Node.js module or service, a script. The folders under `docs/components/` mirror the folders of the code,
+    and each page takes the name of its component in lowercase kebab-case.
+  * **Every other repository** has no `docs/components/`. Component detail goes to the Components section of
+    `docs/ARCHITECTURE.md`, and no routing row, table, or link names a component page.
+  * **Pages from an earlier run.** Earlier versions of this command wrote component pages straight into `docs/`, as
+    `docs/<component>.md` or `docs/<group>/`. In a JavaScript or TypeScript repository they move into `docs/components/`
+    with `git mv`. In any other, their content folds into `docs/ARCHITECTURE.md`, or into a topic page once that passes
+    200 lines, and the pages are removed. Each move is a row of the map, in Refresh mode too, and every link and routing
+    row that named a page is updated.
 
 ## Splitting An Always-Loaded File
 
