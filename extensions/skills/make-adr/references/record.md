@@ -8,7 +8,7 @@
 
 Write the record only when everything is finalized (see **Decision Loop** in [SKILL.md](../SKILL.md)). Every fact in
 it comes from the decision loop: the repository, the research and its sources, or the user. Copy
-[resources/XXXX-imperative-title.md.template](../resources/XXXX-imperative-title.md.template) to
+[resources/XXXXX-imperative-title.md.template](../resources/XXXXX-imperative-title.md.template) to
 `<directory>/<number>-<slug>.md`, fill it as described below, and update the index (see **The Index** in
 [SKILL.md](../SKILL.md)). A decision that adds to an existing record goes into that record instead (see **Writing an
 Additional Change**).
@@ -23,7 +23,7 @@ Additional Change**).
 | `ADR Status` | `PROPOSED` or `ACCEPTED`, as set at the confirmation |
 | `Created On` | `YYYY-MM-DD (Author Name)`: the date the record was first created, from the system clock, and the name from `git config user.name`. Ask for the name when git has none, and never write an email address. It never changes, because every addition carries its own date |
 | `Document Tag(s)` | Two to five lowercase kebab-case tags, comma-separated, for the areas, technologies, and qualities the decision touches. Reuse the tags in the index before adding a new one: a coding assistant finds records by them |
-| `Related Link(s)` | Related records as `ADR-0004`, issue and pull request URLs, and the main sources of the research. One value stays on the line; several go in a YAML list, one per line. `None` when there are none |
+| `Related Link(s)` | Related records as `ADR-00004`, issue and pull request URLs, and the main sources of the research. One value stays on the line; several go in a YAML list, one per line. `None` when there are none |
 
 </div>
 
@@ -36,7 +36,7 @@ the parse, so write no Markdown links there, and give an issue as its full URL r
 ```yaml
 Document Tag(s): "*nix, auth, login"
 Related Link(s):
-  - ADR-0004
+  - ADR-00004
   - "@scope/package"
   - https://www.postgresql.org/docs/16/
 ```

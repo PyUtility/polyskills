@@ -86,7 +86,7 @@ docs/
     README.md                    setup, local development, repository overview, the agent files
     ARCHITECTURE.md              system design, tech stack, components, data flow, boundaries
     PRODUCT.md                   domain logic, user flows, product requirements
-    decisions/                   README.md and one XXXX-imperative-title.md per decision
+    decisions/                   README.md and one XXXXX-imperative-title.md per decision
     components/                  JavaScript or TypeScript only: one page per component, mirroring the code
     <topic>.md                   a part split out of a page past 200 lines
     gaps-and-risks.md, tasks.md  only when there is something to hold
@@ -198,7 +198,7 @@ Work one destination file at a time, and tick its rows off in the map.
      `docs/PRODUCT.md`; onboarding, environment, and local commands to `docs/README.md`. Component detail goes to its
      page under `docs/components/` when the repository has that folder, and to the Components section of
      `docs/ARCHITECTURE.md` when it does not.
-  2. Historical decisions become records in the format of the `make-adr` skill, `XXXX-imperative-title.md`, numbered
+  2. Historical decisions become records in the format of the `make-adr` skill, `XXXXX-imperative-title.md`, numbered
      in the order they were accepted, with that date in `Created On`; when the text has none, take it from `git log`
      and say so in the record. A decision that only adds to an existing record joins it as a dated additional change
      (see [migration](references/migration.md)).

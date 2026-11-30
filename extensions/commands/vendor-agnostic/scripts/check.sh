@@ -264,26 +264,33 @@ check_pages() {
                 warn "$page looks like a component page; move it into docs/components/, or fold it into docs/ARCHITECTURE.md"
         done
 
-    # a record is XXXX-imperative-title.md; renaming one needs the user's approval
+    # a record is XXXXX-imperative-title.md; renaming one needs the user's
+    # approval, so a dated or a four-digit name of an earlier run only warns
     printf '%s\n' "$FILES" | grep -E '^docs/decisions/[^/]+\.md$' | while IFS= read -r page; do
         case "${page##*/}" in
             README.md) ;;
             [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*.md)
-                warn "$page carries a date; a record is named XXXX-imperative-title.md"
+                warn "$page carries a date; a record is named XXXXX-imperative-title.md"
                 ;;
-            [0-9][0-9][0-9][0-9]-*[!a-z0-9.-]*.md | [0-9][0-9][0-9][0-9]-[!a-z]*.md)
+            [0-9][0-9][0-9][0-9][0-9]-*[!a-z0-9.-]*.md | [0-9][0-9][0-9][0-9][0-9]-[!a-z]*.md)
                 warn "$page has a title that is not lowercase kebab-case starting with its verb"
                 ;;
-            [0-9][0-9][0-9][0-9]-*.md) ;;
-            *) fail "$page is not named XXXX-imperative-title.md" ;;
+            [0-9][0-9][0-9][0-9][0-9]-*.md) ;;
+            [0-9][0-9][0-9][0-9]-*.md)
+                warn "$page has a four-digit number; a record is named XXXXX-imperative-title.md"
+                ;;
+            *) fail "$page is not named XXXXX-imperative-title.md" ;;
         esac
     done
 
-    # a dated name also starts with four digits, so it is left out of the count
+    # a dated name also starts with four digits, so it is left out of the
+    # count; 0007 and 00007 are the same number, so the zeros are dropped
     printf '%s\n' "$FILES" | grep -v '^docs/decisions/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-' |
-        sed -n 's|^docs/decisions/\([0-9][0-9][0-9][0-9]\)-[^/]*\.md$|\1|p' | sort | uniq -d |
+        sed -n -e 's|^docs/decisions/\([0-9][0-9][0-9][0-9][0-9]\)-[^/]*\.md$|\1|p' \
+            -e 's|^docs/decisions/\([0-9][0-9][0-9][0-9]\)-[^/]*\.md$|\1|p' |
+        sed 's/^0*\([0-9]\)/\1/' | sort | uniq -d |
         while IFS= read -r number; do
-            fail "docs/decisions/ holds more than one record numbered $number"
+            fail "docs/decisions/ holds more than one record numbered $(printf '%05d' "$number")"
         done
 }
 
@@ -667,7 +674,7 @@ check_placeholders() {
                 /\{\{ OPTIONAL/ || /^\}\}$/ { flag(FNR); next }
                 adr && (/^[ \t]*[{}][ \t]*$/ || /^\*\(/ ||
                     /Imperative Short Title|GIT Author Name/ ||
-                    /\[(e\.g\.|Option [0-9X]|Describe a|One-sentence|Strength Tied|Weakness Tied|YYYY-MM-DD|PROPOSED [|]|Short paragraph|concise summary|Where this|How existing|How we will|Condition that|Two to Five|ADR-XXXX,|\.\.\.)/) {
+                    /\[(e\.g\.|Option [0-9X]|Describe a|One-sentence|Strength Tied|Weakness Tied|YYYY-MM-DD|PROPOSED [|]|Short paragraph|concise summary|Where this|How existing|How we will|Condition that|Two to Five|ADR-XXXXX,|\.\.\.)/) {
                     flag(FNR); next
                 }
                 strict && /\{(command|skill|role|component|group|name|page|path|source|link|code path|code dir)\}/ { flag(FNR); next }

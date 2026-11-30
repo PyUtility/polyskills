@@ -7,8 +7,8 @@
 <div align = "justify">
 
 The architecture decision records capture why each important decision was made and what follows from it. Each file is
-named `XXXX-imperative-title.md`, where `XXXX` is a sequence number that follows the Nygard format. The layout builds
-on [MADR (Markdown Any Decision Records)](https://adr.github.io/madr/), tailored for large repositories.
+named `XXXXX-imperative-title.md`, where `XXXXX` is a five-digit sequence number that follows the Nygard format. The
+layout builds on [MADR (Markdown Any Decision Records)](https://adr.github.io/madr/), tailored for large repositories.
 
 <div align = "center">
 

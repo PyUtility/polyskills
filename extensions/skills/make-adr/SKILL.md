@@ -4,12 +4,12 @@ description: >-
   Takes an architecture decision from an open problem to a written record. It researches the problem against the
   repository and the web, sets out the alternatives and their trade-offs, and works through them with the user, round
   by round, until the user confirms the decision. Only then does it write the architecture decision record (ADR),
-  `XXXX-imperative-title.md`, in the repository's decisions directory (`docs/decisions/` unless one exists), confirmed
+  `XXXXX-imperative-title.md`, in the repository's decisions directory (`docs/decisions/` unless one exists), confirmed
   with the user once and recorded in the instruction files, and indexes it in `README.md`. A decision that adds to a
   record goes into it as a dated additional change; a major change gets a new record that supersedes the old one. It
   also accepts and deprecates records. Starts only when the user asks. Trigger phrases: the /make-adr command, "create
   an ADR", "write an architecture decision record", "record this decision", "help me decide between X and Y and record
-  it", "add this to ADR 0004", "supersede ADR 0004", "deprecate ADR 0004".
+  it", "add this to ADR 00004", "supersede ADR 00004", "deprecate ADR 00004".
 ---
 
 <div align = "center">
@@ -58,8 +58,8 @@ directory outside a git repository). Take the first that applies:
      `.adr-dir` file at the root.
   3. **Already in the repository**: a directory that already holds decision records, in any layout. Look for one named
      `decisions`, `adr`, or `adrs`, such as `docs/decisions/`, `docs/adr/`, `doc/adr/`, or
-     `docs/architecture/decisions/`, and for any directory of numbered `NNNN-<title>.md` files that each state a
-     decision and its status. When more than one exists, ask the user which one to use.
+     `docs/architecture/decisions/`, and for any directory of numbered `NNNNN-<title>.md` or `NNNN-<title>.md`
+     files that each state a decision and its status. When more than one exists, ask the user which one to use.
   4. **The default**: `docs/decisions/`, when none applies.
 
   * Confirm the directory with the user before anything is written whenever nothing is recorded yet, or the user names
@@ -71,14 +71,18 @@ directory outside a git repository). Take the first that applies:
   * Records in another layout, such as `adr-tools` records with a `## Status` heading or date-named files, stay as
     they are. New records go into the same directory in this skill's layout and take the next number, and the index
     reads each old record's status from its text and shows `-` for its tags. Say so in the first-time confirmation.
+  * A record numbered in four digits, such as `0007-use-postgresql-for-session-storage.md`, keeps its name, and the
+    next record takes the next number in five digits (`00008`). Mixed widths list out of order, so offer the rename
+    in the first-time confirmation, and rename only when the user chooses it, updating every link as a renumbering
+    does (see **Naming and Numbering**).
 
 The default layout:
 
 ```text
 docs/decisions/
     README.md                       index: every record with its status and tags, and each replaced record
-    0001-imperative-title.md        one record per decision, with its dated additional changes
-    0002-imperative-title.md
+    00001-imperative-title.md       one record per decision, with its dated additional changes
+    00002-imperative-title.md
 ```
 
 ### Recording the Directory
@@ -96,7 +100,7 @@ row is the record: update it when the directory changes, and add nothing. Otherw
 without `@` and without HTML:
 
 ```markdown
-  * Architecture decision records live in `docs/adr/`, numbered `XXXX-imperative-title.md` and indexed in
+  * Architecture decision records live in `docs/adr/`, numbered `XXXXX-imperative-title.md` and indexed in
     `docs/adr/README.md`. Add or change one with the make-adr skill.
 ```
 
@@ -112,8 +116,8 @@ is gone. Then confirm and record again.
 | Create | "write an ADR on how users log in" | Full | A new record and its index row |
 | Add | "we also picked Clerk as the login provider" | Full | A dated additional change in the existing record, its tags and links, and its index row |
 | Supersede | "we are retiring Clerk for a self-hosted auth service" | Full | A new record; the old record's status, links, and remark; the index |
-| Accept | "accept ADR 0006" | No | The record's status and its index flag, and the supersede that waited for it, if any |
-| Deprecate | "deprecate ADR 0006" | No | The record's status, a dated remark with the reason, and its index flag |
+| Accept | "accept ADR 00006" | No | The record's status and its index flag, and the supersede that waited for it, if any |
+| Deprecate | "deprecate ADR 00006" | No | The record's status, a dated remark with the reason, and its index flag |
 | Repair | "fix the ADR index" | No | The index, rebuilt from the records; no record changes |
 
 </div>
@@ -216,7 +220,7 @@ Rules for every round:
 | `PROPOSED` | 🚧 | Settled with the user and waiting for the approval of others; the text may still change |
 | `ACCEPTED` | ✅ | In force |
 | `DEPRECATED` | ❌ | No longer applies, and no record replaces it |
-| `SUPERSEDED (ADR-XXXX)` | 🛠️ | Replaced by the newer record named in the brackets |
+| `SUPERSEDED (ADR-XXXXX)` | 🛠️ | Replaced by the newer record named in the brackets |
 
 </div>
 
@@ -229,25 +233,25 @@ Rules for every round:
   * A record in another layout changes its status where it states it, such as under its `## Status` heading.
   * A superseded or deprecated record carries a **remark** as the first line of its body, inside the `justify` div, so
     that a reader meets it before the decision. Ask for the reason when the user gave none:
-    `**Superseded On:** YYYY-MM-DD - by [ADR-0012](0012-use-a-self-hosted-auth-service.md): <the reason>`, or
+    `**Superseded On:** YYYY-MM-DD - by [ADR-00012](00012-use-a-self-hosted-auth-service.md): <the reason>`, or
     `**Deprecated On:** YYYY-MM-DD - <the reason>`.
   * Superseded means a newer record takes its place; deprecated means it stops applying and nothing replaces it.
   * The template has no rejected status. A proposal that is turned down is deprecated the same way.
 
 ## Naming and Numbering
 
-  * **Number**: four digits, zero-padded, one above the highest number in the directory; the first record is `0001`.
+  * **Number**: five digits, zero-padded, one above the highest number in the directory; the first record is `00001`.
   * **No deletion**: a record is never deleted. A gap in the numbers, an index row without its file, or a deletion in
     `git log --diff-filter=D -- <directory>` means one was. Stop and ask the user what to do. The default is to
     renumber the records after the gap so that the numbers run without a hole, renaming each file with `git mv`, and to
-    update every link to them: the index, the `ADR-XXXX` references and links in other records, and every other file
+    update every link to them: the index, the `ADR-XXXXX` references and links in other records, and every other file
     in the repository that names them. Say that commits and issues outside the repository keep the old numbers.
   * **Title**: a short imperative phrase in Title Case that names the choice, not the problem: "Use PostgreSQL for
     Session Storage", not "Session Storage Discussion". The same text goes in `File Title` and in the `#` heading. An
     addition never changes the title or the file name.
   * **Slug**: the title in lowercase kebab-case, ASCII only, without punctuation, starting with the verb:
-    `0007-use-postgresql-for-session-storage.md`. Keep it under about 50 characters by dropping filler words.
-  * **Reference**: name a record as `ADR-0007` in frontmatter values, and link to its file in the body.
+    `00007-use-postgresql-for-session-storage.md`. Keep it under about 50 characters by dropping filler words.
+  * **Reference**: name a record as `ADR-00007` in frontmatter values, and link to its file in the body.
   * **Collision**: when two branches add the same number, the record merged second takes the next free number, and its
     links and index row move with it.
 
@@ -269,11 +273,11 @@ its acceptance, unless the user chose to supersede at once (see **Proposed Recor
 The `README.md` of the decisions directory lists every record. Keep its text from the template and any text the user
 added; change only the two tables.
 
-  * **Records table**: one row per record, in number order: the number (`0007`), the slug linked to its file
-    (`[use-postgresql-for-session-storage](0007-use-postgresql-for-session-storage.md)`), the status flag, and the
-    tags exactly as in the record. An addition that brings new tags updates them in the row.
+  * **Records table**: one row per record, in number order: the number (`00007`), the slug linked to its file
+    (`[use-postgresql-for-session-storage](00007-use-postgresql-for-session-storage.md)`), the status flag, and
+    the tags exactly as in the record. An addition that brings new tags updates them in the row.
   * **Replacement table**: one row per replacement, the old file and the new one, both linked. A chain keeps every row
-    (`0002` to `0005`, then `0005` to `0009`), and no row is ever removed. It stays empty until a record is replaced.
+    (`00002` to `00005`, then `00005` to `00009`), and no row is ever removed. It stays empty until a record is replaced.
   * Every record has exactly one row, every row points to a file that exists, and every flag matches the status in
     the record. **Repair** rebuilds both tables from the records and reports each row it changed.
 
@@ -283,7 +287,7 @@ added; change only the two tables.
 
 | File | Use It For |
 | :---: | --- |
-| [`resources/XXXX-imperative-title.md.template`](resources/XXXX-imperative-title.md.template) | One decision record |
+| [`resources/XXXXX-imperative-title.md.template`](resources/XXXXX-imperative-title.md.template) | One decision record |
 | [`resources/README.md.template`](resources/README.md.template) | The index, written once when the directory is created |
 | [`references/research.md`](references/research.md) | Researching the options and presenting them in a round |
 | [`references/record.md`](references/record.md) | Filling the frontmatter and each section, writing an addition, and the checks before saving |
@@ -325,7 +329,7 @@ with the text it asks for, and delete the notes and every example.
   - [ ] When a record was missing, did I ask the user, and update every link after a renumbering?
   - [ ] Is the record in the directory the user named, else the recorded or existing one, else `docs/decisions/`, and
     was the directory confirmed with the user and recorded the first time?
-  - [ ] Is a new record's number the next free one, in four digits, with a slug that starts with the verb and matches
+  - [ ] Is a new record's number the next free one, in five digits, with a slug that starts with the verb and matches
     the title?
   - [ ] Does an addition have its dated entry, with every inserted line dated and nothing earlier reworded or removed?
   - [ ] Are the optional sections present only with content: additional changes after an addition, and consequences

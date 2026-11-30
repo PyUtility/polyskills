@@ -77,7 +77,7 @@ that git ignores and that therefore stay untouched. Then wait.
 | Design, tech stack, data flow, boundaries, build, deploy, CI, versioning | `docs/ARCHITECTURE.md` |
 | Prerequisites, setup, environment variables, local commands, platform notes, the agent files | `docs/README.md` |
 | Detail about one component | `docs/components/<component>.md` (see **Component Pages**), or else `docs/ARCHITECTURE.md`, Components |
-| A decision with its reason | `docs/decisions/XXXX-imperative-title.md` |
+| A decision with its reason | `docs/decisions/XXXXX-imperative-title.md` |
 | A known gap, risk, open question, or wrong code comment | `docs/gaps-and-risks.md` |
 | A task with its done criteria | `docs/tasks.md`, under the date it was opened |
 | A repeatable workflow | `.agents/skills/<name>/SKILL.md` |
@@ -162,9 +162,9 @@ govern every record this command writes or moves. What follows is the part a mig
     that already holds records. Moving it into `docs/decisions/` is a row in the map like any other. When it moves,
     update the line or routing row that recorded it. When the user declines, the records stay where they are, the
     routing row in `AGENTS.md` names that directory, and the report explains the old-location warning of the check.
-  * **Naming.** One file per decision, named `XXXX-imperative-title.md`: a four-digit sequence number, then the title
-    in lowercase kebab-case, starting with its verb. "Use PostgreSQL for Sessions" becomes
-    `0003-use-postgresql-for-sessions.md`, and `File Title` and the `#` heading read `Use PostgreSQL for Sessions`.
+  * **Naming.** One file per decision, named `XXXXX-imperative-title.md`: a five-digit sequence number, then the
+    title in lowercase kebab-case, starting with its verb. "Use PostgreSQL for Sessions" becomes
+    `00003-use-postgresql-for-sessions.md`, and `File Title` and the `#` heading read `Use PostgreSQL for Sessions`.
   * **Numbers.** A record that already carries a number keeps it. Decisions without one take the next free numbers in
     the order they were accepted, oldest first. A record is never deleted. A missing one is a question for the user,
     and the default is to renumber the records after the gap and update every link to them, as `make-adr` does.
@@ -181,8 +181,9 @@ govern every record this command writes or moves. What follows is the part a mig
     another section.
   * **Replacements.** A decision that reverses or replaces part of a record gets a record of its own. The old record
     is superseded as a whole: it keeps its text, and only its status, its links, and its remark change.
-  * **Renames.** A record named another way, such as `YYYY-MM-DD-<slug>.md`, two records that share a number, and a
-    record in another layout are renamed or rewritten only when the user approves it in the map.
+  * **Renames.** A record named another way, such as `YYYY-MM-DD-<slug>.md` or a four-digit `XXXX-<slug>.md`, two
+    records that share a number, and a record in another layout are renamed or rewritten only when the user approves
+    it in the map.
   * **Index.** The `README.md` of the directory, from its template: one row per record with its number, its slug
     linked to the file, its status flag, and its tags, and a row in the replacement table for each superseded record.
 
