@@ -295,6 +295,48 @@ check_pages() {
 }
 
 
+# a checklist under docs/tasks/ groups its items under dated headings,
+# newest first; each item opens with its criticality, and the items of
+# a date run from [RED] to [YELLOW] to [GREEN]. Template text is left
+# to check_placeholders, which fails it.
+check_checklists() {
+    printf '%s\n' "$FILES" | grep -E '^docs/tasks/(tasks|gaps|risks)\.md$' | while IFS= read -r page; do
+        [ -f "$page" ] || continue
+        awk -v page="$page" '
+            BEGIN { name[1] = "[RED]"; name[2] = "[YELLOW]"; name[3] = "[GREEN]" }
+            { sub(/\r$/, "") }
+            /^[ \t]*(```|~~~)/ { fence = !fence; next }
+            fence { next }
+            /^## / {
+                heading = $0
+                sub(/^##[ \t]+/, "", heading)
+                sub(/[ \t]+$/, "", heading)
+                rank = 0
+                if (heading ~ /\{/) { dated = 1; next }
+                dated = (heading ~ /^[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]$/)
+                if (!dated) print "WARN  " page ":" FNR " has a heading that is not a date; each group of items is headed ## YYYY-MM-DD"
+                else if (last != "" && heading >= last) print "WARN  " page ":" FNR " lists " heading " below " last "; the newest date comes first, each date once"
+                if (dated) last = heading
+                next
+            }
+            /^ ? ? ?[*+-] \[[ xX]\] / {
+                item = $0
+                sub(/^ ? ? ?[*+-] \[[ xX]\] /, "", item)
+                if (item ~ /^(\*\*)?\[RED\/YELLOW\/GREEN\]/) next
+                level = 0
+                if (item ~ /^(\*\*)?\[RED\]/) level = 1
+                else if (item ~ /^(\*\*)?\[YELLOW\]/) level = 2
+                else if (item ~ /^(\*\*)?\[GREEN\]/) level = 3
+                if (!dated) print "WARN  " page ":" FNR " has an item outside a dated group"
+                if (!level) print "WARN  " page ":" FNR " has an item without [RED], [YELLOW], or [GREEN]"
+                else if (level < rank) print "WARN  " page ":" FNR " lists " name[level] " below " name[rank] " in its date; the order is [RED], [YELLOW], [GREEN]"
+                else rank = level
+            }
+        ' "$page"
+    done
+}
+
+
 check_skills() {
     if ! printf '%s\n' "$FILES" | grep -qE '^\.agents/skills/'; then
         fail ".agents/skills/ holds no file git can track; add .agents/skills/.gitkeep"
@@ -687,6 +729,8 @@ check_placeholders() {
                     if (/^[ \t]*$/) pending = 0
                     if (/\{[A-Z][A-Za-z-]*( [^{}]*)?\}/ || /\{[a-z]+ [^{}]*\}/ ||
                         /\{(command|skill|role|component|group|name|page|path|source|link|version|anchor|file|line|number|phrase)\}/) flag(FNR)
+                    # a checklist item keeps one word of its criticality
+                    if (page && /\[RED\/YELLOW\/GREEN\]/) flag(FNR)
                     if (/\{[A-Z][^{}]*$/ || /\{[a-z]+ [^{}]*$/) pending = FNR
                 }
                 END { for (at = 1; at <= NR; at++) if (at in hit) printf "%s ", at }
@@ -698,13 +742,14 @@ check_placeholders() {
 
 check_repository() {
     for path in AGENTS.md SKILLS.md CLAUDE.md GEMINI.md .github/copilot-instructions.md .agents/skills \
-        .agents/agents .claude/skills .claude/agents docs docs/README.md docs/decisions; do
+        .agents/agents .claude/skills .claude/agents docs docs/README.md docs/decisions docs/tasks; do
         if [ -e "$path" ] && git check-ignore -q -- "$path"; then
             fail "$path is ignored by git: $(git check-ignore -v -- "$path" | awk -F '\t' 'NR == 1 { print $1 }')"
         fi
     done
 
-    for path in .claude/docs .cursorrules .windsurfrules .clinerules AGENT.md docs/adr docs/adrs docs/PRD.md; do
+    for path in .claude/docs .cursorrules .windsurfrules .clinerules AGENT.md docs/adr docs/adrs docs/PRD.md \
+        docs/tasks.md docs/gaps-and-risks.md; do
         printf '%s\n' "$FILES" | grep -qE "^$(printf '%s' "$path" | sed 's/\./\\./g')(/|$)" &&
             warn "$path is an old location; its content belongs in the layout"
     done
@@ -723,6 +768,7 @@ report=$(
     check_entries
     check_claude_folder
     check_pages
+    check_checklists
     check_links
     check_duplicates
     check_placeholders

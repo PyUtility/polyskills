@@ -1,0 +1,4 @@
+When a task is deferred always note them as to why and by whom (git author of the
+current working directory) the task was deferred and make a note of the same. In
+addition, you should also take a note of the tasks, gaps and risks which are
+blocked because of the deferred comment.

@@ -1,0 +1,28 @@
+<div align = "center">
+
+# Tasks
+
+</div>
+
+<div align = "justify">
+
+The open and completed tasks of the project, as one checklist grouped under the date each task was opened, newest date
+first. A coding agent can take up any open task, and a task may also carry an issue or a pull request. A gap that still
+needs the owner's decision is in [gaps.md](gaps.md), and a risk in [risks.md](risks.md), not here.
+
+Each task opens with its criticality, and within a date the tasks run `[RED]` → `[YELLOW]` → `[GREEN]`:
+
+  * `[RED]`: something stays broken, blocked, or exposed until it is done.
+  * `[YELLOW]`: it is needed soon, but nothing breaks while it waits.
+  * `[GREEN]`: it improves something that already works, and it can wait.
+
+A task is complete when every condition of its "done when" holds, tests included. Tick it in the change that completes
+it, and add the date: `- [x] ... (done YYYY-MM-DD)`. A completed task stays where it is, and nothing is deleted.
+
+## {YYYY-MM-DD}
+
+  - [ ] **[RED/YELLOW/GREEN] {Task}.** {What to do}. Done when {the conditions that prove it, tests included}.
+    {Issue #{number}, pull request #{number}, or nothing}.
+  - [x] **[RED/YELLOW/GREEN] {Task}.** {What was done}. Done when {the conditions that proved it}. (done {YYYY-MM-DD})
+
+</div>

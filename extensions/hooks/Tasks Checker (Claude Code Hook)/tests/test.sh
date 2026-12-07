@@ -38,11 +38,11 @@ AGAIN='{"session_id": "test", "hook_event_name": "Stop", "stop_hook_active": tru
 # fresh <name>: a repository with one commit and an open task
 fresh() {
     repo="$base/$1"
-    mkdir -p "$repo/docs"
+    mkdir -p "$repo/docs/tasks"
     cd "$repo" || exit 1
     git init -q
     printf 'print(1)\n' > app.py
-    printf '## 2026-11-30\n\n  - [ ] **Fix app.** Done when it prints 2.\n' > docs/tasks.md
+    printf '## 2026-11-30\n\n  - [ ] **Fix app.** Done when it prints 2.\n' > docs/tasks/tasks.md
     git add -A
     git commit -q -m "first"
 }
@@ -70,14 +70,14 @@ fresh first-run
 run "$STOP"; expect 0 "the first run only records the baseline"
 printf 'print(2)\n' > app.py
 run "$STOP"; expect 2 "a change with an untouched checklist asks for a check"
-grep -q '1 open task' "$base/stderr" && grep -q 'docs/tasks.md' "$base/stderr"
+grep -q '1 open task' "$base/stderr" && grep -q 'docs/tasks/tasks.md' "$base/stderr"
 status=$?; expect 0 "the message names the checklist and the open tasks"
 run "$STOP"; expect 0 "the same state is not checked twice"
 
 fresh edited-list
 run "$STOP"
 printf 'print(2)\n' > app.py
-sed 's/- \[ \]/- [x]/' docs/tasks.md > docs/tasks.tmp && mv docs/tasks.tmp docs/tasks.md
+sed 's/- \[ \]/- [x]/' docs/tasks/tasks.md > docs/tasks/tasks.tmp && mv docs/tasks/tasks.tmp docs/tasks/tasks.md
 run "$STOP"; expect 0 "a change with an edited checklist passes"
 
 fresh continued
@@ -100,28 +100,35 @@ printf 'newer\n' > new.py
 run "$STOP"; expect 2 "a changed new file counts as a change"
 
 fresh all-done
-sed 's/- \[ \]/- [x]/' docs/tasks.md > docs/tasks.tmp && mv docs/tasks.tmp docs/tasks.md
+sed 's/- \[ \]/- [x]/' docs/tasks/tasks.md > docs/tasks/tasks.tmp && mv docs/tasks/tasks.tmp docs/tasks/tasks.md
 git commit -q -am "done"
 run "$STOP"
 printf 'print(2)\n' > app.py
 run "$STOP"; expect 0 "a checklist without open tasks passes"
 
 fresh no-list
-git rm -q docs/tasks.md
+git rm -q docs/tasks/tasks.md
 git commit -q -m "no list"
 run "$STOP"
 printf 'print(2)\n' > app.py
 run "$STOP"; expect 0 "a repository without a checklist passes"
 
 fresh root-list
-git mv docs/tasks.md tasks.md
+git mv docs/tasks/tasks.md tasks.md
 git commit -q -m "root list"
 run "$STOP"
 printf 'print(2)\n' > app.py
-run "$STOP"; expect 2 "a tasks.md at the root is found"
+run "$STOP"; expect 0 "a tasks.md at the root is not read"
+
+fresh old-list
+git mv docs/tasks/tasks.md docs/tasks.md
+git commit -q -m "old list"
+run "$STOP"
+printf 'print(2)\n' > app.py
+run "$STOP"; expect 0 "docs/tasks.md, the old default, is not read"
 
 fresh custom-list
-git mv docs/tasks.md TODO.md
+git mv docs/tasks/tasks.md TODO.md
 git commit -q -m "custom list"
 TASKS_CHECKER_FILE=TODO.md
 export TASKS_CHECKER_FILE
@@ -142,10 +149,10 @@ cd "$base/plain" || exit 1
 run "$STOP"; expect 0 "a folder outside git passes"
 
 repo="$base/no-commit"
-mkdir -p "$repo/docs"
+mkdir -p "$repo/docs/tasks"
 cd "$repo" || exit 1
 git init -q
-printf '  - [ ] **Start.** Done when it runs.\n' > docs/tasks.md
+printf '  - [ ] **Start.** Done when it runs.\n' > docs/tasks/tasks.md
 run "$STOP"
 printf 'x\n' > app.py
 run "$STOP"; expect 2 "a repository without a commit works"

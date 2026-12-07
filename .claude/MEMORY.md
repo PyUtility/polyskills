@@ -13,6 +13,9 @@ checkout path. `CLAUDE.md` imports it, so it loads on every request: keep it sho
     to ask for this more than once.
   * A hook and a command stay independent: neither names, links, nor needs the other. Asked on 2026-11-30 for the
     Tasks Checker hook and `/vendor-agnostic`.
+  * Tasks, gaps, and risks each get their own checklist, grouped under dated headings, newest first, with every item
+    marked `[RED]`, `[YELLOW]`, or `[GREEN]` and sorted in that order within a date. Asked on 2026-12-07 for
+    `/vendor-agnostic`.
 
 ## Environment
 

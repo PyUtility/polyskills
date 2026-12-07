@@ -1,0 +1,29 @@
+<div align = "center">
+
+# Risks
+
+</div>
+
+<div align = "justify">
+
+What could break, leak, or go wrong in the repository as it stands, with what limits each risk today and what would
+close it. It is one checklist, grouped under the date each risk was found, newest date first. A risk names where a
+secret is, never its value. A gap that waits for the owner's decision is in [gaps.md](gaps.md), and the work that
+closes a risk is a task in [tasks.md](tasks.md).
+
+Each risk opens with its criticality, and within a date the risks run `[RED]` → `[YELLOW]` → `[GREEN]`:
+
+  * `[RED]`: it is likely and would do serious harm, such as data loss, a leak, an outage, or a broken release.
+  * `[YELLOW]`: its harm would be serious but it is unlikely, or it is likely but its harm would be limited.
+  * `[GREEN]`: it is unlikely, and its harm would be limited.
+
+Tick a risk in the change that removes it, and add the date: `- [x] ... (resolved YYYY-MM-DD)`. A resolved risk stays
+where it is, and nothing is deleted.
+
+## {YYYY-MM-DD}
+
+  - [ ] **[RED/YELLOW/GREEN] {Risk}.** {The risk, what limits it today, and what would close it; never the secret
+    itself}.
+  - [x] **[RED/YELLOW/GREEN] {Risk}.** {The risk, and what resolved it}. (resolved {YYYY-MM-DD})
+
+</div>

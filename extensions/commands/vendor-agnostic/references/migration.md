@@ -78,8 +78,9 @@ that git ignores and that therefore stay untouched. Then wait.
 | Prerequisites, setup, environment variables, local commands, platform notes, the agent files | `docs/README.md` |
 | Detail about one component | `docs/components/<component>.md` (see **Component Pages**), or else `docs/ARCHITECTURE.md`, Components |
 | A decision with its reason | `docs/decisions/XXXXX-imperative-title.md` |
-| A known gap, risk, open question, or wrong code comment | `docs/gaps-and-risks.md` |
-| A task with its done criteria | `docs/tasks.md`, under the date it was opened |
+| A known gap, an open question, or a wrong code comment | `docs/tasks/gaps.md` (see **Tasks, Gaps, And Risks**) |
+| A risk, such as a security weakness | `docs/tasks/risks.md` |
+| A task with its done criteria | `docs/tasks/tasks.md` |
 | A repeatable workflow | `.agents/skills/<name>/SKILL.md` |
 | A role with a mandate | `.agents/agents/<role>.md` |
 | Anything only one vendor can use | That vendor's folder or entry point |
@@ -91,9 +92,9 @@ A page that would hold fewer than about 20 lines of prose is folded into the pag
 along its parts. A section, a subsystem, or a layer moves to a topic page, `docs/<topic>.md` in lowercase kebab-case,
 with its own routing row and a one-line summary left behind. A component page becomes a folder of member pages under
 `docs/components/`. Without `docs/components/`, a split never makes a page for a single component: the topic page takes
-a whole subsystem with its components. `docs/gaps-and-risks.md` and `docs/tasks.md` exist only when there is something
-to put in them. In a public repository, and where `docs/` is published, a security weakness goes into the report and
-never into a page.
+a whole subsystem with its components. The pages of `docs/tasks/` exist only when there is something to put in them,
+and are never folded into another page. In a public repository, and where `docs/` is published, a security weakness
+goes into the report and never into a page.
 
 ## Component Pages
 
@@ -117,6 +118,35 @@ their own. Each component then gets one page there, from
     with `git mv`. In any other, their content folds into `docs/ARCHITECTURE.md`, or into a topic page once that passes
     200 lines, and the pages are removed. Each move is a row of the map, in Refresh mode too, and every link and routing
     row that named a page is updated.
+
+## Tasks, Gaps, And Risks
+
+Open work never shares a page. Each kind has its own checklist under `docs/tasks/`, from the templates in
+[`resources/docs/tasks/`](../resources/docs/tasks/), and `docs/tasks/README.md` points at the pages that exist.
+
+<div align = "center">
+
+| Page | Holds |
+| :---: | --- |
+| `tasks.md` | Work to do, each task with the conditions that prove it done |
+| `gaps.md` | What is missing or out of date, open questions such as a conflict between sources, and wrong comments and docstrings |
+| `risks.md` | What could break, leak, or go wrong, what limits it today, and what would close it |
+
+</div>
+
+  * **Format.** Each item is one checklist line under a `## YYYY-MM-DD` heading, the date it was opened, with the
+    newest date first. It opens with its criticality, `[RED]`, `[YELLOW]`, or `[GREEN]`, as its page defines them.
+  * **Order.** Within a date the items run `[RED]` → `[YELLOW]` → `[GREEN]`, so a developer reads the most critical
+    first. An item whose criticality changes moves within its date. Ticking an item does not move it.
+  * **Criticality.** The old text rarely states one. Propose it for each item in the map, and write the one the user
+    approved.
+  * **Dates.** An item takes the date its source gives, or else the date of the commit that first added its text
+    (`git log -S "<phrase>"`). An item found during the run takes the date of the run.
+  * **Pages from an earlier run.** Earlier versions of this command wrote `docs/tasks.md` and `docs/gaps-and-risks.md`.
+    `docs/tasks.md` moves to `docs/tasks/tasks.md` with `git mv`. `docs/gaps-and-risks.md` splits: Missing Or Stale,
+    Open Questions, and Wrong Comments And Docstrings go to `gaps.md`, Security goes to `risks.md`, and the old page is
+    removed. Their items take the format above. Each move is a row of the map, in Refresh mode too, and every link and
+    routing row that named an old page is updated.
 
 ## Splitting An Always-Loaded File
 
@@ -192,7 +222,7 @@ govern every record this command writes or moves. What follows is the part a mig
 When two sources disagree about what exists, the code decides. When they disagree about a rule, the decision with the
 later date wins (its `Created On`, or the date of the addition that states it), whatever its number, and an undated
 conflict is a question for the user. Never merge two versions into a third, and never settle a conflict silently.
-While the question is open, it stands in `docs/gaps-and-risks.md`.
+While the question is open, it stands in `docs/tasks/gaps.md`.
 
 ## Names And Case
 

@@ -11,9 +11,9 @@
 #   sh tasks-checker.sh < event.json     what Claude Code runs
 #   sh tasks-checker.sh --help           print this header
 #
-# The checklist is the first file found of $TASKS_CHECKER_FILE,
-# docs/tasks.md and tasks.md, relative to the repository root. An open
-# task is a line that starts with "- [ ]" ("*" or "+" also count).
+# The checklist is the first file found of $TASKS_CHECKER_FILE and
+# docs/tasks/tasks.md, relative to the repository root. An open task
+# is a line that starts with "- [ ]" ("*" and "+" too).
 #
 # The fingerprint of the last check is kept in the git directory, in
 # the file tasks-checker, so it is never committed. The first run in
@@ -49,7 +49,7 @@ cd "$root" || exit 0
 gitdir=$(git rev-parse --absolute-git-dir 2> /dev/null) || exit 0
 
 tasks=
-for candidate in "${TASKS_CHECKER_FILE:-}" docs/tasks.md tasks.md; do
+for candidate in "${TASKS_CHECKER_FILE:-}" docs/tasks/tasks.md; do
     if [ -n "$candidate" ] && [ -f "$candidate" ]; then
         tasks=$candidate
         break

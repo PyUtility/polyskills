@@ -34,7 +34,7 @@ Every `FAIL` is fixed. Every `WARN` is fixed, or explained in the report with th
 | Entry points | Under 15 lines, hand over to `AGENTS.md` in the form their vendor loads, nothing loaded twice |
 | Skills and agents | Standard frontmatter, names that match, a registry row, no stray `.md` file that a tool would load |
 | Vendor folders | Every pointer exists and matches its shared file; a link is stored, checked out, and resolved correctly, and no junction sits over it |
-| Pages | Relative links resolve with the exact case, every page is reachable, records are named `XXXXX-imperative-title.md` with no number twice, no paragraph stands in two files, component pages sit only in `docs/components/` and only where the code is mostly JavaScript or TypeScript |
+| Pages | Relative links resolve with the exact case, every page is reachable, records are named `XXXXX-imperative-title.md` with no number twice, no paragraph stands in two files, component pages sit only in `docs/components/` and only where the code is mostly JavaScript or TypeScript, and each checklist of `docs/tasks/` keeps its items under dated headings, newest first, each with its criticality, `[RED]` → `[YELLOW]` → `[GREEN]` within a date |
 | Repository | Nothing of the layout is ignored by git, no template text is left, no old location remains, no two paths differ only in case |
 
 </div>

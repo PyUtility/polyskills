@@ -1,0 +1,18 @@
+<div align = "center">
+
+# Tasks, Gaps, And Risks
+
+</div>
+
+<div align = "justify">
+
+The open work of the project, kept in three checklists. Read only the page the task needs:
+
+  * Read the pending tasks in [tasks.md](tasks.md), each with the conditions that prove it done.
+  * Analyze the current risks in [risks.md](risks.md): what could break, leak, or go wrong, and what limits it today.
+  * Check the pending gaps in [gaps.md](gaps.md): what is missing, out of date, or waiting for the owner's decision.
+
+Each page groups its items under the date they were opened, newest first. Within a date the most critical items come
+first, `[RED]` → `[YELLOW]` → `[GREEN]`, and each page defines the three for its own items.
+
+</div>

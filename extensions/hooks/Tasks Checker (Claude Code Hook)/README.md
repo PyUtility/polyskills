@@ -32,9 +32,9 @@ checklist and decides, and the hook makes sure it never forgets to look.
 
 ## The Checklist
 
-The hook reads the first file it finds of `$TASKS_CHECKER_FILE`, `docs/tasks.md`, and `tasks.md`, relative to the root
-of the repository. Without one, it does nothing. An open task is any line that starts with `- [ ]` (`*` or `+` also
-count), so any checklist works. This layout keeps the history readable:
+The hook reads the first file it finds of `$TASKS_CHECKER_FILE` and `docs/tasks/tasks.md`, relative to the root of the
+repository. Without one, it does nothing. An open task is any line that starts with `- [ ]` (`*` or `+` also count),
+so any checklist works. This layout keeps the history readable:
 
 ```markdown
 ## 2026-11-30
@@ -73,7 +73,7 @@ never loops.
 
 | Variable | Default | Description |
 | :---: | :---: | --- |
-| `TASKS_CHECKER_FILE` | none | The checklist, relative to the repository root, tried before `docs/tasks.md` and `tasks.md` |
+| `TASKS_CHECKER_FILE` | none | The checklist, relative to the repository root, tried before `docs/tasks/tasks.md` |
 
 </div>
 

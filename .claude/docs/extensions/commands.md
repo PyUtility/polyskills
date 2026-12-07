@@ -35,13 +35,18 @@
   * Its component page template, `resources/docs/components/page.md.template`, serves only a repository whose code is
     mostly JavaScript or TypeScript. Every other repository keeps component detail in `docs/ARCHITECTURE.md`, so a
     change to what a component page holds also touches `ARCHITECTURE.md.template`.
+  * `resources/docs/tasks/` holds three checklist templates, `tasks`, `gaps`, and `risks`, and the `README` that points
+    at them. They share one item format: dated `##` groups, newest first, and items that open with `[RED]`, `[YELLOW]`,
+    or `[GREEN]`, in that order within a date. A change to it touches all three templates, the Tasks, Gaps, And Risks
+    section of `migration.md`, and `check_checklists` in `check.sh`.
 
 ## Pitfalls And Limits
 
   * `check.sh` checks the repository it runs in (`git rev-parse --show-toplevel`). Test a change in a scratch git
     repository, not in this one.
-  * The template markers differ inside the command: `{name}` and `{{ OPTIONAL: ... }}` in its own templates, the
-    `make-adr` markers in the two decision templates.
+  * The template markers differ inside the command: `{name}`, `{{ OPTIONAL: ... }}`, and the criticality choice
+    `[RED/YELLOW/GREEN]` in its own templates, the `make-adr` markers in the two decision templates. `check.sh` takes
+    `[RED/YELLOW/GREEN]` outside a code span for template text, so a template that names it keeps it in a code span.
   * `check.sh` finds a one-word lower-case placeholder only by its word. A new one in a template, such as `{owner}`,
     needs its word in the lists of `check_placeholders`, or a page that keeps it passes.
   * `check.sh` takes a page with the heading `## Pitfalls And Limits` outside `docs/components/` for a component page

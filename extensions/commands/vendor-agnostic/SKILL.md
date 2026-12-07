@@ -89,7 +89,11 @@ docs/
     decisions/                   README.md and one XXXXX-imperative-title.md per decision
     components/                  JavaScript or TypeScript only: one page per component, mirroring the code
     <topic>.md                   a part split out of a page past 200 lines
-    gaps-and-risks.md, tasks.md  only when there is something to hold
+    tasks/                       dated checklists, each only when it holds an item
+        README.md                points at the checklists that exist
+        tasks.md                 tasks, each with its done criteria
+        gaps.md                  gaps, open questions, wrong comments and docstrings
+        risks.md                 risks, with what limits them and what would close them
 ```
 
 Create a folder only when it holds a file. `.agents/agents/` and `.agents/skills/` always exist, with a `.gitkeep` while
@@ -141,7 +145,7 @@ Copilot CLI, which defeats the rule.
     by file and line, without its value.
   * Hooks, settings, permissions, and workflows keep doing what they did. A path they name is updated in the same
     change.
-  * Source code is not touched. A wrong comment or docstring is recorded, not fixed.
+  * Source code is not touched. A wrong comment or docstring is recorded in `docs/tasks/gaps.md`, not fixed.
 
 ## Modes
 
@@ -154,7 +158,7 @@ The mode follows from the repository. State it before the map, and say whether t
 | :---: | --- | --- |
 | Create | No instruction file exists | Survey the code and the READMEs, and write the layout |
 | Migrate | Instruction files or scattered documents exist, and `AGENTS.md` does not route | The full workflow |
-| Refresh | `AGENTS.md` already routes into `docs/` | Run the check, show what would change, and after approval fix what drifted and wire the vendors that were named. Nothing is restructured, except the component pages of an earlier run (see [migration](references/migration.md)). |
+| Refresh | `AGENTS.md` already routes into `docs/` | Run the check, show what would change, and after approval fix what drifted and wire the vendors that were named. Nothing is restructured, except what an earlier run left where the layout no longer puts it: component pages, `docs/tasks.md`, and `docs/gaps-and-risks.md` (see [migration](references/migration.md)). |
 
 </div>
 
@@ -168,8 +172,8 @@ The mode follows from the repository. State it before the map, and say whether t
      branch such as `chore/vendor-agnostic`, and create it only when they agree.
   3. Run `scripts/check.sh` with the vendors for the baseline (see [validation](references/validation.md)).
   4. Find out whether `docs/` is published: `mkdocs.yml`, `docusaurus.config.*`, `docs/conf.py`, `.readthedocs.y*ml`,
-     `_config.yml`, or a Pages workflow. Decisions, gaps, and agent notes would go public with it. Ask whether to
-     exclude the new pages from the site or to use another root.
+     `_config.yml`, or a Pages workflow. Decisions, gaps, risks, and agent notes would go public with it. Ask whether
+     to exclude the new pages from the site or to use another root.
   5. `git check-ignore -v` names no path of the target layout. Where one is ignored, put a narrower ignore rule into the
      map, because an ignored `AGENTS.md` looks fine and is never committed.
   6. Read the hooks and permissions that fire on edits, so that none of them surprises you halfway.
@@ -202,10 +206,14 @@ Work one destination file at a time, and tick its rows off in the map.
      in the order they were accepted, with that date in `Created On`; when the text has none, take it from `git log`
      and say so in the record. A decision that only adds to an existing record joins it as a dated additional change
      (see [migration](references/migration.md)).
-  3. Reusable workflows become `.agents/skills/<name>/SKILL.md`, and personas `.agents/agents/<role>.md`, with the
+  3. Open work goes to `docs/tasks/`, never to one shared page: each task to `tasks.md`, each gap, open question, and
+     wrong comment to `gaps.md`, and each risk to `risks.md`, with `README.md` pointing at the pages that exist. Every
+     item is a checklist line under the date it was opened, newest date first, and opens with its criticality: within
+     a date the items run `[RED]` → `[YELLOW]` → `[GREEN]` (see [migration](references/migration.md)).
+  4. Reusable workflows become `.agents/skills/<name>/SKILL.md`, and personas `.agents/agents/<role>.md`, with the
      shared frontmatter of [vendors](references/vendors.md). Keys of one vendor go to its pointer.
-  4. Write only what you checked against the code. Keep the owner's wording where it is accurate.
-  5. Remove a source with `git rm` once its last row is ticked.
+  5. Write only what you checked against the code. Keep the owner's wording where it is accurate.
+  6. Remove a source with `git rm` once its last row is ticked.
 
 ### Step 5: Generate Thin Entry Points
 
@@ -261,7 +269,8 @@ Keep it short, in this order:
 | [`resources/CLAUDE.md.template`](resources/CLAUDE.md.template), [`GEMINI.md.template`](resources/GEMINI.md.template), [`copilot-instructions.md.template`](resources/copilot-instructions.md.template) | The entry points |
 | [`resources/SKILL.md.template`](resources/SKILL.md.template), [`agent.md.template`](resources/agent.md.template) | A shared skill, a shared agent |
 | [`resources/pointer-skill.md.template`](resources/pointer-skill.md.template), [`pointer-agent.md.template`](resources/pointer-agent.md.template) | The Claude Code pointers |
-| [`resources/docs/`](resources/docs/) | The pages: `README`, `ARCHITECTURE`, `PRODUCT`, gaps and risks, decisions (copies of the `make-adr` templates), the task checklist |
+| [`resources/docs/`](resources/docs/) | The pages: `README`, `ARCHITECTURE`, `PRODUCT`, and decisions (copies of the `make-adr` templates) |
+| [`resources/docs/tasks/`](resources/docs/tasks/) | The checklists of tasks, gaps, and risks, and the `README` that points at them |
 | [`resources/docs/components/page.md.template`](resources/docs/components/page.md.template) | One page per component, only in a repository whose code is mostly JavaScript or TypeScript |
 | [`references/migration.md`](references/migration.md) | Inventory, the map, where content goes, re-pointing, deleting |
 | [`references/vendors.md`](references/vendors.md) | What each vendor reads, shared frontmatter, native agent files |
@@ -270,9 +279,10 @@ Keep it short, in this order:
 
 </div>
 
-Templates mark a placeholder as `{name}` and an optional block as `{{ OPTIONAL: <when> ... }}`. The two decision
-templates are copies of the `make-adr` skill's and use its markers instead: `[...]` for a value, `{ ... }` for an
-instruction block, and a note in italics under each optional section.
+Templates mark a placeholder as `{name}`, an optional block as `{{ OPTIONAL: <when> ... }}`, and the criticality of a
+checklist item as `[RED/YELLOW/GREEN]`, which keeps one of its three words. The two decision templates are copies of the
+`make-adr` skill's and use its markers instead: `[...]` for a value, `{ ... }` for an instruction block, and a note in
+italics under each optional section.
 
 ## Working With Other Skills
 
@@ -291,7 +301,8 @@ instruction block, and a note in italics under each optional section.
   * Do not put a `README.md`, an index, or notes into `.agents/agents/` or `.agents/skills/`: tools load them.
   * Do not add tool names, models, or colors to a shared agent, or vendor keys to a shared skill.
   * Do not move the root `README.md`, the license, or any file another system looks up by name.
-  * Do not invent facts, commands, or pages to fill a template. Leave the slot out and record the gap.
+  * Do not invent facts, commands, or pages to fill a template. Leave the slot out and record the gap in
+    `docs/tasks/gaps.md`.
   * Do not edit user-level files such as `~/.claude/`, and do not commit or push unasked.
 
 ## Quick Checklist
@@ -301,6 +312,8 @@ instruction block, and a note in italics under each optional section.
   - [ ] Is every entry point under 15 lines, with a hand-over its vendor really loads?
   - [ ] Does `AGENTS.md` hold at most ten guardrails, the registry, the routing table, and the "DO NOT read" sentence?
   - [ ] Does every fact stand in one file, with every old copy gone?
+  - [ ] Do tasks, gaps, and risks each have their own checklist under `docs/tasks/`, with every item under its date,
+    opening with its criticality, and `[RED]` → `[YELLOW]` → `[GREEN]` within each date?
   - [ ] Does `docs/components/` exist only where the code is mostly JavaScript or TypeScript?
   - [ ] Do shared skills and agents carry only shared frontmatter, with every old limit kept in a vendor file?
   - [ ] Do the vendor folders point at `.agents/` in a way that works on every machine the repository is cloned to?
