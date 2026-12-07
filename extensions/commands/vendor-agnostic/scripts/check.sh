@@ -300,7 +300,7 @@ check_pages() {
 # a date run from [RED] to [YELLOW] to [GREEN]. Template text is left
 # to check_placeholders, which fails it.
 check_checklists() {
-    printf '%s\n' "$FILES" | grep -E '^docs/tasks/(tasks|gaps|risks)\.md$' | while IFS= read -r page; do
+    printf '%s\n' "$FILES" | grep -E '^docs/tasks/(tasks|gaps|risks|deferred)\.md$' | while IFS= read -r page; do
         [ -f "$page" ] || continue
         awk -v page="$page" '
             BEGIN { name[1] = "[RED]"; name[2] = "[YELLOW]"; name[3] = "[GREEN]" }

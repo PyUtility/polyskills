@@ -54,4 +54,4 @@ Read the row that matches the task, never a whole directory.
 | Product scope, domain rules, user flows | `docs/PRODUCT.md` |
 | {The topic of a page split out of another, or its code path} | `docs/{page}.md` |
 | Why something is the way it is | `docs/decisions/README.md`, then the matching record |
-| Open and completed tasks, known gaps, open questions, risks | `docs/tasks/README.md`, then the matching page |
+| Open and completed tasks, known gaps, open questions, risks, deferred work | `docs/tasks/README.md`, then the matching page |

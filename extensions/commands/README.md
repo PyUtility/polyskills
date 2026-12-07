@@ -19,7 +19,7 @@ a single command file.
 
 | Command | Arguments | Purpose |
 | :---: | :---: | --- |
-| [`/vendor-agnostic`](vendor-agnostic/SKILL.md) | `[vendor ...] [links=pointer\|symlink]` | Moves a repository to one shared layer (`AGENTS.md`, `.agents/`, `docs/`) with thin entry points for Claude Code, Gemini CLI and Antigravity, and GitHub Copilot |
+| [`/vendor-agnostic`](vendor-agnostic/SKILL.md) | `[vendor ...] [links=pointer\|symlink] [--clean-tasks] [--work-order]` | Moves a repository to one shared layer (`AGENTS.md`, `.agents/`, `docs/`) with thin entry points for Claude Code, Gemini CLI and Antigravity, and GitHub Copilot. Its flags tidy the checklists of `docs/tasks/` or order their open work. |
 
 </div>
 

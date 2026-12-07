@@ -16,6 +16,8 @@ checkout path. `CLAUDE.md` imports it, so it loads on every request: keep it sho
   * Tasks, gaps, and risks each get their own checklist, grouped under dated headings, newest first, with every item
     marked `[RED]`, `[YELLOW]`, or `[GREEN]` and sorted in that order within a date. Asked on 2026-12-07 for
     `/vendor-agnostic`.
+  * Never normalize line endings or flag CRLF and LF as a problem: git handles them, and the owner works on both
+    Windows and Linux. Leave each file's endings as they are. Asked on 2026-12-07.
 
 ## Environment
 

@@ -35,10 +35,13 @@
   * Its component page template, `resources/docs/components/page.md.template`, serves only a repository whose code is
     mostly JavaScript or TypeScript. Every other repository keeps component detail in `docs/ARCHITECTURE.md`, so a
     change to what a component page holds also touches `ARCHITECTURE.md.template`.
-  * `resources/docs/tasks/` holds three checklist templates, `tasks`, `gaps`, and `risks`, and the `README` that points
-    at them. They share one item format: dated `##` groups, newest first, and items that open with `[RED]`, `[YELLOW]`,
-    or `[GREEN]`, in that order within a date. A change to it touches all three templates, the Tasks, Gaps, And Risks
-    section of `migration.md`, and `check_checklists` in `check.sh`.
+  * `resources/docs/tasks/` holds four checklist templates, `tasks`, `gaps`, `risks`, and `deferred`, and the `README`
+    that points at them. They share one item format: dated `##` groups, newest first, and items that open with `[RED]`,
+    `[YELLOW]`, or `[GREEN]`, in that order within a date. A change to it touches all four templates, the Tasks, Gaps,
+    And Risks section of `migration.md`, `check_checklists` in `check.sh`, and the two files of `rules/`.
+  * `rules/` holds the jobs of the two flags: `clean-tasks.md` for `--clean-tasks` and `work-order.md` for
+    `--work-order`. Each runs only when the user gives its flag, never inside a migration or a refresh. On 2026-12-07
+    the owner chose to keep them in `rules/` rather than `references/`, for now.
 
 ## Pitfalls And Limits
 

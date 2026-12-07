@@ -81,6 +81,7 @@ that git ignores and that therefore stay untouched. Then wait.
 | A known gap, an open question, or a wrong code comment | `docs/tasks/gaps.md` (see **Tasks, Gaps, And Risks**) |
 | A risk, such as a security weakness | `docs/tasks/risks.md` |
 | A task with its done criteria | `docs/tasks/tasks.md` |
+| Work marked as deferred, postponed, or on hold | Its own page, and an entry in `docs/tasks/deferred.md` |
 | A repeatable workflow | `.agents/skills/<name>/SKILL.md` |
 | A role with a mandate | `.agents/agents/<role>.md` |
 | Anything only one vendor can use | That vendor's folder or entry point |
@@ -131,17 +132,25 @@ Open work never shares a page. Each kind has its own checklist under `docs/tasks
 | `tasks.md` | Work to do, each task with the conditions that prove it done |
 | `gaps.md` | What is missing or out of date, open questions such as a conflict between sources, and wrong comments and docstrings |
 | `risks.md` | What could break, leak, or go wrong, what limits it today, and what would close it |
+| `deferred.md` | The items the user deferred, each with who deferred it, why, and what waits for it, while the item stays on its page |
 
 </div>
 
-  * **Format.** Each item is one checklist line under a `## YYYY-MM-DD` heading, the date it was opened, with the
-    newest date first. It opens with its criticality, `[RED]`, `[YELLOW]`, or `[GREEN]`, as its page defines them.
+  * **Format.** Each item is one checklist line under a `## YYYY-MM-DD` heading, the date it was opened (in
+    `deferred.md`, the date it was deferred), with the newest date first. It opens with its criticality, `[RED]`,
+    `[YELLOW]`, or `[GREEN]`, as its page defines them.
   * **Order.** Within a date the items run `[RED]` → `[YELLOW]` → `[GREEN]`, so a developer reads the most critical
-    first. An item whose criticality changes moves within its date. Ticking an item does not move it.
+    first. An item whose criticality changes moves within its date. Ticking an item does not move it, and only
+    `--clean-tasks` removes a closed one (see [clean tasks](../rules/clean-tasks.md)).
   * **Criticality.** The old text rarely states one. Propose it for each item in the map, and write the one the user
     approved.
   * **Dates.** An item takes the date its source gives, or else the date of the commit that first added its text
     (`git log -S "<phrase>"`). An item found during the run takes the date of the run.
+  * **Deferred work.** Only the user defers. A source that marks an item as deferred, postponed, or on hold gives two
+    rows of the map: the item on its page, with its line ending in a pointer to `deferred.md`, and its entry there,
+    with the criticality of the item. The entry names the author of the commit that added the note
+    (`git log -S "<phrase>"`) and the reason the note gives; when it gives none, ask in the map. An item that only
+    looks stale is a gap, never a deferral.
   * **Pages from an earlier run.** Earlier versions of this command wrote `docs/tasks.md` and `docs/gaps-and-risks.md`.
     `docs/tasks.md` moves to `docs/tasks/tasks.md` with `git mv`. `docs/gaps-and-risks.md` splits: Missing Or Stale,
     Open Questions, and Wrong Comments And Docstrings go to `gaps.md`, Security goes to `risks.md`, and the old page is

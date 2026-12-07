@@ -1,4 +1,30 @@
-When a task is deferred always note them as to why and by whom (git author of the
-current working directory) the task was deferred and make a note of the same. In
-addition, you should also take a note of the tasks, gaps and risks which are
-blocked because of the deferred comment.
+<div align = "center">
+
+# Deferred Work
+
+</div>
+
+<div align = "justify">
+
+The tasks, gaps, and risks that the user deferred: who deferred each one, why, and the work that waits for it. It is one
+checklist, grouped under the date each item was deferred, newest date first. Only the user defers an item, and an agent
+writes its entry only when the user asks. The item stays open on its own page, `tasks.md`, `gaps.md`, or `risks.md`,
+and its line there ends with `Deferred: see [deferred.md](deferred.md#YYYY-MM-DD).` while the work waits.
+
+Each entry opens with the criticality of the item it defers, as the page of that item defines it, and within a date the
+entries run `[RED]` → `[YELLOW]` → `[GREEN]`. It links to the item at the date the item sits under, such as
+`[tasks.md](tasks.md#2026-11-30)`, names the person as `git config user.name` gives it, never with an email address,
+and lists under "Blocks" every item that waits for it.
+
+Tick an entry when the user resumes the work, add the date, `- [x] ... (resumed YYYY-MM-DD)`, and remove the pointer
+from the item. A resumed entry stays where it is until the user asks for a cleanup, which removes it a month after the
+work resumed.
+
+## {YYYY-MM-DD}
+
+  - [ ] **[RED/YELLOW/GREEN] {The item, as its page names it}.** In [{page}]({page}#{anchor}), deferred by {name}:
+    {Why it waits}. Blocks: {Each item that waits for it, with a link, or nothing}.
+  - [x] **[RED/YELLOW/GREEN] {The item, as its page names it}.** In [{page}]({page}#{anchor}), deferred by {name}:
+    {Why it waited}. Blocks: {Each item that waited for it, with a link, or nothing}. (resumed {YYYY-MM-DD})
+
+</div>

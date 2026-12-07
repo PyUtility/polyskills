@@ -5,11 +5,12 @@ description: >-
   vendor-agnostic layout: a routed `AGENTS.md`, entry points under 15 lines for Claude Code, Gemini CLI and Antigravity,
   and GitHub Copilot, shared skills and agents under `.agents/`, and one page per topic under `docs/`. OpenCode, Codex,
   and Cursor read the shared layer directly. A vendor name wires only that vendor; without one, every vendor is wired.
-  Explicit-invoke only: run it when the user types /vendor-agnostic or asks for the command by name, never on your own
-  initiative and never as a side effect of another task. Trigger phrases: the /vendor-agnostic command, "run
-  vendor-agnostic", "make this repository vendor-agnostic".
+  The flags --clean-tasks and --work-order run a job of their own on docs/tasks/ instead. Explicit-invoke only: run it
+  when the user types /vendor-agnostic or asks for the command by name, never on your own initiative and never as a side
+  effect of another task. Trigger phrases: the /vendor-agnostic command, "run vendor-agnostic", "make this repository
+  vendor-agnostic".
 disable-model-invocation: true
-argument-hint: "[vendor ...] [links=pointer|symlink]"
+argument-hint: "[vendor ...] [links=pointer|symlink] [--clean-tasks] [--work-order]"
 ---
 
 <div align = "center">
@@ -29,12 +30,14 @@ each vendor that needs one.
 
   1. Run this command only when the user invoked it: `/vendor-agnostic`, or a request that names it.
   2. Read this whole file, then each reference when its step begins: [migration](references/migration.md),
-     [vendors](references/vendors.md), [links](references/links.md), and [validation](references/validation.md).
+     [vendors](references/vendors.md), [links](references/links.md), and [validation](references/validation.md). With
+     `--clean-tasks` or `--work-order`, read its file in `rules/` instead, and skip the workflow.
   3. Find the folder of this command. Your tool names it when it loads this file (Claude Code calls it the base
-     directory). The templates are in `resources/` and the check is in `scripts/`. When they are not there, look in the
-     skill folders of the project and of the user. When they are nowhere, stop and say so. Never rebuild a template from
-     memory.
-  4. Change nothing before the user has approved the migration map of step 2. Reading is free.
+     directory). The templates are in `resources/`, the check is in `scripts/`, and the jobs of the flags are in
+     `rules/`. When they are not there, look in the skill folders of the project and of the user. When they are
+     nowhere, stop and say so. Never rebuild a template or a rule from memory.
+  4. Change nothing before the user has approved the migration map of step 2, or the cleanup list of `--clean-tasks`.
+     Reading is free.
   5. Ask when a source is unclear, two sources disagree, or a move could break something you cannot see. Guessing costs
      more than a question.
   6. The format skills the user or the project has installed govern every file this command writes. `AGENTS.md` and the
@@ -45,7 +48,7 @@ each vendor that needs one.
 ## Arguments
 
 ```text
-/vendor-agnostic [vendor ...] [links=pointer|symlink]
+/vendor-agnostic [vendor ...] [links=pointer|symlink] [--clean-tasks] [--work-order]
 ```
 
 The arguments are whatever the user typed after the command name, in any order.
@@ -56,6 +59,8 @@ The arguments are whatever the user typed after the command name, in any order.
 | :---: | :---: | :---: | --- |
 | `vendor` | `claude`, `gemini`, `copilot`, `opencode`, `codex`, `cursor` | Every vendor | The assistants to wire. Name the one in use to get only its files, or several. |
 | `links` | `pointer`, `symlink` | `pointer` | How `.claude/` reaches `.agents/` (see [links](references/links.md)) |
+| `--clean-tasks` | None | Off | Delete old closed items, merge duplicates, and link related items in `docs/tasks/` (see [clean tasks](rules/clean-tasks.md)) |
+| `--work-order` | None | Off | Print the order in which to do the open work of `docs/tasks/`, and write nothing (see [work order](rules/work-order.md)) |
 
 </div>
 
@@ -65,6 +70,9 @@ The arguments are whatever the user typed after the command name, in any order.
   * A vendor argument limits what is **wired**, never what is **read**. The shared layer is always built from every
     source in the repository, whichever vendor wrote it. The files of the vendors that were not named stay as they are,
     and the report names those that now repeat the shared layer.
+  * A flag runs only its own job, from its file in `rules/`, and never the migration. Neither job runs without its
+    flag, so a migration or a refresh never deletes a closed item. Given both flags, run the cleanup first, then the
+    work order. Given a flag with a vendor or `links=` argument, ask which the user meant.
 
 ## Target Layout
 
@@ -94,6 +102,7 @@ docs/
         tasks.md                 tasks, each with its done criteria
         gaps.md                  gaps, open questions, wrong comments and docstrings
         risks.md                 risks, with what limits them and what would close them
+        deferred.md              work the user deferred: who, why, and what it blocks
 ```
 
 Create a folder only when it holds a file. `.agents/agents/` and `.agents/skills/` always exist, with a `.gitkeep` while
@@ -206,10 +215,11 @@ Work one destination file at a time, and tick its rows off in the map.
      in the order they were accepted, with that date in `Created On`; when the text has none, take it from `git log`
      and say so in the record. A decision that only adds to an existing record joins it as a dated additional change
      (see [migration](references/migration.md)).
-  3. Open work goes to `docs/tasks/`, never to one shared page: each task to `tasks.md`, each gap, open question, and
-     wrong comment to `gaps.md`, and each risk to `risks.md`, with `README.md` pointing at the pages that exist. Every
-     item is a checklist line under the date it was opened, newest date first, and opens with its criticality: within
-     a date the items run `[RED]` → `[YELLOW]` → `[GREEN]` (see [migration](references/migration.md)).
+  3. Open work goes to `docs/tasks/` (see [migration](references/migration.md)), never to one shared page: each task to
+     `tasks.md`, each gap, open question, and wrong comment to `gaps.md`, and each risk to `risks.md`, with `README.md`
+     pointing at the pages that exist. An item the user deferred stays on its page, and its entry in `deferred.md` says
+     who deferred it, why, and what it blocks. Every item is a checklist line under the date it was opened, or deferred,
+     newest date first, and opens with its criticality: within a date the items run `[RED]` → `[YELLOW]` → `[GREEN]`.
   4. Reusable workflows become `.agents/skills/<name>/SKILL.md`, and personas `.agents/agents/<role>.md`, with the
      shared frontmatter of [vendors](references/vendors.md). Keys of one vendor go to its pointer.
   5. Write only what you checked against the code. Keep the owner's wording where it is accurate.
@@ -270,12 +280,13 @@ Keep it short, in this order:
 | [`resources/SKILL.md.template`](resources/SKILL.md.template), [`agent.md.template`](resources/agent.md.template) | A shared skill, a shared agent |
 | [`resources/pointer-skill.md.template`](resources/pointer-skill.md.template), [`pointer-agent.md.template`](resources/pointer-agent.md.template) | The Claude Code pointers |
 | [`resources/docs/`](resources/docs/) | The pages: `README`, `ARCHITECTURE`, `PRODUCT`, and decisions (copies of the `make-adr` templates) |
-| [`resources/docs/tasks/`](resources/docs/tasks/) | The checklists of tasks, gaps, and risks, and the `README` that points at them |
+| [`resources/docs/tasks/`](resources/docs/tasks/) | The checklists of tasks, gaps, risks, and deferred work, and the `README` that points at them |
 | [`resources/docs/components/page.md.template`](resources/docs/components/page.md.template) | One page per component, only in a repository whose code is mostly JavaScript or TypeScript |
 | [`references/migration.md`](references/migration.md) | Inventory, the map, where content goes, re-pointing, deleting |
 | [`references/vendors.md`](references/vendors.md) | What each vendor reads, shared frontmatter, native agent files |
 | [`references/links.md`](references/links.md) | Pointer files, symlinks, and why junctions are banned |
 | [`references/validation.md`](references/validation.md), [`scripts/check.sh`](scripts/check.sh) | The checks that end every run |
+| [`rules/clean-tasks.md`](rules/clean-tasks.md), [`rules/work-order.md`](rules/work-order.md) | The jobs of `--clean-tasks` and `--work-order` |
 
 </div>
 
@@ -303,6 +314,8 @@ italics under each optional section.
   * Do not move the root `README.md`, the license, or any file another system looks up by name.
   * Do not invent facts, commands, or pages to fill a template. Leave the slot out and record the gap in
     `docs/tasks/gaps.md`.
+  * Do not defer work on your own. Only the user defers an item, and you record it in `docs/tasks/deferred.md`.
+  * Do not delete a closed item outside `--clean-tasks`, and not before the user approved its cleanup list.
   * Do not edit user-level files such as `~/.claude/`, and do not commit or push unasked.
 
 ## Quick Checklist
@@ -314,6 +327,9 @@ italics under each optional section.
   - [ ] Does every fact stand in one file, with every old copy gone?
   - [ ] Do tasks, gaps, and risks each have their own checklist under `docs/tasks/`, with every item under its date,
     opening with its criticality, and `[RED]` → `[YELLOW]` → `[GREEN]` within each date?
+  - [ ] Does every deferred item stay open on its page, with an entry in `docs/tasks/deferred.md` that names who
+    deferred it, why, and what it blocks?
+  - [ ] Did `--clean-tasks` or `--work-order` run only because the user gave its flag, and run nothing else?
   - [ ] Does `docs/components/` exist only where the code is mostly JavaScript or TypeScript?
   - [ ] Do shared skills and agents carry only shared frontmatter, with every old limit kept in a vendor file?
   - [ ] Do the vendor folders point at `.agents/` in a way that works on every machine the repository is cloned to?
