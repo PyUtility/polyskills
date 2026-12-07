@@ -14,3 +14,13 @@
 #
 #   flake8 <package>
 flake8==<x.y.z>
+
+# The type checking standard is `mypy.ini` at the repository root, which
+# names the packages to check, so run a bare `mypy`. A plugin listed there
+# imports its library, which is why mypy shares this environment with the
+# runtime dependencies.
+mypy==<x.y.z>
+
+# ? <stubs for a runtime dependency that ships no type hints, preferred to
+# an `ignore_missing_imports` section in mypy.ini.>
+types-<package>==<x.y.z>

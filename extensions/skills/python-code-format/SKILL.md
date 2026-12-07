@@ -28,8 +28,10 @@ coding, and try to reuse already existing code (DRY principle of coding).
      from PEP 8 (for example `arg : int` or `ge = 10`), the skill and `.flake8` take precedence.
   3. Always check if .flake8 file is present in the project root and follow the linting standard. Create the file or
      align it with the template as described in the **Flake8 Configuration** section.
-  4. Always try to use the Python agents when they are available - see the **Python Agents** section.
-  5. Apply every rule before generating output. Read the entire skill file.
+  4. Always check if `mypy.ini` file is present in the project root, and create it from the template when it is missing
+     as described in the **Mypy Configuration** section.
+  5. Always try to use the Python agents when they are available - see the **Python Agents** section.
+  6. Apply every rule before generating output. Read the entire skill file.
 
 Never skip reading the skill or its resources even for small changes.
 
@@ -337,6 +339,7 @@ module/
         ...
 .flake8
 .gitignore
+mypy.ini
 pyproject.toml
 ...
 ```
@@ -360,6 +363,30 @@ alignment, and blank line rules of this skill. Check the project root before wri
 
 After writing code, run `flake8` (when available) on the changed files or package directories and fix every reported
 violation. Never run a bare `flake8 .` - it also walks a virtual environment in the project root.
+
+### Mypy Configuration
+
+The `mypy.ini` file in the project root is the type checking standard, and it enforces the **Type Hinting** rules. The
+default configuration is [`resources/mypy.ini.template`](./resources/mypy.ini.template). Check the project root before
+writing any code and act as below:
+
+  * **File is missing** - create `mypy.ini` from the template in the exact same layout. Replace `<x.y>` with the lowest
+    Python version in `requires-python` of `pyproject.toml`, `<package>` with the package name, and
+    `<additional-directory>` with a directory to skip (or remove that entry).
+  * **Plugins** - keep a plugin in `plugins`, with its own section (such as `[pydantic-mypy]` for `pydantic.mypy`), only
+    when the package imports the library of that plugin. Remove both when it does not, and remove the `plugins` option
+    when no plugin is left. Never add a deprecated plugin, such as the SQLAlchemy or the NumPy plugin.
+  * **Per-module sections** - keep a `[mypy-<module>.*]` section (such as `[mypy-asyncpg.*]`) only for a third-party
+    module that the package imports, that ships no type hints, and that has no stubs installed. Add one for each such
+    module, and prefer installing its stubs (for example `types-PyYAML`) to ignoring the import.
+  * **Configured elsewhere** - mypy reads a single configuration file and `mypy.ini` comes first, so a new `mypy.ini`
+    silently replaces a `[tool.mypy]` section in `pyproject.toml`, a `[mypy]` section in `setup.cfg`, or a `.mypy.ini`.
+    When one of them exists, ask the user before creating `mypy.ini`.
+  * **File exists** - keep its settings as they are. When a change starts importing a library that needs a plugin or a
+    per-module section, ask the user before adding it; never add it silently.
+
+Keep every comment of `mypy.ini` on a line of its own: configparser reads a comment written after a value as part of
+that value, which breaks the option.
 
 ### Requirements Files
 
@@ -438,6 +465,8 @@ can be easily extended.
   - [ ] Is PEP production style with DRY principle followed in writing code?
   - [ ] Is `.flake8` in the project root and aligned with the template (missing ignore codes confirmed by the user)?
   - [ ] Does the changed code pass `flake8` with the project configuration?
+  - [ ] Is `mypy.ini` in the project root (created from the template when missing), with a plugin or a per-module
+    section only for a library the package imports?
   - [ ] Was a requirements file created, updated, or tested in a `venv` only because the user asked for it?
   - [ ] Does every requirements file follow the templates (exact pins, `### Group ###` headers, `# !` / `# ?` notes)?
   - [ ] Did I use the Python agents the task needs when available - and when missing, did I ask the user (recommending

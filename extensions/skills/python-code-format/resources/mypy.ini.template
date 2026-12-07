@@ -1,0 +1,105 @@
+# Package uses mypy for Static Type Checking, run a bare `mypy` from the root
+# docs: https://mypy.readthedocs.io/en/stable/config_file.html
+# The file is read by configparser, which keeps a comment written after a
+# value as part of that value, so every comment sits on a line of its own.
+[mypy]
+    # Check the code against the lowest version in `requires-python` of
+    # pyproject.toml, written as MAJOR.MINOR (for example 3.12)
+    python_version = <x.y>
+
+    # A bare `mypy` checks only these paths, so it never walks a virtual
+    # environment; separate more than one package with commas
+    files = <package>
+
+    # Exclude the directory to reduce mypy traverse when a directory is
+    # given on the command line. The value is a verbose (?x) regex, matched
+    # against the path with forward slashes on every platform.
+    exclude = (?x)(
+            # .git is for version control, no need to traverse
+            ^\.git/
+
+            # .github/gitlab is standard file for compliance files
+            | ^\.github/
+            | ^\.gitlab/
+
+            # incoming the agentic era, ignore configuration directory
+            | ^\.claude/
+            | ^\.copilot/
+            | ^\.cursor/
+            | ^\.gemini/
+
+            # ignore following house-keeping/dev directories from checks
+            | ^docs/
+            | ^examples/
+
+            # standard logging directory for in-file/localhost executions
+            | ^logs/
+
+            # exclude virtual environment directories, installed packages
+            | ^env/
+            | ^venv/
+
+            # additional repository directory not required to traverse
+            | ^<additional-directory>/
+        )
+
+    # Every parameter and return type carries a hint in the house style,
+    # and mypy enforces it. `strict = True` turns these flags on and more,
+    # but its list changes between releases, so each flag is named here.
+    disallow_untyped_defs = True
+    disallow_incomplete_defs = True
+    disallow_untyped_decorators = True
+
+    # Still check the body of a function that carries no type hints
+    check_untyped_defs = True
+
+    # A generic type names its parameters: `list[int]`, never a bare `list`
+    disallow_any_generics = True
+
+    # Report an `Any` returned from a function with a concrete return type
+    warn_return_any = True
+
+    # Report a `cast()` or a `# type: ignore` that is no longer needed, and
+    # a per-module section below that matches no module of the package
+    warn_redundant_casts = True
+    warn_unused_ignores = True
+    warn_unused_configs = True
+
+    # Report `==` and `in` between types that can never compare equal
+    strict_equality = True
+
+    # Show the column and the source line of every error
+    show_column_numbers = True
+    pretty = True
+
+    # List a plugin only when the package imports its library, and keep the
+    # plugin's own section below with it: mypy imports every plugin when it
+    # starts, and stops with an error where the library is not installed.
+    # Separate more than one plugin with commas, and remove the option when
+    # no plugin is left. Never list the deprecated sqlalchemy.ext.mypy.plugin
+    # (SQLAlchemy 2.0 types its models through `Mapped[]`) or the deprecated
+    # numpy.typing.mypy_plugin (NumPy 2.3 infers its types without it).
+    #   pydantic.mypy - pydantic models, settings in [pydantic-mypy]
+    plugins = pydantic.mypy
+
+# Settings of the pydantic.mypy plugin, kept and removed with the plugin
+# docs: https://pydantic.dev/docs/validation/latest/integrations/dev-tools/mypy/
+[pydantic-mypy]
+    # The __init__ of a model takes the type of each field instead of Any
+    init_typed = True
+
+    # The __init__ of a model refuses a keyword that is not one of its fields
+    init_forbid_extra = True
+
+    # Report an alias that is not a string literal when the model cannot be
+    # filled by field name, as mypy cannot check the keyword it expects
+    warn_required_dynamic_aliases = True
+
+# One section for each third-party module that the package imports and
+# that ships no type hints. Install its stubs when they exist (for example
+# `types-PyYAML` for yaml, or `asyncpg-stubs` for asyncpg), which makes the
+# section unnecessary. Remove a section when the package stops importing
+# its module; `warn_unused_configs` reports one that is left behind.
+[mypy-asyncpg.*]
+    # asyncpg ships no type hints, so mypy does not look for them
+    ignore_missing_imports = True
