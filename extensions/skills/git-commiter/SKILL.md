@@ -30,8 +30,8 @@ grammar that is not documented here.
   2. Run `git diff --stat` (and `git diff <file>` for each file) to understand what actually changed.
   3. Decide the **commit topology**: one focused commit, or one commit per logically independent file.
   4. Pick the correct **emoji + Conventional Commit type** for each commit (see the vocabulary table below).
-  5. Write the message to a temp file under `.git/` and commit with `git commit -F <file>` to avoid shell-quoting
-     issues.
+  5. Write the message to the file that `git rev-parse --git-path COMMIT_MSG.txt` names and commit with
+     `git commit -F <file>` to avoid shell-quoting issues.
   6. Append a `Co-authored-by` trailer that matches the **model used** to author the change (see the Co-author Trailer
      table); never default to Copilot. Omit the trailer entirely if no AI assistant co-authored the commit.
 
@@ -147,13 +147,17 @@ Before writing any commit message, follow this exact sequence:
   4. **Choose topology** - one commit or several? Use the per-file policy above.
   5. **Draft messages** - subject + structured body for each commit.
   6. **Verify** - run the project's tests / linters before committing if the change touches code.
-  7. **Commit** - via `git commit -F .git/COMMIT_MSG_<n>.txt`, then delete the temp file.
+  7. **Commit** - via `git commit -F <file>` with the file `git rev-parse --git-path COMMIT_MSG.txt` names, then delete
+     the file.
   8. **Confirm** - `git log --oneline -5` to verify the new commit(s) landed correctly.
 
 ## Commit Execution Recipe
 
 Because Windows shells (PowerShell, cmd) mangle multi-line strings and emoji glyphs, **always** write the commit message
-to a temporary file under `.git/` and pass it via `-F`. Never use `git commit -m "..."` for non-trivial messages.
+to a temporary file and pass it via `-F`. Never use `git commit -m "..."` for non-trivial messages. Put the file at the
+path that `git rev-parse --git-path COMMIT_MSG.txt` prints, never at a path built from `.git/` by hand: in a linked
+worktree or a submodule, `.git` is a file, not a folder. Use the one name `COMMIT_MSG.txt` for every commit, and delete
+the file after each one.
 
 ```python
 # canonical Python recipe used throughout this repository
@@ -161,7 +165,13 @@ import os
 import subprocess
 
 repo = "<absolute-path-to-repo>"
-msg_path = os.path.join(repo, ".git", "COMMIT_MSG.txt")
+
+# --git-path prints a path relative to cwd, or an absolute one in a
+# linked worktree or a submodule; os.path.join() keeps that unchanged
+msg_path = os.path.join(repo, subprocess.run(
+    ["git", "rev-parse", "--git-path", "COMMIT_MSG.txt"],
+    cwd = repo, check = True, capture_output = True, text = True
+).stdout.strip())
 
 # choose the Co-authored-by trailer from the model used (see the
 # table); do not hard-code Copilot. Use Claude's trailer when Claude
@@ -205,12 +215,6 @@ their content verbatim.
 ✨🚧 initialize polyskills/error/... and polyskills/extensions/... module
 ```
 
-## Pre-Commit Hooks
-
-The repository ships a pre-commit hook that may **rewrite the commit SHA** and **prepend additional emoji** to the
-subject (e.g. transforming `feat(...)` into `✨🤖 feat(...)`). This is expected. Always inspect the final subject with
-`git log --oneline -1` after committing to confirm the result, and never re-amend solely to "fix" hook-injected emoji.
-
 ## Hard Don'ts
 
   * Never commit without an emoji prefix - this is **mandatory** in every commit on every branch.
@@ -237,7 +241,7 @@ Before invoking `git commit`, tick every box:
   - [ ] `Co-authored-by` trailer matches the model used (not defaulted to Copilot), or is omitted if no AI assistant.
   - [ ] Multi-file commits respect the per-file policy.
   - [ ] Tests / linters were run when the change touches code.
-  - [ ] Commit was created via `git commit -F <tempfile>`, not `-m`.
+  - [ ] Commit was created via `git commit -F` with the file `git rev-parse --git-path COMMIT_MSG.txt` names, not `-m`.
   - [ ] `git log --oneline -1` was inspected after committing.
 
 </div>
