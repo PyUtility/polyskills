@@ -65,8 +65,8 @@ The agent must produce all of the following before exiting:
      agent has one (for example the `sql` tool's `todos` and `todo_deps` tables); otherwise return it in the hand-off
      for the main session to persist. Each todo description must be self-contained so the executor can act without
      re-reading the plan.
-  4. An *agent orchestration table* (see below) declaring only the agents this task needs - chosen with the **Task
-     Routing** table in `python-coding.md` - and which of them run in parallel or sequentially.
+  4. An *agent orchestration table* (see below) declaring only the agents this task needs, and which of them run
+     in parallel or sequentially.
   5. A list of *open questions* with proposed defaults for every unknown below 95% confidence - asked through the
      runtime's question tool when the agent has one, otherwise returned for the main session to ask the user.
 

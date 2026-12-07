@@ -2,7 +2,7 @@
 
 # AI Agents Extensions
 
-[![Python Coding Agents](https://img.shields.io/badge/Python-%20Coding%20Agents-3776AB?style=plastic&logo=python)](python/python-coding.md)
+[![Python Coding Agents](https://img.shields.io/badge/Python-%20Coding%20Agents-3776AB?style=plastic&logo=python)](python/)
 [![SQL Coding Agents](https://img.shields.io/badge/SQL-%20Coding%20Agents-orange?style=plastic)](sql/sql-coding.md)
 
 </div>
@@ -39,20 +39,21 @@ grant, so they can investigate but never mutate the tree.
 
 ## 🚀 Getting Started
 
-  1. Open the language folder for your work, for example [python/](python/) or [sql/](sql/), and read its orchestrator
-     first ([python-coding.md](python/python-coding.md) or [sql-coding.md](sql/sql-coding.md)). It is the entry point,
-     routes each task to only the agents it needs, and defines the full pipeline.
+  1. Find the entry point of the suite for your work. It routes each task to only the agents it needs and defines the
+     full pipeline. The Python suite in [python/](python/) runs from the `python-code-format` skill with `--full-suite`
+     ([full-suite.md](../skills/python-code-format/references/full-suite.md)); the SQL suite in [sql/](sql/) starts
+     from its orchestrator, [sql-coding.md](sql/sql-coding.md).
   2. Install the agents where your tool can find them (see *Registering Agents* below).
   3. Delegate work either by naming an agent directly or by describing a task that matches its `description` and letting
      the orchestrator route it. A planning request lands on `python-code-planning`; a stack trace lands on
      `python-code-debugger`.
   4. Let each phase gate the next. Nothing gets optimized or hardened until the correctness phases are green, and a
-     task never starts an agent it does not need (see the **Task Routing** table of each orchestrator).
+     task never starts an agent it does not need (see the **Task Routing** table of each entry point).
 
 ### The Python Agent Suite
 
-Seven agents cover a Python change end to end. Phases `3A` and `3B` run at the same time; every other phase is
-sequential.
+Six agents and the main session cover a Python change end to end. Phases `3A` and `3B` run at the same time; every
+other phase is sequential.
 
 <div align = "center">
 
@@ -103,7 +104,8 @@ debugger together because both are read-only and share no writes. The SQL suite 
 6  python-code-security        defensive audit, terminal gate
 ```
 
-A subagent cannot spawn other subagents, so the DAG in each orchestrator ([python-coding.md](python/python-coding.md),
+A subagent cannot spawn other subagents, so the DAG of each suite
+([full-suite.md](../skills/python-code-format/references/full-suite.md) of the `python-code-format` skill, and
 [sql-coding.md](sql/sql-coding.md)) is a specification the main session follows, not something one agent runs on its
 own. The gate between phases is the point: the optimizer
 refuses to touch code the reviewer and debugger have not cleared, and the security audit runs last, on code that is

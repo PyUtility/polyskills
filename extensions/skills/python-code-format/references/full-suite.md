@@ -1,38 +1,60 @@
----
-name: python
-description: >-
-  Orchestrator for every Python (`*.py`) change. It routes each task to only the Python agents that task needs -
-  planning, reviewing, debugging, testing, optimization, and security - and runs them in phase order: planning first,
-  the reviewer and debugger in parallel after the implementation, then testing, optimization, and the security audit.
-  It never starts agents the task does not need. Use this agent for all Python file changes - MUST BE USED for Python
-  projects unless explicitly told not to.
-color: green
-model: inherit
-tools: Read, Grep, Glob, Bash, Write, Edit
----
-
 <div align = "center">
 
-# Python Coding Agent
+# Full Agent Suite
 
 </div>
 
 <div align = "justify">
 
-The Python Coding agent orchestrates the Python agent suite to plan, implement, review, debug, test, optimize, and audit
-a change, in that order. The phases form a DAG and the phase numbers are strict: an agent never runs before the agents
-it depends on, and the reviewer and debugger may run concurrently because both are read-only and share no writes. The
-suite is a toolbox, not a fixed pipeline - each task runs only the agents it needs.
+Read this file only when the user asked for the full agent suite: `--full-suite` among the arguments of the skill
+(`/python-code-format --full-suite` in Claude Code, `$python-code-format --full-suite` in Codex), or a request for the
+full Python agent suite in other words. Without that request the skill runs alone and starts no agent.
+
+The suite is six Python agents from [PyUtility/polyskills](https://github.com/PyUtility/polyskills), in the folder
+`extensions/agents/python/`. A subagent cannot start other subagents, so the main session routes the task, runs only the
+agents the task needs in the order of the **Orchestration Matrix**, and implements the change itself with this skill.
+The suite is a toolbox, not a fixed pipeline - each task runs only the agents it needs.
 
 ## Getting Started
 
   1. Read the task and classify it with the **Task Routing** table below. Select only the agents that task needs.
-  2. Check that the selected agents are available. If any is missing, follow the warning and the options in the
-     `python-code-format` skill (**Python Agents** section) - never continue silently.
+  2. Decide how the selected agents run (see **Running The Agents**).
   3. Run the selected agents in phase order, honouring the gates in the **Orchestration Matrix**. A gate applies only
      between agents that actually run for the task.
-  4. Implement Phase 2 in the main session with the `python-code-format` skill.
+  4. Implement Phase 2 in the main session with this skill.
   5. Report which agents ran, which were skipped and why, and the outcome of every gate.
+
+## Running The Agents
+
+<div align = "center">
+
+| Situation | What To Do |
+| :---: | --- |
+| Your tool lists the agents and can start subagents | Start each selected agent as a subagent when its phase begins. Pass it the task, the plan, and the report of the phase before it. |
+| The agent files are present, but your tool cannot start subagents | Do each phase yourself: read the agent's file in full when its phase begins and follow it. An agent whose `tools` list has no `Write` or `Edit` is read-only, so its phase edits nothing. |
+| The agents are missing | Tell the user once which agents are missing and where they come from, and ask how to go on (see below). |
+
+</div>
+
+The agents are present when your tool lists them, or when their files sit in a folder your tool reads agents from. Look
+only where your own tool looks.
+
+When they are missing, offer two options and recommend the first:
+
+  1. **Install the suite.** Once the user agrees, fetch the folder into the folder your tool reads agents from (in
+     Claude Code, `~/.claude/agents/` or `<project>/.claude/agents/`), and check that the tool lists the agents before
+     going on:
+
+     ```shell
+     $ pip install polyskills
+     $ polyskills manager https://github.com/PyUtility/polyskills --source ./extensions/agents \
+           --name python --destination <agent folder of your tool>/python agents
+     ```
+
+  2. **Continue with the skill alone.** Implement the change with this skill, and say in the final report that the
+     agent phases were skipped.
+
+Never install anything without the user's agreement.
 
 ## Task Routing
 
@@ -76,27 +98,6 @@ start an agent only because it exists in the suite.
 When a phase is skipped, the next selected agent depends on the last phase that ran. In a bug fix, the debugger runs
 first against the code that already exists, before the fix is written.
 
-## Sub-Agents
-
-The suite ships these sub-agents. Each uses the `model`, `color`, and `tools` from its own frontmatter and falls back to
-this agent's defaults when a key is missing:
-
-  * [`python-code-planning`](python-planning.md) - plans the change and its todos (read-only).
-  * [`python-code-reviewer`](python-reviewer.md) - reviews the diff against the skill (read-only).
-  * [`python-code-debugger`](python-debugger.md) - reproduces failures and pins the root cause (read-only).
-  * [`python-code-testing`](python-testing.md) - locks correctness in with deterministic tests.
-  * [`python-code-optimization`](python-optimization.md) - makes measured performance and DRY improvements.
-  * [`python-code-security`](python-security.md) - runs the defensive security audit, the terminal gate.
-
-A subagent cannot start other subagents, so the main session runs the routing and the matrix itself. When this file runs
-as a subagent, it implements Phase 2 and reports back which of the selected phases still need to run.
-
-## Skill Reference
-
-For Python coding patterns, security examples, and code samples, always use the `python-code-format` skill alongside
-this agent. If the skill is not available in the system, ask the user to confirm before continuing without it (very
-important).
-
 ## Coding Mindset
 
 Every agent should answer the question: "would this code pass at a top Python shop or an open-source project?" and
@@ -104,10 +105,12 @@ should always check whether groups of code can be streamlined to follow the DRY 
 
 ## Quick Checklist
 
+  - [ ] Did the user ask for the full suite, with `--full-suite` or in other words?
   - [ ] Did I route the task and start only the agents it needs?
-  - [ ] Were the selected agents available, or did the user choose how to proceed after the warning?
   - [ ] Did the selected agents run in phase order, with the reviewer and debugger in parallel when both ran?
   - [ ] Did every gate between the selected agents pass before the next agent started?
-  - [ ] Did I report which agents ran, which were skipped, and why?
+  - [ ] When I ran a phase myself, did the phase of a read-only agent edit nothing?
+  - [ ] Did I install nothing without the user's agreement?
+  - [ ] Did I report which agents ran, which were skipped and why, and the outcome of every gate?
 
 </div>

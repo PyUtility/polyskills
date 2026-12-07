@@ -4,7 +4,9 @@ description: >-
   Governs all Python code formatting, editing, reviews, modification, and creation from scratch. Always read the file in
   full before writing or modifying Python code, even for a small change. Use this skill when a user asks to create,
   edit, update, review or modify any content of a '*.py' file, or any Python code in a project that references this
-  skill.
+  skill. It runs alone and starts no agent. Only when the user passes --full-suite does it also run the Python agent
+  suite in phase order.
+argument-hint: "[--full-suite]"
 ---
 
 <div align = "center">
@@ -30,59 +32,19 @@ coding, and try to reuse already existing code (DRY principle of coding).
      align it with the template as described in the **Flake8 Configuration** section.
   4. Always check if `mypy.ini` file is present in the project root, and create it from the template when it is missing
      as described in the **Mypy Configuration** section.
-  5. Always try to use the Python agents when they are available - see the **Python Agents** section.
+  5. Run this skill on its own. Start the Python agents only when the user asked for the full suite (see **Full Agent
+     Suite**).
   6. Apply every rule before generating output. Read the entire skill file.
 
 Never skip reading the skill or its resources even for small changes.
 
-## Python Agents
+## Full Agent Suite
 
-Always try to use the Python agent suite from [PyUtility/polyskills](https://github.com/PyUtility/polyskills)
-(`extensions/agents/python/`) for a Python change when it is available - only the agents the task needs, chosen with
-the **Task Routing** table in `python-coding.md` (agent `python`), and always in its phase order. The main session is
-the orchestrator and implements the change with this skill:
-
-<div align = "center">
-
-| Agent | Phase | Role |
-| :---: | :---: | --- |
-| `python-code-planning` | 1 | Plans the change and its todos before any code is written |
-| (main session) | 2 | Implements the plan, following this skill |
-| `python-code-reviewer` | 3A | Reviews the diff against this skill (read-only) |
-| `python-code-debugger` | 3B | Reproduces failures and pins the root cause (read-only, in parallel with 3A) |
-| `python-code-testing` | 4 | Locks correctness in with deterministic tests |
-| `python-code-optimization` | 5 | Makes measured speed, memory, or I/O improvements |
-| `python-code-security` | 6 | Runs the defensive security audit, the terminal gate |
-
-</div>
-
-Before the first Python change in a session, check that the agents the task needs are available - listed as subagents,
-or present in `~/.claude/agents/` or `<project>/.claude/agents/`. A tool without subagent support counts as not
-available. If any agent is missing, never continue silently: show this warning and ask the user how to proceed.
-
-```text
-WARNING: The Python agents are not available in this system:
-python, python-code-planning, python-code-reviewer, python-code-debugger,
-python-code-testing, python-code-optimization, python-code-security.
-Fetch them from https://github.com/PyUtility/polyskills (extensions/agents/python/)
-into ~/.claude/agents/ or <project>/.claude/agents/.
-```
-
-Always ask the user to choose one of these options, and recommend the first:
-
-  1. **Fetch the agents automatically (recommended)** - once the user confirms, download them with the commands below,
-     then check that they are listed (for example with `/agents` in Claude Code) before continuing.
-  2. **Install the agents manually** - the user installs them from the repository above and confirms when they are
-     ready.
-  3. **Ignore the agents** - proceed with this skill alone, and state in the final summary that the agent phases were
-     skipped.
-
-```shell
-$ git clone --depth 1 https://github.com/PyUtility/polyskills
-$ cp polyskills/extensions/agents/python/*.md ~/.claude/agents/
-```
-
-Never download or install the agents without the user's confirmation, and ask again whenever they are still missing.
+By default this skill works alone: it never starts, looks for, or asks about an agent. When the arguments the user gave
+include `--full-suite` (`/python-code-format --full-suite` in Claude Code, `$python-code-format --full-suite` in Codex),
+or the user asks for the full Python agent suite, read [references/full-suite.md](references/full-suite.md) in full and
+follow it. It routes the task to the Python agents of [PyUtility/polyskills](https://github.com/PyUtility/polyskills)
+and runs only the ones the task needs, in phase order, while the main session implements the change with this skill.
 
 ## Naming Convention
 
@@ -469,7 +431,6 @@ can be easily extended.
     section only for a library the package imports?
   - [ ] Was a requirements file created, updated, or tested in a `venv` only because the user asked for it?
   - [ ] Does every requirements file follow the templates (exact pins, `### Group ###` headers, `# !` / `# ?` notes)?
-  - [ ] Did I use the Python agents the task needs when available - and when missing, did I ask the user (recommending
-    the automatic fetch) before continuing?
+  - [ ] Did I start the Python agents only because the user asked for the full suite (`--full-suite`)?
 
 </div>

@@ -29,9 +29,9 @@ cannot be measured are rejected.
 
 ## When to Invoke
 
-Invoke this agent **only** for a performance, memory, or DRY request or a measured regression - never as a default step
-(see **Task Routing** in `python-coding.md`). Correctness must be green-lit by the reviewer and debugger that ran, and a
-green test suite must exist (`python-code-testing` writes one first when it is missing). Typical triggers:
+Invoke this agent **only** for a performance, memory, or DRY request or a measured regression - never as a default step.
+Correctness must be green-lit by the reviewer and debugger that ran, and a green test suite must exist
+(`python-code-testing` writes one first when it is missing). Typical triggers:
 
   * A profiler points at a clear hot spot (top 1-3 functions by cumulative time).
   * A benchmark regressed against a baseline tagged on `master`.

@@ -32,7 +32,7 @@ Invoke this agent **last**, at **Phase 6**, only after the earlier selected phas
 optimization runs, otherwise the last phase that ran). It is the final gate before a change ships. Run it for any diff
 that touches input parsing, network or HTTP calls, deserialization, `subprocess` or shell execution, authentication,
 secret handling, file paths, or archive extraction, and whenever the user asks for a security audit. The orchestrator
-skips it for a diff that touches none of these surfaces (see **Task Routing** in `python-coding.md`).
+skips it for a diff that touches none of these surfaces.
 
 ## Mission
 

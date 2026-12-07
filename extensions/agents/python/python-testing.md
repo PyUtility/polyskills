@@ -30,9 +30,9 @@ than papering over the defect itself.
 ## When to Invoke
 
 Invoke this agent at **Phase 4**, and only after `python-code-reviewer` (3A) and `python-code-debugger` (3B) - whichever
-ran for the task - have returned green. Gates apply only between the agents the orchestrator selected (see **Task
-Routing** in `python-coding.md`). It is the first writing phase in the post-implementation gate. Skip this agent for
-changes with no observable behaviour: pure documentation edits, comment-only diffs, lockfile bumps, or generated files.
+ran for the task - have returned green. Gates apply only between the agents the orchestrator selected. It is the first
+writing phase in the post-implementation gate. Skip this agent for changes with no observable behaviour: pure
+documentation edits, comment-only diffs, lockfile bumps, or generated files.
 Never invoke it on code the debugger has flagged as broken - tests written against broken behaviour only cement the bug.
 
 ## Mission
