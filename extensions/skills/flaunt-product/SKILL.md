@@ -3,9 +3,8 @@ name: flaunt-product
 description: >-
   Rewrites or drafts business prose so a product, project or result lands with senior executives as a
   bold, polished, high-impact story. It names deliverables like products, opens on the gap they close,
-  leads with one headline number, lifts the vocabulary with current AI and industry terms, binds every
-  technical and architecture detail into business language such as "end-to-end, AI-agnostic automated
-  solution", and weaves in gracious credit to leadership, while every number, date, owner and
+  leads with one headline number, lifts the vocabulary with current AI and industry terms, turns every
+  technical detail into business language, and credits leadership, while every number, date, owner and
   capability stays true.
   Explicit-invoke only. Trigger phrases include the /flaunt-product command, "flaunt this", "make this
   sound impressive", "make it executive-ready", "make it boardroom-ready", "pitch this to leadership",

@@ -5,14 +5,13 @@ description:
   demand as the /humanize command to rewrite text the user pastes in. Acts as a default style
   governor so emails, documentation, commit-body prose, pull-request descriptions, comments,
   changelog entries, and general writing read as clear, deliberate human writing rather than
-  generic model output. The skill cuts filler, hedging, and signposting, drops assistant-politeness
-  tics, varies sentence rhythm, prefers active voice and concrete detail, and adapts register to the
-  content type, never at the cost of accuracy. Use this skill whenever the user asks to "humanize",
+  generic model output. It cuts filler, hedging, and assistant tics, varies rhythm, and adapts register
+  to the content type, never at the cost of accuracy. Use this skill whenever the user asks to "humanize",
   "make this sound human", "make it sound less like AI", "remove the AI tone", "rewrite this
   naturally", "tighten this up", "make it read better", or to draft or edit an email, README, PRD,
   requirement note, commit message, or PR description. In governor mode, applies silently to prose
-  output without announcement. This does not apply to structured outputs such as JSON, YAML, error
-  messages, or tool responses where prose style is not the primary concern.
+  output without announcement. It does not apply to structured output such as JSON, YAML, error
+  messages, or tool responses.
 always_load: true
 ---
 
