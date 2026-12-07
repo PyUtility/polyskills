@@ -4,7 +4,7 @@ description: >-
   Governs all Markdown file creation, editing, reviews, and modification. Always read the file in full before writing or
   modifying any Markdown content, even for a small change. The skill applies the exact conventions visible throughout
   this repository: `<div align = "center">` title banners, `<div align = "justify">` body wrappers, Shields.io badges,
-  emoji section headings (README-tier files only), `:---:` centred table columns, 2-space indented lists and checklists,
+  emoji section headings (README-tier files only), centred table columns, 2-space indented lists and checklists,
   ATX-style headings, and fenced code blocks with explicit language specifiers. Use this skill when the user asks to
   create, edit, update, or review any `*.md` file - including `README.md`, `SKILL.md`, `AGENT.md`, `CHANGELOG.md`, and
   documentation pages. Trigger phrases: "create/edit/update the readme", "write documentation", "update the markdown",
