@@ -48,8 +48,9 @@ snippets where the cost of planning exceeds the cost of doing.
 | Input | Source | Required |
 | :---: | :---: | :---: |
 | User request | Conversation | Yes |
-| Existing project `SKILL.md` files | Repository under `extensions/skills/` | Yes |
-| `.flake8`, `pyproject.toml`, CI workflows | Repository root and `.github/workflows/` | Yes |
+| Existing project `SKILL.md` files | Repository under `.agents/skills/` | Yes |
+| `pyproject.toml` | Repository root | Yes |
+| CI workflows | `.github/workflows/` | When the task touches CI |
 | Existing module layout and public API | Target package | Yes |
 
 </div>
@@ -112,8 +113,7 @@ the call topology:
   * Never plan optimizations or stylistic refactors in the same phase as correctness changes - separate them so the
     reviewer and debugger have a clean diff to inspect.
   * Mirror the directory and naming conventions already present in the repository - do not invent new layouts.
-  * Include the setup steps the `python-code-format` skill requires (for example creating or aligning `.flake8`), and
-    never plan a requirements file or a `venv` test unless the user asked for one.
+  * Never plan a requirements file or a `venv` test unless the user asked for one.
 
 ## Confidence Gate
 
@@ -147,7 +147,8 @@ The agent must explicitly refuse to:
   - [ ] Are dependency edges in `todo_deps` minimal and justified?
   - [ ] Did I declare only the downstream agents the task needs, and which run in parallel vs sequential?
   - [ ] Are all `< 95%` confidence items captured as questions for the user?
-  - [ ] Does the plan respect the project `python-code-format` SKILL.md?
+  - [ ] Does new code go where the `python-code-format` module layout puts it, and does the plan leave out what the
+    skill allows only on request?
   - [ ] Did I avoid em dashes and keep code blocks within the `python-code-format` line limits (70 characters, up to 88
     only for long words and links)?
 
