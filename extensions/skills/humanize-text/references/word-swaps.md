@@ -1,12 +1,12 @@
 <div align = "center">
 
-# Humanize Reference
+# Humanize Text Reference
 
 </div>
 
 <div align = "justify">
 
-This reference backs the `humanize` skill. It holds the full lexical catalogue, the extended
+This reference backs the `humanize-text` skill. It holds the full lexical catalogue, the extended
 structural and tonal tell lists, and the scoring rubric with a worked example. Load it when the inline
 checklist in `SKILL.md` is not enough, or to score a passage. Every rule here is subordinate to the
 three Non-Negotiables in `SKILL.md`: the immutable-content fence, deference to format skills, and

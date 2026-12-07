@@ -2,8 +2,8 @@
 name: humanize-text
 description:
   Governs the writing quality of natural-language prose generated in this repository, and runs on
-  demand as the /humanize command to rewrite text the user pastes in. Acts as a default style
-  governor so emails, documentation, commit-body prose, pull-request descriptions, comments,
+  demand as the /humanize-text command ($humanize-text in Codex) to rewrite text the user pastes in.
+  Acts as a default style governor so emails, documentation, commit-body prose, pull-request descriptions, comments,
   changelog entries, and general writing read as clear, deliberate human writing rather than
   generic model output. It cuts filler, hedging, and assistant tics, varies rhythm, and adapts register
   to the content type, never at the cost of accuracy. Use this skill whenever the user asks to "humanize",
@@ -17,28 +17,28 @@ always_load: true
 
 <div align = "center">
 
-# Humanize
+# Humanize Text
 
 </div>
 
 <div align = "justify">
 
 This skill shapes the natural-language prose generated in this repository so it reads like clear,
-deliberate human writing, and it also runs as the `/humanize` command to rewrite text on request.
+deliberate human writing, and it also runs as the `/humanize-text` command to rewrite text on request.
 The aim is craft, not disguise. Good writing is specific, varied, and willing to take a position,
 and that is what makes it read as human. Accuracy always outranks style: never trade a true,
 precise statement for a smoother one.
 
 ## Getting Started
 
-  1. Decide the **mode**. Governor mode shapes prose you are already generating. `/humanize` mode
-     rewrites text the user pasted in.
+  1. Decide the **mode**. Governor mode shapes prose you are already generating. `/humanize-text` mode
+     (`$humanize-text` in Codex) rewrites text the user pasted in.
   2. Read the **Non-Negotiables** below before changing a single word. They override every stylistic
      rule that follows.
   3. Identify the **content type** (email, technical doc, code-adjacent text, general prose) and set
      the register from the table further down.
   4. Apply the **Core Principles**, then sweep the **AI-Tells Checklist**.
-  5. Run the **Self-Review Pass**. In `/humanize` mode, return only the rewritten text unless the
+  5. Run the **Self-Review Pass**. In `/humanize-text` mode, return only the rewritten text unless the
      user asked for an explanation, and preserve meaning, quotes, code, and names exactly.
 
 Never skip the Non-Negotiables, even for a one-line change.
@@ -84,7 +84,7 @@ removing assistant tics and replacing overused lexical tells. Do not restructure
 rhythm. Leave prose that already reads well unchanged: returning the text untouched is a valid
 outcome.
 
-In **`/humanize` mode** the skill rewrites the supplied text. Do not expand the scope, add claims,
+In **`/humanize-text` mode** the skill rewrites the supplied text. Do not expand the scope, add claims,
 or invent detail the source did not contain. Return the rewritten text by default, and summarise the
 changes only when the user asks. If the entire supplied text falls within the immutable-content
 fence (e.g., it is a code block, a URL, or consists only of identifiers), return it unchanged and
