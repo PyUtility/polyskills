@@ -36,6 +36,8 @@ CREATE TABLE <schema-name>.<table-name> (
   * Inline constraints start on a new line,
   * `REFERENCES` clause: each `ON UPDATE`/`ON DELETE` on its own line,
   * A blank line between logically grouped columns.
+  * A flavor reference may move a constraint to table level: `mysql.md` does so for every primary, unique, and foreign
+    key.
 
 ### CREATE VIEW Statements
 

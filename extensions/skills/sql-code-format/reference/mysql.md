@@ -41,30 +41,51 @@ of the default schema rule of `SKILL.md`: never create application objects in th
   * Whether a table name is case-sensitive depends on the operating system (`lower_case_table_names`), so keep every
     name in lowercase `snake_case`.
   * Quote a name with backticks only when it needs them.
-  * The primary key is always named `PRIMARY`, so MySQL ignores a `CONSTRAINT pk_...` name on it; keep the name in the
-    DDL for the other flavors and for readability. Every other constraint name must be unique in the database.
+  * The primary key is always named `PRIMARY`, so it takes no `pk_` name: write it as `PRIMARY KEY (<column>)`. Every
+    other constraint name must be unique in the database.
+
+## Table-Level Constraints
+
+A column definition in MySQL accepts a constraint name only before `CHECK`. An unnamed `PRIMARY KEY` or `UNIQUE` on a
+column is valid, but a named one (`CONSTRAINT uq_... UNIQUE`) fails to parse. So write the primary key as
+`PRIMARY KEY (<column>)`, and every named `UNIQUE` and every foreign key after the columns, in place of the inline
+constraints of the `CREATE TABLE` layout in `general.md`; a named `CHECK` may stay on its column (see the example
+below).
+
+MySQL 8.x parses an inline `REFERENCES` clause on a column but ignores it, so no foreign key is created; 9.0 and later
+enforce it. A table-level constraint works in every version, so write every foreign key as one, with each action on
+its own line:
+
+```sql
+    CONSTRAINT fk_bill_client
+        FOREIGN KEY (client_syskey)
+        REFERENCES client_mw (client_syskey)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+```
 
 ## Table Options and Data Types
 
-Create every table with InnoDB and `utf8mb4`, never `utf8` or `utf8mb3`, which cannot store four-byte characters:
+A table inherits the default engine, InnoDB, and the character set and collation of its database, which
+[`initialize.sql.mysql.template`](../resources/initialize.sql.mysql.template) sets to `utf8mb4`. Leave `ENGINE`,
+`DEFAULT CHARSET`, and `COLLATE` out of a `CREATE TABLE` unless the user asks for them, and never use `utf8` or
+`utf8mb3`, which cannot store four-byte characters:
 
 ```sql
 CREATE TABLE IF NOT EXISTS currency_mw (
     currency_code
-        CHAR(3) NOT NULL
-        CONSTRAINT pk_currency_code PRIMARY KEY,
+        CHAR(3) NOT NULL,
 
     currency_name
-        VARCHAR(64) NOT NULL
-        CONSTRAINT uq_currency_name UNIQUE,
+        VARCHAR(64) NOT NULL,
 
     n_decimals
         TINYINT UNSIGNED NOT NULL DEFAULT 2
-        CONSTRAINT ck_n_decimals CHECK (n_decimals <= 8)
-)
-    ENGINE = InnoDB
-    DEFAULT CHARSET = utf8mb4
-    COLLATE = utf8mb4_0900_ai_ci;
+        CONSTRAINT ck_n_decimals CHECK (n_decimals <= 8),
+
+    PRIMARY KEY (currency_code),
+    CONSTRAINT uq_currency_name UNIQUE (currency_name)
+);
 ```
 
 <div align = "center">
