@@ -30,7 +30,9 @@ here is built. The files are Markdown, templates, and a few scripts, read by Cla
   * Markdown follows the `markdown-format` skill. A `SKILL.md` or an agent file opens with YAML frontmatter, then the
     `center` and `justify` div wrappers, uses no emoji in its headings, and ends with a Quick Checklist.
   * Templates carry the suffix `.template` and live in `resources/`. Long guidance lives in `references/`, or in
-    `reference/` in older skills, and is read only when a step needs it.
+    `reference/` in older skills, and is read only when a step needs it. The rules of a flag or parameter that changes
+    what an extension does, such as `--full-suite` or `--clean-tasks`, live in `rules/` and are read only when the user
+    gives it.
   * Each kind has a `README.md` index with one Shields.io badge per extension, and the root `README.md` has a count
     badge per kind: `HOOKS`, `SKILLS`, `AGENTS`, and `COMMANDS`. Adding, renaming, or removing an extension updates
     both in the same change.

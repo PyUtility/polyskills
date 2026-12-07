@@ -3,7 +3,7 @@
 # AI Agents Extensions
 
 [![Python Coding Agents](https://img.shields.io/badge/Python-%20Coding%20Agents-3776AB?style=plastic&logo=python)](python/)
-[![SQL Coding Agents](https://img.shields.io/badge/SQL-%20Coding%20Agents-orange?style=plastic)](sql/sql-coding.md)
+[![SQL Coding Agents](https://img.shields.io/badge/SQL-%20Coding%20Agents-orange?style=plastic)](sql/)
 
 </div>
 
@@ -40,9 +40,9 @@ grant, so they can investigate but never mutate the tree.
 ## 🚀 Getting Started
 
   1. Find the entry point of the suite for your work. It routes each task to only the agents it needs and defines the
-     full pipeline. The Python suite in [python/](python/) runs from the `python-code-format` skill with `--full-suite`
-     ([full-suite.md](../skills/python-code-format/references/full-suite.md)); the SQL suite in [sql/](sql/) starts
-     from its orchestrator, [sql-coding.md](sql/sql-coding.md).
+     full pipeline. Each suite runs from its format skill with `--full-suite`: the Python suite in [python/](python/)
+     from `python-code-format` ([full-suite.md](../skills/python-code-format/references/full-suite.md)), and the SQL
+     suite in [sql/](sql/) from `sql-code-format` ([full-suite.md](../skills/sql-code-format/reference/full-suite.md)).
   2. Install the agents where your tool can find them (see *Registering Agents* below).
   3. Delegate work either by naming an agent directly or by describing a task that matches its `description` and letting
      the orchestrator route it. A planning request lands on `python-code-planning`; a stack trace lands on
@@ -71,9 +71,9 @@ other phase is sequential.
 
 ### The SQL Agent Suite
 
-Seven agents cover a database change on PostgreSQL, MS-SQL (SQL Server), or MySQL, with the same phases. The
-orchestrator detects the flavor and version first, and every agent carries a **Flavor Extensions** section with the
-tooling and pitfalls of each engine for its role.
+Six agents and the main session cover a database change on PostgreSQL, MS-SQL (SQL Server), or MySQL, with the same
+phases. The main session detects the flavor and version first, and every agent carries a **Flavor Extensions** section
+with the tooling and pitfalls of each engine for its role.
 
 <div align = "center">
 
@@ -104,12 +104,10 @@ debugger together because both are read-only and share no writes. The SQL suite 
 6  python-code-security        defensive audit, terminal gate
 ```
 
-A subagent cannot spawn other subagents, so the DAG of each suite
-([full-suite.md](../skills/python-code-format/references/full-suite.md) of the `python-code-format` skill, and
-[sql-coding.md](sql/sql-coding.md)) is a specification the main session follows, not something one agent runs on its
-own. The gate between phases is the point: the optimizer
-refuses to touch code the reviewer and debugger have not cleared, and the security audit runs last, on code that is
-already correct and already fast.
+A subagent cannot spawn other subagents, so the DAG of each suite, in the `full-suite.md` of its format skill, is a
+specification the main session follows, not something one agent runs on its own. The gate between phases is the point:
+the optimizer refuses to touch code the reviewer and debugger have not cleared, and the security audit runs last, on
+code that is already correct and already fast.
 
 ## 📦 Registering Agents
 

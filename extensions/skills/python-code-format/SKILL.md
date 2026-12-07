@@ -42,7 +42,7 @@ Never skip reading the skill or its resources even for small changes.
 
 By default this skill works alone: it never starts, looks for, or asks about an agent. When the arguments the user gave
 include `--full-suite` (`/python-code-format --full-suite` in Claude Code, `$python-code-format --full-suite` in Codex),
-or the user asks for the full Python agent suite, read [references/full-suite.md](references/full-suite.md) in full and
+or the user asks for the full Python agent suite, read [rules/full-suite.md](rules/full-suite.md) in full and
 follow it. It routes the task to the Python agents of [PyUtility/polyskills](https://github.com/PyUtility/polyskills)
 and runs only the ones the task needs, in phase order, while the main session implements the change with this skill.
 

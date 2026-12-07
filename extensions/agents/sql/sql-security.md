@@ -31,7 +31,7 @@ offensive tooling and never disables a safeguard to make a check pass.
 Invoke this agent **last**, at **Phase 6**, only after the earlier selected phases have returned green. Run it for any
 diff that touches dynamic SQL, `GRANT` or `REVOKE`, roles and users, definer rights, row-level security, masking or
 encryption, columns of personal or financial data, or schema ownership, and whenever the user asks for a security
-audit. The orchestrator skips it for a diff that touches none of these (see **Task Routing** in `sql-coding.md`).
+audit. The orchestrator skips it for a diff that touches none of these.
 
 ## Mission
 

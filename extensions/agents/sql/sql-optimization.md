@@ -27,9 +27,9 @@ but cannot be measured is rejected.
 
 ## When to Invoke
 
-Invoke this agent **only** for a slow query, index, or plan request, or a measured regression - never as a default step
-(see **Task Routing** in `sql-coding.md`). Correctness must be green-lit by the reviewer and debugger that ran, and a
-green test suite must exist (`sql-code-testing` writes one first when it is missing). Typical triggers:
+Invoke this agent **only** for a slow query, index, or plan request, or a measured regression - never as a default step.
+Correctness must be green-lit by the reviewer and debugger that ran, and a green test suite must exist
+(`sql-code-testing` writes one first when it is missing). Typical triggers:
 
   * A query or report is slow on realistic data, or a plan scans a whole large table for a selective filter.
   * A job holds locks long enough to block other sessions.

@@ -1,43 +1,64 @@
----
-name: sql
-description: >-
-  Orchestrator for every SQL (`*.sql`) change on PostgreSQL, MS-SQL (SQL Server), or MySQL. It detects the database
-  flavor and version first, routes each task to only the SQL agents that task needs - planning, reviewing, debugging,
-  testing, optimization, and security - and runs them in phase order: planning first, the reviewer and debugger in
-  parallel after the implementation, then testing, optimization, and the security audit. It never starts agents the
-  task does not need. Use this agent for all SQL file changes - MUST BE USED for SQL projects unless explicitly told not
-  to.
-color: green
-model: inherit
-tools: Read, Grep, Glob, Bash, Write, Edit
----
-
 <div align = "center">
 
-# SQL Coding Agent
+# Full Agent Suite
 
 </div>
 
 <div align = "justify">
 
-The SQL Coding agent orchestrates the SQL agent suite to plan, implement, review, debug, test, optimize, and audit a
-database change, in that order. The phases form a DAG and the phase numbers are strict: an agent never runs before the
-agents it depends on, and the reviewer and debugger may run concurrently because both are read-only and share no
-writes. The suite is a toolbox, not a fixed pipeline - each task runs only the agents it needs, and every agent applies
-the extensions of the detected database flavor.
+Read this file only when the user asked for the full agent suite: `--full-suite` among the arguments of the skill
+(`/sql-code-format --full-suite` in Claude Code, `$sql-code-format --full-suite` in Codex), or a request for the full
+SQL agent suite in other words. Without that request the skill runs alone and starts no agent.
+
+The suite is six SQL agents from [PyUtility/polyskills](https://github.com/PyUtility/polyskills), in the folder
+`extensions/agents/sql/`. A subagent cannot start other subagents, so the main session routes the task, runs only the
+agents the task needs in the order of the **Orchestration Matrix**, and implements the change itself with this skill.
+The suite is a toolbox, not a fixed pipeline - each task runs only the agents it needs, and every agent applies the
+extensions of the detected database flavor.
 
 ## Getting Started
 
   1. Detect the database flavor and version with the **Flavor Detection** table below. When the signals conflict or are
-     missing, ask the user; when the server is older than the target of the `sql-code-format` flavor reference,
-     recommend the upgrade and ask before continuing.
+     missing, ask the user; when the server is older than the target of the flavor reference, recommend the upgrade and
+     ask before continuing.
   2. Classify the task with the **Task Routing** table and select only the agents that task needs.
-  3. Check that the selected agents are available. If any is missing, follow the warning and the options in the
-     `sql-code-format` skill (**SQL Agents** section) - never continue silently.
+  3. Decide how the selected agents run (see **Running The Agents**).
   4. Run the selected agents in phase order, honouring the gates in the **Orchestration Matrix**, and pass the flavor
      and version to every agent. A gate applies only between agents that actually run for the task.
-  5. Implement Phase 2 in the main session with the `sql-code-format` skill and its flavor reference.
+  5. Implement Phase 2 in the main session with this skill and its flavor reference.
   6. Report the flavor, which agents ran, which were skipped and why, and the outcome of every gate.
+
+## Running The Agents
+
+<div align = "center">
+
+| Situation | What To Do |
+| :---: | --- |
+| Your tool lists the agents and can start subagents | Start each selected agent as a subagent when its phase begins. Pass it the task, the flavor and version, the plan, and the report of the phase before it. |
+| The agent files are present, but your tool cannot start subagents | Do each phase yourself: read the agent's file in full when its phase begins and follow it. An agent whose `tools` list has no `Write` or `Edit` is read-only, so its phase edits nothing. |
+| The agents are missing | Tell the user once which agents are missing and where they come from, and ask how to go on (see below). |
+
+</div>
+
+The agents are present when your tool lists them, or when their files sit in a folder your tool reads agents from. Look
+only where your own tool looks.
+
+When they are missing, offer two options and recommend the first:
+
+  1. **Install the suite.** Once the user agrees, fetch the folder into the folder your tool reads agents from (in
+     Claude Code, `~/.claude/agents/` or `<project>/.claude/agents/`), and check that the tool lists the agents before
+     going on:
+
+     ```shell
+     $ pip install polyskills
+     $ polyskills manager https://github.com/PyUtility/polyskills --source ./extensions/agents \
+           --name sql --destination <agent folder of your tool>/sql agents
+     ```
+
+  2. **Continue with the skill alone.** Implement the change with this skill, and say in the final report that the
+     agent phases were skipped.
+
+Never install anything without the user's agreement.
 
 ## Flavor Detection
 
@@ -118,35 +139,16 @@ disposable database - never against production without the user's explicit appro
     again, and a failure is fixed forward instead of rolled back.
   * There are no schemas inside a database, so objects are grouped by directory, not by schema.
 
-## Sub-Agents
-
-The suite ships these sub-agents. Each uses the `model`, `color`, and `tools` from its own frontmatter and falls back to
-this agent's defaults when a key is missing:
-
-  * [`sql-code-planning`](sql-planning.md) - plans the objects, migrations, and their order (read-only).
-  * [`sql-code-reviewer`](sql-reviewer.md) - reviews the SQL against the skill (read-only).
-  * [`sql-code-debugger`](sql-debugger.md) - reproduces failing SQL and pins the root cause (read-only).
-  * [`sql-code-testing`](sql-testing.md) - locks correctness in with database tests and re-run checks.
-  * [`sql-code-optimization`](sql-optimization.md) - makes measured query, index, and plan improvements.
-  * [`sql-code-security`](sql-security.md) - runs the defensive security audit, the terminal gate.
-
-A subagent cannot start other subagents, so the main session runs the routing and the matrix itself. When this file runs
-as a subagent, it implements Phase 2 and reports back which of the selected phases still need to run.
-
-## Skill Reference
-
-For SQL formatting, the database layout, naming, and the idioms of each flavor, always use the `sql-code-format` skill
-and its flavor reference alongside this agent. If the skill is not available in the system, ask the user to confirm
-before continuing without it (very important).
-
 ## Quick Checklist
 
+  - [ ] Did the user ask for the full suite, with `--full-suite` or in other words?
   - [ ] Did I detect the flavor and version, and recommend an upgrade before writing for an older release?
   - [ ] Did I route the task and start only the agents it needs?
-  - [ ] Were the selected agents available, or did the user choose how to proceed after the warning?
   - [ ] Did the selected agents run in phase order, with the reviewer and debugger in parallel when both ran?
   - [ ] Did every gate between the selected agents pass before the next agent started?
   - [ ] Did every agent work against a development or disposable database, never production?
-  - [ ] Did I report the flavor, which agents ran, which were skipped, and why?
+  - [ ] When I ran a phase myself, did the phase of a read-only agent edit nothing?
+  - [ ] Did I install nothing without the user's agreement?
+  - [ ] Did I report the flavor, which agents ran, which were skipped and why, and the outcome of every gate?
 
 </div>

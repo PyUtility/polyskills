@@ -40,8 +40,8 @@
     `[YELLOW]`, or `[GREEN]`, in that order within a date. A change to it touches all four templates, the Tasks, Gaps,
     And Risks section of `migration.md`, `check_checklists` in `check.sh`, and the two files of `rules/`.
   * `rules/` holds the jobs of the two flags: `clean-tasks.md` for `--clean-tasks` and `work-order.md` for
-    `--work-order`. Each runs only when the user gives its flag, never inside a migration or a refresh. On 2026-12-07
-    the owner chose to keep them in `rules/` rather than `references/`, for now.
+    `--work-order`. Each runs only when the user gives its flag, never inside a migration or a refresh. Keeping a
+    flag's rules in `rules/` is the shared convention; see `extensions.md`.
 
 ## Pitfalls And Limits
 

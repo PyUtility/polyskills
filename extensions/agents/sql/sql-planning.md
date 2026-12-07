@@ -68,8 +68,7 @@ The agent must produce all of the following before exiting:
   3. A todo list with descriptive kebab-case ids and dependency edges. Persist it with the runtime's todo tool when the
      agent has one; otherwise return it in the hand-off for the main session to persist.
   4. A *live-data assessment* for every change to an existing table: lock, rewrite, run time, and recovery path.
-  5. An *agent orchestration table* that keeps only the rows of the agents the task needs (see **Task Routing** in
-     `sql-coding.md`).
+  5. An *agent orchestration table* that keeps only the rows of the agents the task needs.
   6. A list of *open questions* with proposed defaults - asked through the runtime's question tool when the agent has
      one, otherwise returned for the main session to ask the user.
 

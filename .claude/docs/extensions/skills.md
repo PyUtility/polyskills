@@ -13,7 +13,8 @@
 
   * **Frontmatter.** `name` matches the folder name in kebab-case. `description` says when the skill applies and ends
     with its trigger phrases, within the 1,024 characters the Agent Skills standard allows. A Claude Code key such as
-    `disable-model-invocation` or `argument-hint` appears only where a skill needs it, as in `extend-init`.
+    `disable-model-invocation` or `argument-hint` appears only where a skill needs it, as in `extend-init` or the
+    `--full-suite` hint of the two code format skills.
   * **Body.** A Getting Started list, the rules, and a closing Quick Checklist, inside the `markdown-format` wrappers.
   * **Invocation.** The format skills (`python-code-format`, `sql-code-format`, `dbml-code-format`,
     `markdown-format`, `git-commiter`) and `humanize-text` apply whenever their kind of file or text is touched. The
@@ -33,8 +34,9 @@ Adding, renaming, or removing a skill updates, in the same change:
 
 ## Skills That Depend On Each Other
 
-  * `python-code-format` sends Python changes to the agent suite in `extensions/agents/python/`, and
-    `sql-code-format` does the same for SQL; see `extensions/agents.md`.
+  * `python-code-format` and `sql-code-format` run their agent suites (`extensions/agents/python/`,
+    `extensions/agents/sql/`) only when the user passes `--full-suite`, as each skill's `rules/full-suite.md`
+    describes; see `extensions/agents.md`.
   * `humanize-text` refines only the prose that `markdown-format`, `git-commiter`, and the code format skills leave
     open.
   * `code-modification-rule` runs alongside a language skill, and the Better Comments hook keeps its comment tags in
@@ -48,6 +50,8 @@ Adding, renaming, or removing a skill updates, in the same change:
 
   * Two spellings exist for the guidance folder: `reference/` in `dbml-code-format` and `sql-code-format`, and
     `references/` in the newer skills. Keep the one the skill already uses.
+  * `rules/` is not a third spelling of that folder. It holds only the rules of a flag or parameter, such as
+    `rules/full-suite.md` for `--full-suite`, and the skill reads it only when the user gives that flag.
   * The registrations have drifted; `gaps.md` lists the skills missing from the badges or from `AGENTS.md`.
 
 </div>

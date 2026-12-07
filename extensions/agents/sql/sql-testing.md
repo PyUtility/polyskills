@@ -30,8 +30,8 @@ stops, reports the failing test, and routes the fix back to the orchestrator.
 ## When to Invoke
 
 Invoke this agent at **Phase 4**, and only after `sql-code-reviewer` (3A) and `sql-code-debugger` (3B) - whichever ran
-for the task - have returned green. Gates apply only between the agents the orchestrator selected (see **Task Routing**
-in `sql-coding.md`). Skip it for changes with no behaviour, such as a header fix.
+for the task - have returned green. Gates apply only between the agents the orchestrator selected. Skip it
+for changes with no behaviour, such as a header fix.
 
 ## Mission
 

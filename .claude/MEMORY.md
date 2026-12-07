@@ -18,6 +18,9 @@ checkout path. `CLAUDE.md` imports it, so it loads on every request: keep it sho
     `/vendor-agnostic`.
   * Never normalize line endings or flag CRLF and LF as a problem: git handles them, and the owner works on both
     Windows and Linux. Leave each file's endings as they are. Asked on 2026-12-07.
+  * The rules of a flag or parameter that changes what a skill or command does (such as `--full-suite` or
+    `--clean-tasks`) live in `rules/`, not in `references/`, which only extends the skill's own guidance. Asked on
+    2026-12-07 for the two code format skills.
 
 ## Environment
 

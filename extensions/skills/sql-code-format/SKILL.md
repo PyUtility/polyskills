@@ -5,7 +5,9 @@ description: >-
   PostgreSQL, MS-SQL (SQL Server), and MySQL. Always read the target file in full before writing or modifying any SQL,
   and confirm the database flavor and version with the user when they are unclear. Use this skill when the user asks to
   "create/edit/update the sql file", "add a table", "write a migration", "seed the table", "initialize the database", or
-  "review this SQL".
+  "review this SQL". It runs alone and starts no agent. Only when the user passes --full-suite does it also run the SQL
+  agent suite in phase order.
+argument-hint: "[--full-suite]"
 ---
 
 <div align = "center">
@@ -34,59 +36,19 @@ guideline entirely before making any changes:
 
 Each flavor reference sets a target version. If the server runs an older release, always recommend the upgrade and ask
 the user to confirm before writing any SQL; only when the user declines, write for the older release with the fallbacks
-of the reference. Always try to use the SQL agents when they
-are available - see the **SQL Agents** section.
+of the reference. Run this skill on its own, and start the SQL agents only when the user asked for the full suite (see
+**Full Agent Suite**).
 
 You must always reference the skill file and never skip even if you are asked to make a small change.
 
-## SQL Agents
+## Full Agent Suite
 
-Always try to use the SQL agent suite from [PyUtility/polyskills](https://github.com/PyUtility/polyskills)
-(`extensions/agents/sql/`) for a SQL change when it is available - only the agents the task needs, chosen with the
-**Task Routing** table in `sql-coding.md` (agent `sql`), and always in its phase order. The main session is the
-orchestrator and implements the change with this skill:
-
-<div align = "center">
-
-| Agent | Phase | Role |
-| :---: | :---: | --- |
-| `sql-code-planning` | 1 | Plans the objects, migrations, and their order before any SQL is written |
-| (main session) | 2 | Implements the plan, following this skill and the flavor reference |
-| `sql-code-reviewer` | 3A | Reviews the SQL against this skill (read-only) |
-| `sql-code-debugger` | 3B | Reproduces failing SQL and pins the root cause (read-only, in parallel with 3A) |
-| `sql-code-testing` | 4 | Locks correctness in with database tests and re-run checks |
-| `sql-code-optimization` | 5 | Makes measured query, index, and plan improvements |
-| `sql-code-security` | 6 | Runs the defensive security audit, the terminal gate |
-
-</div>
-
-Before the first SQL change in a session, check that the agents the task needs are available - listed as subagents, or
-present in `~/.claude/agents/` or `<project>/.claude/agents/`. A tool without subagent support counts as not available.
-If any agent is missing, never continue silently: show this warning and ask the user how to proceed.
-
-```text
-WARNING: The SQL agents are not available in this system:
-sql, sql-code-planning, sql-code-reviewer, sql-code-debugger,
-sql-code-testing, sql-code-optimization, sql-code-security.
-Fetch them from https://github.com/PyUtility/polyskills (extensions/agents/sql/)
-into ~/.claude/agents/ or <project>/.claude/agents/.
-```
-
-Always ask the user to choose one of these options, and recommend the first:
-
-  1. **Fetch the agents automatically (recommended)** - once the user confirms, download them with the commands below,
-     then check that they are listed (for example with `/agents` in Claude Code) before continuing.
-  2. **Install the agents manually** - the user installs them from the repository above and confirms when they are
-     ready.
-  3. **Ignore the agents** - proceed with this skill alone, and state in the final summary that the agent phases were
-     skipped.
-
-```shell
-$ git clone --depth 1 https://github.com/PyUtility/polyskills
-$ cp polyskills/extensions/agents/sql/*.md ~/.claude/agents/
-```
-
-Never download or install the agents without the user's confirmation, and ask again whenever they are still missing.
+By default this skill works alone: it never starts, looks for, or asks about an agent. When the arguments the user gave
+include `--full-suite` (`/sql-code-format --full-suite` in Claude Code, `$sql-code-format --full-suite` in Codex), or
+the user asks for the full SQL agent suite, read [rules/full-suite.md](rules/full-suite.md) in full and follow
+it. It detects the flavor, routes the task to the SQL agents of
+[PyUtility/polyskills](https://github.com/PyUtility/polyskills), and runs only the ones the task needs, in phase order,
+while the main session implements the change with this skill.
 
 ## File Header (Block Comment - Mandatory)
 
@@ -335,7 +297,6 @@ database flavors.
   - [ ] Are all object names singular, ≤30 characters (recommended ≤25), with the suffixes and prefixes of this skill?
   - [ ] Did I avoid every index the user did not explicitly ask for?
   - [ ] Did I follow the flavor reference (`postgres.md`, `mssql.md`, or `mysql.md`)?
-  - [ ] Did I use the SQL agents the task needs when available - and when missing, did I ask the user (recommending
-    the automatic fetch) before continuing?
+  - [ ] Did I start the SQL agents only because the user asked for the full suite (`--full-suite`)?
 
 </div>
