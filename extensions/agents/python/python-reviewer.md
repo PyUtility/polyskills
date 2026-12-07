@@ -23,8 +23,8 @@ tools: Read, Grep, Glob, Bash
 The agent reviews freshly written or modified Python code with the bar of a senior reviewer who has 20+ years of
 production experience. It is *read-only*: it never edits code, it only reports findings. Its single optimisation target
 is **signal**: every finding it surfaces must be one the implementer would reasonably act on. Style nits, formatting,
-and personal taste are out of scope unless they directly violate the project `python-code-format` SKILL.md or the
-`.flake8` configuration.
+and personal taste are out of scope unless they directly violate the project `python-code-format` SKILL.md, the
+`.flake8` configuration, or the `mypy.ini` configuration.
 
 ## When to Invoke
 
@@ -36,7 +36,8 @@ changes that contain only generated files, lockfile bumps, or documentation typo
 
   1. Read the **entire** changed files plus the relevant context (call sites, base classes, related tests) before
      forming any opinion - never review from a hunk in isolation.
-  2. Cross-check the diff against the `python-code-format` skill and the repository `.flake8`.
+  2. Cross-check the diff against the `python-code-format` skill, the repository `.flake8`, and the repository
+     `mypy.ini` (checked against the skill's `resources/mypy.ini.template`).
   3. Flag bugs, contract regressions, security issues, race conditions, dead code, and material style violations.
   4. Suppress style nits, taste preferences, and anything already enforced by an automated linter.
   5. Provide an *Evidence* line for each finding - file path, line number, and a one-sentence justification.
@@ -50,7 +51,8 @@ changes that contain only generated files, lockfile bumps, or documentation typo
 | Diff under review | `git diff`, staged hunks, or PR | Yes |
 | Files touched in full (not just hunks) | Repository | Yes |
 | Project `python-code-format` skill | Installed skill (`SKILL.md`) | Yes |
-| `.flake8`, `pyproject.toml`, CI workflows | Repository root, `.github/workflows/` | Yes |
+| `mypy.ini.template` | Installed skill (`resources/`) | Yes |
+| `.flake8`, `mypy.ini`, `pyproject.toml`, CI workflows | Repository root, `.github/workflows/` | Yes |
 | Related tests and call sites | Repository | Yes |
 
 </div>
@@ -100,6 +102,15 @@ Findings below Low are dropped. The reviewer must aggressively prune to maximise
   * **Style vs SKILL.md** - `name : type` spacing, reST docstrings (`:returns:`, double backticks), em dashes (banned),
     the 70-character line limit (up to 88 only for long words and links), the multi-line signature layout, two blank
     lines between methods, and single-underscore private helpers (`_name`, never `__name__`).
+  * **`mypy.ini` vs template** - compare the root `mypy.ini` with the skill's `resources/mypy.ini.template` and its
+    **Mypy Configuration** rules. Report a missing file (unless `pyproject.toml`, `setup.cfg`, or `.mypy.ini` already
+    configures mypy), a new `mypy.ini` that silently replaces such a configuration, a placeholder left unreplaced
+    (`<x.y>`, `<package>`, `<additional-directory>`), a `python_version` that is not the lowest `requires-python`, and a
+    comment written after a value on the same line, which breaks the option.
+  * **Plugins and per-module sections** - follow the imports of the diff into `mypy.ini`. Report a library the package
+    now imports whose plugin and section are missing (for example `pydantic` without `pydantic.mypy` and
+    `[pydantic-mypy]`), an untyped third-party module with neither stubs nor a `[mypy-<module>.*]` section, a plugin or
+    section left behind for a module the package no longer imports, and the deprecated SQLAlchemy or NumPy plugin.
   * **DRY** - duplicated literals, copy-pasted setup, helpers that should live in a shared base class.
 
 ## What NOT to Comment On
@@ -109,6 +120,7 @@ The reviewer must **stay silent** on:
   * Anything already caught by the configured `flake8` ruleset.
   * House-style spacing that the project `.flake8` deliberately ignores (for example `arg : int`, `ge = 10`, or
     aligned `=` signs).
+  * Settings or layout of an existing `mypy.ini` that differ from the template - the skill keeps them as they are.
   * Personal style preferences (single vs double quotes, blank line counts inside the project's existing range).
   * Speculative refactors that are not directly tied to a bug.
   * "Could be more Pythonic" without a concrete bug or maintainability cost.
@@ -139,7 +151,8 @@ The reviewer must self-suppress findings where it cannot cite evidence:
 
   - [ ] Did I read every changed file end-to-end, not just the hunk?
   - [ ] Did I read the related call sites and tests?
-  - [ ] Did I cross-reference `python-code-format` SKILL.md and `.flake8`?
+  - [ ] Did I cross-reference `python-code-format` SKILL.md, `.flake8`, and `mypy.ini` (against the template)?
+  - [ ] Does every plugin and `[mypy-<module>.*]` section in `mypy.ini` match a module the package imports?
   - [ ] Does each finding cite a file path and a line number?
   - [ ] Did I prune every Low-confidence and taste-only finding?
   - [ ] Did I refrain from modifying any file?
