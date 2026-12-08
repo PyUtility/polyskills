@@ -4,6 +4,7 @@
 
 [![Code Modification Rule](https://img.shields.io/badge/Code-%20Modification%20Rule-blueviolet?style=plastic)](code-modification-rule/SKILL.md)
 [![DBML Code Format](https://img.shields.io/badge/DBML-%20Code%20Format-008080?style=plastic)](dbml-code-format/SKILL.md)
+[![Extend Init](https://img.shields.io/badge/Extend-%20Init-D97757?style=plastic&logo=anthropic)](extend-init/SKILL.md)
 [![Flaunt Product](https://img.shields.io/badge/Flaunt-%20Product-C9A227?style=plastic)](flaunt-product/SKILL.md)
 [![Git Commiter](https://img.shields.io/badge/Git-%20Commiter-F05032?style=plastic&logo=git)](git-commiter/SKILL.md)
 [![God Mode](https://img.shields.io/badge/God-%20Mode-DD0B78?style=plastic&logo=starship)](god-mode/SKILL.md)
@@ -18,79 +19,70 @@
 
 <div align = "justify">
 
-Skills are a *bundled package* of domain knowledge + instructions (plus an optional scripts/assets) that the LLM loads
-on-demand when a task matches its description. Typically a folder with a SKILL.md (front matter: name, description,
-optional allowed-tools) plus supporting files. LLM tools may have different formats in which they accept skills -
-either as a *prompt* or as a *agent skills* format, etc.
+A skill is a folder with a `SKILL.md` file, plus optional references, templates, and scripts, in the open
+[Agent Skills](https://agentskills.io/home) format. The YAML frontmatter of `SKILL.md` holds the `name` and a
+`description` that tells the coding assistant when to load the skill, and the body holds the instructions. Claude Code,
+OpenAI Codex, GitHub Copilot, Cursor, Gemini CLI, and OpenCode all read this format, so every skill here installs the
+same way in each of them.
 
-## Claude Code Skills
+Each skill works on its own: it starts no other skill or agent, and needs no other skill installed. When you invoke two
+skills together, the one that governs a part of the output, such as its file format, wins for that part.
 
-Claude Code (& Claude Web) allows skills to be defined at different scope level - enterprise, personal, project and also
-as a plugin (for more details check [documentations](https://code.claude.com/docs/en/skills)). It is recommended that
-the personalization skills defined in this repository are to be installed at the personal (`~/.claude/skills/...`)
-directory, such that every project can access the same.
+## Installing A Skill
 
-Claude Code uses *open standard* [Agent Skills](https://agentskills.io/home) which works across multiple AI tools.
-Additional features like [*invocation control*](https://code.claude.com/docs/en/skills#control-who-invokes-a-skill),
-[subagent execution](https://code.claude.com/docs/en/skills#run-skills-in-a-subagent) are extended from the standard
-format that provides superpowers to the Claude Code. Every skill needs a `SKILL.md` file with two parts: YAML
-frontmatter (between `---` markers) that tells Claude when to use the skill, and markdown content with instructions
-Claude follows when the skill is invoked. The **`name`** field becomes the `/slash-command`, and the description helps
-Claude decide when to load it automatically.
+Copy the skill folder, with every file in it, into the skills folder that your tool reads. A folder inside the project
+serves that project; a folder in your home directory serves every project.
 
-### Testing Claude Skill
+<div align = "center">
 
-A skill can be tested in two ways: (i) letting Claude invoke it automatically by asking somethind that matches the
-description of the skill, or (ii) invoke it directly with the skill name `/skill-name <optional> additional details`
-from the terminal.
+| Tool | Project Folder | Start A Skill By Name |
+| :---: | :---: | --- |
+| Claude Code | `.claude/skills/<name>/` (or `~/.claude/skills/<name>/`) | `/<name>`, or `/llm-essentials:<name>` from the plugin |
+| OpenAI Codex | `.agents/skills/<name>/` | `$<name>`; see [`AGENTS.md`](https://github.com/PyUtility/polyskills/blob/master/AGENTS.md) for the plugin |
+| GitHub Copilot | `.github/skills/<name>/` or `.agents/skills/<name>/` | As the tool documents |
+| Cursor | `.agents/skills/<name>/` or `.cursor/skills/<name>/` | As the tool documents |
+| Gemini CLI | `.agents/skills/<name>/` | As the tool documents |
+| OpenCode | `.agents/skills/<name>/` or `.claude/skills/<name>/` | As the tool documents |
 
-### Registering Claude Skill Globally
+</div>
 
-Claude Code is configured to read the global skills from the `~/.claude/skills/.../SKILL.md` file, and the same can be
-registered in the (global/personal) **`~/.claude/settings.json`** file. Add or merge the skill in the below format:
+The `polyskills` CLI fetches one skill from this repository, or from any GitHub repository, and records the fetch:
 
-```json
-{
-  ...
-
-  "skills": {
-    "global": [
-      {
-        "name": "...",
-        "description": "...",
-        "skill_path": "~/.claude/skills/.../SKILL.md",
-        "trigger_keywords": [...],
-        "always_load": false
-      },
-      ...
-    ]
-  }
-  ...
-}
+```shell
+$ pip install polyskills
+$ polyskills manager https://github.com/PyUtility/polyskills \
+      --source ./extensions/skills \
+      --name python-code-format \
+      --destination .agents/skills/python-code-format \
+      skills
 ```
 
-### Global Claude Initialization File
+Claude Code also installs every skill, agent, and command at once as the `llm-essentials` plugin, from the marketplace
+in [`.claude-plugin/marketplace.json`](https://github.com/PyUtility/polyskills/blob/master/.claude-plugin/marketplace.json).
 
-A global `CLAUDE.md` file can also be created (recommended) under `~/.claude/CLAUDE.md` with the skill for reference.
-Add the content in the format below:
+## Skills That Start Only When Invoked
 
-```markdown
-...
+`code-modification-rule`, `flaunt-product`, `god-mode`, and `noadmin-auto-mode` start only when you invoke them by
+name. Two switches in each folder enforce it:
 
-## Global ... Skill
-When the user asks to *...*, you must:
+  * `disable-model-invocation: true` in the frontmatter of `SKILL.md`, read by Claude Code.
+  * `agents/openai.yaml` with `allow_implicit_invocation: false`, read by Codex.
 
-  1. First ...
-  2. Second ...
+A tool that reads neither switch may still start such a skill on its own. Tell it in your instruction file
+(`AGENTS.md`, `GEMINI.md`, or `.github/copilot-instructions.md`) to start these skills only when you name them.
 
-This skill governs:
-  - ...
-  - ...
+`humanize-text` and `make-adr` have no switch: they start when you ask for what they do, such as "humanize this" or
+"write an ADR", and never apply to other work on their own.
 
-DO NOT SKIP reading the skill file even for a small change.
-```
+## Claude Code Only
 
-The **last line** ensures that the skill file is always read, but doing so **will increase token consumption**. This is
-an optional setting, and is recommended to be used in a production environment.
+`extend-init` builds a Claude Code layout (`CLAUDE.md`, `.claude/MEMORY.md`, and `.claude/docs/`), and its
+`compatibility` field says so. Install it for Claude Code only.
+
+## Testing A Skill
+
+Ask for something that matches the description, and check that the skill loads. Then start it by name with a short
+request, such as `/markdown-format review README.md` in Claude Code or `$markdown-format review README.md` in Codex,
+and check the result against the **Quick Checklist** at the end of its `SKILL.md`.
 
 </div>

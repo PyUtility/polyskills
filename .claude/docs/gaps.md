@@ -13,8 +13,8 @@ item waits for the owner. Remove an item once it is resolved.
 
   * **Plugin versions.** The three plugin manifests say `2.0.0` while the package is `v2.1.0`. It is not settled
     whether the plugin keeps a version of its own.
-  * **Registrations.** `extend-init` has no badge in `extensions/skills/README.md` and no row in `AGENTS.md`, and
-    `god-mode` and `humanize-text` have no row in `AGENTS.md`. Some of them may not suit Codex, so ask before adding.
+  * **Registrations.** `extend-init`, `god-mode`, and `humanize-text` have no row in `AGENTS.md`. Some of them may not
+    suit Codex, so ask before adding.
 
 ## Known Defects
 

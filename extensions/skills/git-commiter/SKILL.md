@@ -1,14 +1,13 @@
 ---
 name: git-commiter
 description: >-
-  Governs every git commit message produced in this repository. Always invoked. Every commit subject **must** start with
-  one or more emoji glyphs (e.g. `✨`, `🐛`, `🛠️`, `💣`, `📝`, `🧪`, `🤖`, `📜`, `⭐️`, `🚧`, `💡`) followed by an optional
-  Conventional Commit type/scope and a concise imperative summary. Use this skill whenever the user asks to "create a
-  commit", "commit the changes", "stage and commit", "write a commit message", "amend the commit", or any other request
-  that produces a git commit. The skill encodes the exact emoji vocabulary, subject grammar, free-form body structure (a
-  short paragraph followed by `-` bullet points), per-file commit policy, and a per-model `Co-authored-by` trailer
-  chosen from the model that actually authored the change.
-always_load: true
+  Governs every git commit message produced in this repository: use it for every commit request. Every commit
+  subject **must** start with one or more emoji glyphs (e.g. `✨`, `🐛`, `🛠️`, `💣`, `📝`, `🧪`, `🤖`, `📜`, `⭐️`, `🚧`, `💡`)
+  followed by an optional Conventional Commit type/scope and a concise imperative summary. Use this skill whenever the
+  user asks to "create a commit", "commit the changes", "stage and commit", "write a commit message", "amend the
+  commit", or any other request that produces a git commit. The skill encodes the exact emoji vocabulary, subject
+  grammar, free-form body structure (a short paragraph followed by `-` bullet points), per-file commit policy, and a
+  per-model `Co-authored-by` trailer chosen from the model that actually authored the change.
 ---
 
 <div align = "center">
@@ -19,21 +18,31 @@ always_load: true
 
 <div align = "justify">
 
-This skill governs **every** git commit produced in this repository. The project enforces an emoji-prefixed subject line
-on all commits, a structured commit body, and a per-file commit policy when several unrelated files change together.
-Read the **entire** skill before staging or committing, even for a single-line change. Never invent emoji or commit
-grammar that is not documented here.
+This skill governs **every** git commit message in the repository you commit to: an emoji-prefixed subject line, a
+structured commit body, and a per-file commit policy when several unrelated files change together. Read the **entire**
+skill before staging or committing, even for a single-line change. Never invent emoji or commit grammar that is not
+documented here.
 
 ## Getting Started
 
-  1. Run `git status --short` to enumerate the working-tree changes - never commit blindly.
-  2. Run `git diff --stat` (and `git diff <file>` for each file) to understand what actually changed.
-  3. Decide the **commit topology**: one focused commit, or one commit per logically independent file.
-  4. Pick the correct **emoji + Conventional Commit type** for each commit (see the vocabulary table below).
-  5. Write the message to the file that `git rev-parse --git-path COMMIT_MSG.txt` names and commit with
-     `git commit -F <file>` to avoid shell-quoting issues.
-  6. Append a `Co-authored-by` trailer that matches the **model used** to author the change (see the Co-author Trailer
-     table); never default to Copilot. Omit the trailer entirely if no AI assistant co-authored the commit.
+Before writing any commit message, follow this exact sequence:
+
+  1. **Inspect status** - `git status --short` lists the `M`, `A`, `D`, and `??` entries. If it is empty, stop and
+     report "nothing to commit". Never commit blindly.
+  2. **Inspect diffs** - `git diff` for unstaged changes, `git diff --staged` for staged ones, `git diff --stat` for a
+     summary, and `git diff <file>` for each file, to understand what actually changed.
+  3. **Choose the topology** - one focused commit, or one commit per logically independent file (see **Per-File Commit
+     Policy**).
+  4. **Classify and draft** - pick the emoji and Conventional Commit type for each commit from the **Emoji
+     Vocabulary**, then write the subject and the body.
+  5. **Add the trailer** - a `Co-authored-by` trailer that matches the **model used** to author the change (see
+     **Co-author Trailer**); never default to Copilot. Omit the trailer entirely if no AI assistant co-authored the
+     commit.
+  6. **Verify** - run the project's tests and linters before committing when the change touches code.
+  7. **Commit** - write the message to the file that `git rev-parse --git-path COMMIT_MSG.txt` names, commit with
+     `git commit -F <that file>`, then delete the file (see **Commit Execution Recipe**). For several commits, repeat
+     this step once per commit.
+  8. **Confirm** - `git log --oneline -5` shows that the new commit(s) landed correctly.
 
 Never skip reading this skill, even for a one-line change.
 
@@ -48,8 +57,10 @@ The commit subject is a **single line ≤ 72 characters** built from three parts
   * **`<emoji>`** *(mandatory)* - one or more glyphs from the vocabulary table. Multiple glyphs are concatenated with no
     separator (e.g. `✨🤖`, `🛠️🚧`, `🐛🛠️`).
   * **`<type>(<scope>)`** *(recommended)* - Conventional Commit type (`feat`, `fix`, `refactor`, `docs`, `test`,
-    `chore`, `ci`, `build`, `perf`, `style`) and an optional parenthesised scope (`tests`, `agents`, `skills`, `cli`,
-    `remote`).
+    `chore`, `ci`, `build`, `perf`, `style`) and an optional parenthesised scope. Derive the scope from the target
+    repository: reuse a scope its history already uses (`git log --oneline -50`), else name the top-level folder or
+    module the change touches. For example, the `polyskills` repository uses `tests`, `agents`, `skills`, `cli`, and
+    `remote`.
   * **`<imperative summary>`** *(mandatory)* - lowercase, imperative mood ("add", "fix", "remove" - not "added",
     "fixes"). No trailing period.
 
@@ -58,8 +69,7 @@ line 2.
 
 ## Emoji Vocabulary
 
-Use **only** the glyphs in this table. They mirror the existing repository history and must not be substituted with
-similar Unicode lookalikes.
+Use **only** the glyphs in this table, and never substitute a similar Unicode lookalike.
 
 <div align = "center">
 
@@ -102,7 +112,7 @@ than in separate labelled sections.
 - Reference symbols / line numbers when useful (`_extract()`, `base.py`).
 - Note project-style conventions applied (PEP-8, reST docstrings).
 - Record the verification command and result, e.g.
-  `python -m unittest discover -v -s polyskills/tests -t .` -> 18 tests, OK.
+  `<the project's test command>` -> 18 tests, OK.
 
 Co-authored-by: <Name> <email>
 ```
@@ -110,8 +120,9 @@ Co-authored-by: <Name> <email>
 ## Co-author Trailer
 
 Append a single `Co-authored-by` trailer chosen from the **model that actually authored the change** - never hard-code
-Copilot as the default. If a human wrote the commit unaided, omit the trailer entirely. Pick the matching line from the
-table below.
+Copilot as the default. If a human wrote the commit unaided, omit the trailer entirely. When the harness you run in
+mandates a trailer (for example, a system instruction that gives the exact line), use that one instead of the table.
+Otherwise, pick the matching line from the table below.
 
 <div align = "center">
 
@@ -119,13 +130,14 @@ table below.
 | :---: | :---: |
 | GitHub Copilot | `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>` |
 | Claude (Anthropic) | `Co-authored-by: Claude <noreply@anthropic.com>` |
+| Any other assistant | The co-author trailer its documentation gives; none when it documents none |
 | Human author only | *(no trailer)* |
 
 </div>
 
 When Claude authored the change you may name the exact model in the trailer, e.g.
-`Co-authored-by: Claude Opus 4.8 (1M context) <noreply@anthropic.com>`. Use exactly one trailer line and never mix
-assistants in a single commit.
+`Co-authored-by: Claude <model name> <noreply@anthropic.com>`. Use exactly one trailer line and never mix assistants in
+a single commit.
 
 ## Per-File Commit Policy
 
@@ -136,21 +148,6 @@ multi-file change. The reviewer must be able to revert any one commit without co
 Group changes into a single commit only when they form **one atomic unit** (e.g. a test file plus the fixture it depends
 on, or a feature plus the docs that describe it).
 
-## Working-Tree Analysis Workflow
-
-Before writing any commit message, follow this exact sequence:
-
-  1. **Inspect status** - `git status --short` to list `M`, `A`, `D`, `??` entries. If empty, stop and report
-     "nothing to commit".
-  2. **Inspect diffs** - `git diff` for unstaged, `git diff --staged` for staged, `git diff --stat` for a summary.
-  3. **Classify each change** - assign a Conventional Commit type and an emoji from the table.
-  4. **Choose topology** - one commit or several? Use the per-file policy above.
-  5. **Draft messages** - subject + structured body for each commit.
-  6. **Verify** - run the project's tests / linters before committing if the change touches code.
-  7. **Commit** - via `git commit -F <file>` with the file `git rev-parse --git-path COMMIT_MSG.txt` names, then delete
-     the file.
-  8. **Confirm** - `git log --oneline -5` to verify the new commit(s) landed correctly.
-
 ## Commit Execution Recipe
 
 Because Windows shells (PowerShell, cmd) mangle multi-line strings and emoji glyphs, **always** write the commit message
@@ -159,8 +156,10 @@ path that `git rev-parse --git-path COMMIT_MSG.txt` prints, never at a path buil
 worktree or a submodule, `.git` is a file, not a folder. Use the one name `COMMIT_MSG.txt` for every commit, and delete
 the file after each one.
 
+The Python recipe below is one option. Any way of writing the file, followed by `git commit -F <file>`, works as well.
+
 ```python
-# canonical Python recipe used throughout this repository
+# one way to write the message file and commit with it
 import os
 import subprocess
 
@@ -184,8 +183,7 @@ with applied style conventions and verification mentioned inline.
 
 - concrete change, one bullet per file or logical unit
 - reference symbols / line numbers when useful (`_extract()`)
-- verification: `python -m unittest discover -v -s polyskills/tests`
-  -> OK
+- verification: `<the project's test command>` -> OK
 
 Co-authored-by: Claude <noreply@anthropic.com>
 """)
@@ -201,8 +199,9 @@ os.remove(msg_path)
 
 ## Reference Examples
 
-The project's existing history is the canonical reference. The commits below are exemplary - copy their shape, never
-their content verbatim.
+The commits below, from the `polyskills` repository, follow these rules - copy their shape, never their content
+verbatim. The target repository's own history shows its scopes, but an older commit that breaks these rules (a
+past-tense subject, a non-standard type such as `bugfix`) is legacy, never a model.
 
 ```text
 🧪 test(tests): add cross-platform skill installation tests
@@ -210,9 +209,6 @@ their content verbatim.
 📝 docs(skills): add markdown-format badge to skills README
 ✨💡 feat(skills): add markdown-format skill
 ✨🤖 feat(agents): add python-code-reviewer agent
-🤖 added .github/workflows/publish.yml create PyPI release
-🐛 bugfix: format string requires pagination; updated docstring
-✨🚧 initialize polyskills/error/... and polyskills/extensions/... module
 ```
 
 ## Hard Don'ts
@@ -242,6 +238,6 @@ Before invoking `git commit`, tick every box:
   - [ ] Multi-file commits respect the per-file policy.
   - [ ] Tests / linters were run when the change touches code.
   - [ ] Commit was created via `git commit -F` with the file `git rev-parse --git-path COMMIT_MSG.txt` names, not `-m`.
-  - [ ] `git log --oneline -1` was inspected after committing.
+  - [ ] `git log --oneline -5` was inspected after committing.
 
 </div>

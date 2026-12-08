@@ -4,10 +4,11 @@ description: >-
   Builds, migrates, or repairs a routed Claude Code context for a repository: a short `CLAUDE.md` that sends each task
   to one document in a docs directory (default `.claude/docs/`), one document per component in directories that mirror
   the code, and an optional project memory file (default `.claude/MEMORY.md`) that `CLAUDE.md` imports and that is
-  filled from Claude Code's per-machine auto memory. Explicit-invoke only: run it when the user types /extend-init or
-  asks for the skill by name, never on your own initiative and never as a side effect of /init or another task.
-  Trigger phrases: the /extend-init command, "run extend-init", "use the extend-init skill", "extend-init this
-  repository".
+  filled from Claude Code's per-machine auto memory. The layout is for Claude Code only. Explicit-invoke only: run it
+  when the user types /extend-init or asks for the skill by name, never on your own initiative and never as a side
+  effect of /init or another task. Trigger phrases: the /extend-init command, "run extend-init", "use the extend-init
+  skill", "extend-init this repository".
+compatibility: Requires Claude Code. Other tools need a vendor-agnostic layout with AGENTS.md instead.
 disable-model-invocation: true
 argument-hint: "[docs=<dir>] [memory=<file>|off] [import-memory=on|off] [mode=auto|create|migrate|refresh]"
 ---
