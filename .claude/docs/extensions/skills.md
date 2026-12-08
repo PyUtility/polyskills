@@ -48,6 +48,8 @@ Adding, renaming, or removing a skill updates, in the same change:
   * `code-modification-rule` runs alongside a language skill. It ships its Better Comments tags in its own
     `resources/settings.json.template`, and the Better Comments hook keeps a second copy as its source of truth.
     Neither links to the other, so a tag added to one is added to the other; see `extensions/hooks.md`.
+  * `dbml-code-format` keeps its own copy of the five constraint prefixes of `sql-code-format` and names no other
+    skill. Change the two tables together.
   * `make-adr` owns decision records, and `/vendor-agnostic` keeps exact copies of its two templates. Change them in
     `make-adr` first, then copy them over; see `extensions/commands.md`.
   * `extend-init` and `/vendor-agnostic` build rival layouts. Do not run `extend-init` on a repository that

@@ -23,8 +23,8 @@ The output must be free-tier compatible - no enterprise or premium-only features
 
   1. Read the target `.dbml` file in full before making any change.
   2. Cross-reference [`reference/general.md`](./reference/general.md) for the complete free-tier syntax.
-  3. When the database has SQL files, keep every schema, table, and constraint name identical to its SQL definition,
-     named as `sql-code-format` requires.
+  3. Name every table and constraint as **Naming Convention** says. When the project also has SQL files, match their
+     names: keep every schema, table, and constraint name identical to its SQL definition.
   4. Apply every rule below, then run the **Quick Checklist** before returning the file.
 
 ## Core Rule - Lowercase Everything
@@ -38,9 +38,9 @@ pk, not null, unique, increment, default, database_type
 ```
 
 DBML parsers (including dbdiagram.io) are case-insensitive for keywords;
-lowercase is the enforced house style for this project. The casing rules of
-`sql-code-format` (uppercase SQL keywords and functions) do not apply inside a
-`.dbml` file - a SQL expression such as a `now()` default stays lowercase too.
+lowercase is the enforced house style for this project. SQL casing rules
+(uppercase SQL keywords and functions) do not apply inside a `.dbml` file - a
+SQL expression such as a `now()` default stays lowercase too.
 
 ## Note Blocks - English Capitalisation (Mandatory)
 
@@ -164,7 +164,7 @@ code       char(3)  [pk]             // pk_code
 ```
 
 A composite primary key goes in the `indexes` block, named `cpk_<description>`
-as in `sql-code-format`: `(col1, col2)  [pk, name: 'cpk_<description>']`.
+(see **Naming Convention**): `(col1, col2)  [pk, name: 'cpk_<description>']`.
 
 ### Unique Constraints
 
@@ -176,8 +176,8 @@ column_name  varchar(64)  [not null, unique]  // uq_column_name
 
 Foreign key references must be declared **inline** on the column,
 with the **constraint name and cascade behaviour** as a `//` comment
-on the same line. The constraint is named `fk_<src-table>_<ref-table>`,
-as in `sql-code-format`:
+on the same line. The constraint is named `fk_<src-table>_<ref-table>`
+(see **Naming Convention**):
 
 ```dbml
 region_code  char(3)  [not null, ref: > core.region_mw.region_code]  // fk_subregion_region · on update cascade · on delete restrict
@@ -297,7 +297,10 @@ Typical groups for this project:
   * `reference_<domain>` - master/lookup tables that feed the published ones.
   * `transactional` - `*_tx` fact tables.
 
-## Naming Convention (mirrors SQL skill)
+## Naming Convention
+
+When the project also has SQL files, match their names; otherwise name the
+tables and constraints as below.
 
 <div align = "center">
 
@@ -305,6 +308,20 @@ Typical groups for this project:
 | :---: | --- | :---: |
 | `*_mw` | master / world-scope reference | `country_mw`, `currency_mw` |
 | `*_tx` | transactional / fact table | `forex_rate_tx` |
+
+</div>
+
+### Constraint Naming
+
+<div align = "center">
+
+| Prefix Pattern | Constraint Type | Example |
+| :---: | :---: | :---: |
+| `pk_<field-name>` | Primary Key | `pk_country_code`, `pk_bill_number` |
+| `cpk_<description>` | Composite Primary Key | `cpk_country_currency` |
+| `fk_<src-table>_<ref-table>` | Foreign Key | `fk_bill_client` |
+| `uq_<description>` | Unique Key | `uq_currency_name` |
+| `ck_<description>` | Check Constraint | `ck_total_amount` |
 
 </div>
 
@@ -345,7 +362,8 @@ Never use the following:
   - [ ] Is every table prefixed with its schema (`schema.table_name`)?
   - [ ] Does every column carry its constraint name as a `//` comment?
   - [ ] Do all foreign-key columns use inline `ref: >` with cascade behaviour in the comment?
-  - [ ] Do the constraint names follow `sql-code-format` (`pk_`, `cpk_`, `fk_<src-table>_<ref-table>`, `uq_`, `ck_`)?
+  - [ ] Do the constraint names follow **Naming Convention** (`pk_`, `cpk_`, `fk_<src-table>_<ref-table>`, `uq_`,
+    `ck_`), and match the SQL files when the project has them?
   - [ ] Are composite uniques declared in an `indexes {}` block with the SQL constraint name?
   - [ ] Does every table have a `note: '''...'''` block?
   - [ ] Are publication tables highlighted with the blockquote callout in their note?
