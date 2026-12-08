@@ -40,29 +40,33 @@ Adding, renaming, or removing a skill updates, in the same change:
 
   1. The badges of `extensions/skills/README.md`, in alphabetical order.
   2. The `SKILLS` count badge of the root `README.md`.
-  3. The skills table of `AGENTS.md`, when Codex can use the skill.
+  3. The skills table of `AGENTS.md`, with a row that says so when Codex cannot use the skill.
 
-## Skills That Depend On Each Other
+## Independent Skills, Shared Rules
 
-  * `python-code-format` and `sql-code-format` run their agent suites (`extensions/agents/python/`,
-    `extensions/agents/sql/`) only when the user passes `--full-suite`, as each skill's `rules/full-suite.md`
-    describes; see `extensions/agents.md`.
-  * `humanize-text`, `flaunt-product`, `code-modification-rule`, `markdown-format`, and `god-mode` start no other
-    skill and name no other skill's rules. Each states one generic rule instead: when a skill that governs part of the
-    output is also in use, its rules win for that part. In Claude Code only one command runs per message, so
-    `/sql-code-format /code-modification-rule` runs only the first. `god-mode` describes its research, validation,
-    and audit checks itself instead of calling a tool's commands, such as `/deep-research` or `/code-review`.
-  * `code-modification-rule` runs alongside a language skill. It ships its Better Comments tags in its own
-    `resources/settings.json.template`, and the Better Comments hook keeps a second copy as its source of truth.
-    Neither links to the other, so a tag added to one is added to the other; see `extensions/hooks.md`.
-  * `dbml-code-format` keeps its own copy of the five constraint prefixes of `sql-code-format` and names no other
-    skill. Change the two tables together.
+Each skill works alone: it starts no other skill, links nothing outside its folder, and needs no other skill installed;
+a format skill starts its agent suite only with `--full-suite`. Where two skills touch the same output, each says "that
+skill's rules win for that part" instead of naming it. In Claude Code only one command runs per message, so
+`/sql-code-format /code-modification-rule` runs only the first. The skills stay in sync by copying, never by reading
+each other's files:
+
+  * The paths and sentences that several extensions share live in `extensions/layout.md`, and each extension copies
+    the rows it uses word for word.
   * `make-adr` owns decision records, and `/vendor-agnostic` keeps exact copies of its two templates. Change them in
     `make-adr` first, then copy them over; see `extensions/commands.md`.
-  * `make-adr` and `extend-init` find the decisions directory with the same sentence, word for word: the directory the
-    user names, then the one recorded in `AGENTS.md` (else `CLAUDE.md`, `GEMINI.md`, or
-    `.github/copilot-instructions.md`) or in an `.adr-dir` file, then one that already holds records, else
-    `docs/decisions/`. Change the two together.
+  * `make-adr` and `extend-init` find the decisions directory with the same sentence, word for word, from
+    `extensions/layout.md`.
+  * `python-code-format` and `sql-code-format` run their agent suites (`extensions/agents/python/`,
+    `extensions/agents/sql/`) only with `--full-suite`, as each skill's `rules/full-suite.md` describes; see
+    `extensions/agents.md`. Each keeps its own `full-suite.md`, so some paragraphs repeat.
+  * `code-modification-rule` keeps its own copy of the Better Comments setting in `resources/settings.json.template`,
+    and the Better Comments hook template holds the same nine tags. Neither links to the other, so a tag added to one
+    is added to the other; see `extensions/hooks.md`.
+  * `dbml-code-format` keeps its own copy of the five constraint prefixes of `sql-code-format`. Change the two tables
+    together.
+  * `flaunt-product`, `humanize-text`, and `markdown-format` carry the same dash rule, word for word.
+  * `god-mode` describes its research, validation, and audit checks itself instead of calling a tool's commands, such
+    as `/deep-research` or `/code-review`.
   * `extend-init` and `/vendor-agnostic` build rival layouts. Do not run `extend-init` on a repository that
     `/vendor-agnostic` set up.
 
@@ -73,6 +77,10 @@ Adding, renaming, or removing a skill updates, in the same change:
   * `rules/` is not a third spelling of that folder. It holds only the rules of a flag or parameter, such as
     `rules/full-suite.md` for `--full-suite` or `rules/paid-tier.md` for `--paid-tier`, and the skill reads it only
     when the user gives that flag.
-  * The registrations have drifted; `gaps.md` lists the skills missing from the badges or from `AGENTS.md`.
+  * `polyskills/tests/test_extensions.py` checks the frontmatter, the invoke switches, links that leave a folder,
+    unused support files, the mirrored templates and sentences, and every em or en dash outside code. Run it after
+    any change here.
+  * `check.sh` of `/vendor-agnostic` warns about `disable-model-invocation` and `argument-hint` in a shared skill, as
+    they belong in a Claude pointer there. The plugin ships these folders as they are, so the warning is expected.
 
 </div>

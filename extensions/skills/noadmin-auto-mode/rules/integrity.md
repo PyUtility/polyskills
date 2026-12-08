@@ -21,7 +21,8 @@ its record.
 ## Long Runs
 
   4. Read `SKILL.md`, every rule file, and the plan again after a context compaction, after a resume, and whenever you
-     are unsure of a rule. The plan decides: while its status is `UNATTENDED`, the mode is on.
+     are unsure of a rule; the plan records the skill folder they are in. The plan decides: while its status is
+     `UNATTENDED`, the mode is on.
   5. Give a failing step at most 3 attempts, each with a different idea. Then mark it `blocked`, log what you tried with
      the error text, and go on with independent work.
   6. Open nothing that waits for input: a question dialog, plan mode, an editor, a pager, a password prompt, or an

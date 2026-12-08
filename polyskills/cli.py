@@ -273,17 +273,14 @@ def buildParser() -> argparse.ArgumentParser:
 
         return remoteCommon
 
-    # ? Creating Subparsers:: SOURCES - List Available Sources
+    # ? Creating Subparsers:: TOOLS - List the Supported Tools
     tools = subparser.add_parser(
         "tools", help = (
-            "List the supported tools which either accepts agents "
-            "skills (https://agentskills.io/home) file, or a converter "
-            "is available to generate prompt. For example, tools like "
-            "Claude Code is built to accept the 'SKILLS.md' or an "
-            "'AGENTS.md' file, while CodeX requires a system prompt. "
-            "The manager accepts argument to set the tool name so "
-            "that the content from the remote is safely converted. "
-            "The terminal exists after supported list display."
+            "List the coding assistants that the extensions are "
+            "written for. Each one reads the Agent Skills format "
+            "(https://agentskills.io/home) as it is, so the manager "
+            "copies an extension without converting it. The command "
+            "exits after it prints the list."
         )
     )
     tools.set_defaults(
@@ -451,22 +448,18 @@ def buildParser() -> argparse.ArgumentParser:
 
     skills = libraries.add_parser(
         "skills", help = (
-            "A sub-parser endpoint to manage skills for an LLM Tool. "
-            "Typically, the function fetches an 'SKILL.md' file (if "
-            "Agents Skills [https://agentskills.io/home]) is supported "
-            "else the skill is converted to a prompt. Check the "
-            "list of supported LLM tools using 'polyskills tools' "
-            "for more details."
+            "Fetch one skill: the folder with its 'SKILL.md' file "
+            "(https://agentskills.io/home) and its supporting files, "
+            "copied as it is into the skills folder of your tool. "
+            "Check the supported tools with 'polyskills tools'."
         )
     )
 
     agents = libraries.add_parser(
         "agents", help = (
-            "A sub-parser endpoint to manage agents for an LLM Tool. "
-            "Typically, the function fetches an 'AGENTS.md' file and "
-            "registers the agent definition with the target LLM tool. "
-            "Check the list of supported LLM tools using "
-            "'polyskills tools' for more details."
+            "Fetch one agent folder, such as a suite of agent files, "
+            "copied as it is into the agents folder of your tool. "
+            "Check the supported tools with 'polyskills tools'."
         )
     )
 

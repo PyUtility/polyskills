@@ -20,7 +20,7 @@ wording, or cut them.
 
 ### Inflated Verbs
 
-</div>
+<div align = "center">
 
 | Reconsider | Prefer |
 | :---: | --- |
@@ -37,13 +37,13 @@ wording, or cut them.
 | navigate (a problem) | handle, work through, solve |
 | elevate, unlock | improve, open up, or cut |
 
-### Inflated Nouns and Adjectives
+</div>
 
-<div align = "justify">
+### Inflated Nouns and Adjectives
 
 These add grandeur without meaning. Cut them, or replace them with a concrete detail.
 
-</div>
+<div align = "center">
 
 | Reconsider | Prefer |
 | :---: | --- |
@@ -56,7 +56,11 @@ These add grandeur without meaning. Cut them, or replace them with a concrete de
 | testament, hallmark, cornerstone | shows, proves, or cut |
 | innovative, revolutionary, transformative, game-changing | describe what it does instead |
 
+</div>
+
 ### Signposting and Filler Phrases
+
+<div align = "center">
 
 | Reconsider | Prefer |
 | :---: | --- |
@@ -71,14 +75,14 @@ These add grandeur without meaning. Cut them, or replace them with a concrete de
 | Needless to say, it goes without saying | (cut) |
 | At the end of the day, ultimately | (cut, or state the conclusion) |
 
-### Transitions Used on Autopilot
+</div>
 
-<div align = "justify">
+### Transitions Used on Autopilot
 
 Overused connectors create a mechanical drumbeat. Prefer a period, a simple conjunction, or no
 transition at all.
 
-</div>
+<div align = "center">
 
 | Reconsider | Prefer |
 | :---: | --- |
@@ -87,9 +91,9 @@ transition at all.
 | Consequently, Therefore (stacked) | so |
 | Firstly, Secondly, Lastly | cut the labels, let order carry |
 
-## Extended Structural Tells
+</div>
 
-<div align = "justify">
+## Extended Structural Tells
 
   * **Rule of three everywhere.** Triplets of nouns, adjectives, or clauses on every line. Vary the
     count to match the ideas.
@@ -114,14 +118,12 @@ transition at all.
 
 ## Scoring Rubric
 
-<div align = "justify">
-
 Use this to score a passage's writing quality out of 10. It measures craft, not an "AI-ness" number,
 and it cannot be satisfied by damaging the text. The passing bar is **6 of 10 (60%)**. Accuracy is a
 gate that sits above the score: if any fact, identifier, quote, or code token was altered, the
 passage fails outright regardless of points.
 
-</div>
+<div align = "center">
 
 | Signal | Measured As | Full | Half | Zero |
 | :---: | --- | :---: | :---: | :---: |
@@ -132,7 +134,7 @@ passage fails outright regardless of points.
 | Specificity | concrete nouns, numbers, names vs vague nouns | mostly concrete = 1.5 | mixed = 0.75 | mostly abstract = 0 |
 | Voice and stance | active-voice share and a committed point | active and a stance = 1.5 | one of two = 0.75 | passive and fence-sitting = 0 |
 
-<div align = "justify">
+</div>
 
 A score of 6 or higher reads as competent human writing with no disqualifying cluster of tells. Below
 6 means at least one signal is failing hard, usually uniform rhythm paired with lexical tells. Fix the
@@ -148,8 +150,6 @@ facts, do not penalize prose for failing to invent them.
 
 Source draft (AI-flavored):
 
-</div>
-
 ```text
 It is important to note that our innovative platform leverages a comprehensive suite of
 robust features to seamlessly empower teams to effortlessly navigate the complexities of
@@ -157,28 +157,25 @@ modern collaboration, ultimately fostering a more productive and engaging workpl
 environment for all stakeholders involved.
 ```
 
-<div align = "justify">
-
-Score of the source: lexical 0 (innovative, leverages, comprehensive, robust, seamlessly, empower,
-effortlessly, navigate, fostering), variance 0 (one long sentence), hedging 0.75, punctuation 1.5 (no
-em dashes but flat), specificity 0 (no concrete noun), voice 0 (no real actor, no stance). Total about
-2.25 of 10. Fails.
+Score of the source (41 words): lexical 0 (innovative, leverages, comprehensive, robust, seamlessly, empower,
+effortlessly, navigate, fostering), variance 0 (one long sentence), hedging 0 (two signposts, "It is important to note
+that" and "ultimately", which is about five per 100 words), punctuation 0.75 (no em dashes, but nothing except
+commas), specificity 0 (no concrete noun), voice 0 (no real actor, no stance). Total 0.75 of 10. Fails.
 
 Humanized rewrite:
 
-</div>
-
 ```text
-Our platform does one thing: it keeps a team's messages, files, and decisions in a single
-thread. No more hunting across four tools to find what someone said last Tuesday.
+Our platform's features help teams work together. The result is a more productive, more
+engaging workplace for everyone involved.
 ```
 
-<div align = "justify">
+Score of the rewrite: lexical 2 (no catalogue hits), variance 2 (a short sentence and a longer one, which differ
+naturally in a short passage), hedging 1.5 (none), punctuation 1.5 (no em dashes; a full stop and a comma), specificity
+1.5 (the source held no concrete fact, so none is added and none is marked down), voice 1.5 (an active verb and a clear
+claim). Total 10 of 10.
 
-Score of the rewrite: lexical 2 (no catalogue hits), variance 2 (a long sentence and a short
-fragment), hedging 1.5, punctuation 1.5, specificity 1.5 (messages, files, decisions, "last
-Tuesday"), voice 1.5 (active, a clear claim). Total 10 of 10. The rewrite asserts less than the
-puffed-up original, which is correct: the original asserted nothing concrete, so nothing true was
-lost.
+The rewrite keeps every claim of the source (features, teams, working together, a more productive and engaging
+workplace) and adds none. It names no feature, tool, or number, because the source named none. To make the text more
+concrete, ask the user for the facts instead of inventing them.
 
 </div>

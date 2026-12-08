@@ -41,9 +41,10 @@ change to a plugin manifest.
     `./extensions`. Its manifest, `extensions/.claude-plugin/plugin.json`, sets `commands` to an empty list and loads
     `./commands/` through `skills`; see `extensions/commands.md`.
   * **Codex**: `.agents/plugins/marketplace.json` points at `./extensions`, and `extensions/.codex-plugin/plugin.json`
-    loads `./skills`. `AGENTS.md` is the entry point Codex reads in this repository, and it lists the skills.
-  * The descriptions and keywords of the manifests name the kinds of content the plugin carries. Update them when a new
-    kind of extension arrives.
+    loads `./skills` only, so `/vendor-agnostic` does not reach Codex through the plugin; `AGENTS.md` documents its
+    manual install. `AGENTS.md` is the entry point Codex reads in this repository, and it lists the skills.
+  * The descriptions and keywords of the manifests name the kinds of content the plugin carries, and say that each
+    extension works alone. Update them when a new kind of extension arrives.
 
 ## Pitfalls And Limits
 

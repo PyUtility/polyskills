@@ -7,7 +7,8 @@
 <div align = "justify">
 
 A workflow is a run with steps of its own that the session starts and waits for: a subagent, a phase of an agent suite,
-the Workflow tool, the multi-phase protocol of a skill, or a background job.
+a scripted multi-step run (for example, in Claude Code, the Workflow tool), the multi-phase protocol of a skill, or a
+background job.
 
 ## Rules
 

@@ -31,8 +31,8 @@ before changing either or adding a hook.
   * `pull.py` reads the settings once to fail before the clone, and again after it, so an edit saved meanwhile is
     kept. A new settings file gets the user's default mode, not the `0600` of a temporary file.
   * `push.py` commits and pushes with the user's git configuration, so their global hooks and commit signing apply.
-    `--no-verify` skips both for one run. On 2026-12-08 the owner chose this opt-in flag over turning them off for
-    every run.
+    `--no-verify` skips both for one run, under the rules of `rules/no-verify.md`. On 2026-12-08 the owner chose this
+    opt-in flag over turning them off for every run, and asked for its rules in `rules/`.
 
 ## Tasks Checker
 

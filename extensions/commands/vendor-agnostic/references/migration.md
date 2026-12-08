@@ -77,7 +77,7 @@ that git ignores and that therefore stay untouched. Then wait.
 | Design, tech stack, data flow, boundaries, build, deploy, CI, versioning | `docs/ARCHITECTURE.md` |
 | Prerequisites, setup, environment variables, local commands, platform notes, the agent files | `docs/README.md` |
 | Detail about one component | `docs/components/<component>.md` (see **Component Pages**), or else `docs/ARCHITECTURE.md`, Components |
-| A decision with its reason | `docs/decisions/XXXXX-imperative-title.md` |
+| A decision with its reason | `XXXXX-imperative-title.md` in the decisions directory, `docs/decisions/` by default (see **Decisions**) |
 | A known gap, an open question, or a wrong code comment | `docs/tasks/gaps.md` (see **Tasks, Gaps, And Risks**) |
 | A risk, such as a security weakness | `docs/tasks/risks.md` |
 | A task with its done criteria | `docs/tasks/tasks.md` |
@@ -186,10 +186,11 @@ A rule with a `paths`, `globs`, or `applyTo` filter keeps its meaning as a routi
 
 ## Memory
 
-A committed memory file of one vendor, such as `.claude/MEMORY.md`, stays and is imported from that vendor's entry
-point. Facts in it that other tools need move out: preferences that hold for every task to the guardrails, decisions to
-decision records, environment facts to `docs/README.md`. What remains is short, dated, and points at the pages. Never
-copy the memory that a tool keeps outside the repository.
+A committed memory file of one vendor, such as `.claude/MEMORY.md`, stays where it is and is imported from that
+vendor's entry point under the path the repository already uses. Facts in it that other tools need move out:
+preferences that hold for every task to the guardrails, decisions to decision records, environment facts to
+`docs/README.md`. What remains is short, dated, and points at the pages. Never copy the memory that a tool keeps
+outside the repository.
 
 ## Decisions
 
@@ -197,10 +198,13 @@ Decision records follow the `make-adr` skill, which owns them. The two templates
 exact copies of its templates: change them there first, then copy them here. When `make-adr` is installed, its rules
 govern every record this command writes or moves. What follows is the part a migration needs.
 
-  * **Directory.** The decisions directory is the one `make-adr` recorded in the instruction files, or else the one
-    that already holds records. Moving it into `docs/decisions/` is a row in the map like any other. When it moves,
-    update the line or routing row that recorded it. When the user declines, the records stay where they are, the
-    routing row in `AGENTS.md` names that directory, and the report explains the old-location warning of the check.
+  * **Directory.** The decisions directory is, in this order: the one the user names; the one recorded in the
+    repository, as a line or routing row in `AGENTS.md`, else in `CLAUDE.md`, `GEMINI.md`, or
+    `.github/copilot-instructions.md`, or as a path in an `.adr-dir` file at the root; one that already holds decision
+    records; else `docs/decisions/`. Moving it into `docs/decisions/` is a row in the map like any other. When it
+    moves, update the line, routing row, or `.adr-dir` file that recorded it. When the user declines, the records stay
+    where they are, and the routing row in `AGENTS.md` names that directory. The check reads the directory the same
+    way, apart from the one the user names, which it cannot know.
   * **Naming.** One file per decision, named `XXXXX-imperative-title.md`: a five-digit sequence number, then the
     title in lowercase kebab-case, starting with its verb. "Use PostgreSQL for Sessions" becomes
     `00003-use-postgresql-for-sessions.md`, and `File Title` and the `#` heading read `Use PostgreSQL for Sessions`.

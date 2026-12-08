@@ -157,6 +157,91 @@ shared_agents() { printf '%s\n' "$FILES" | grep -E '(^|/)\.agents/agents/[^/]+\.
 
 registered() { grep -qF "$1" AGENTS.md 2> /dev/null || grep -qF "$1" SKILLS.md 2> /dev/null; }
 
+# the decisions directory an instruction file records: a line such as
+# "Architecture decision records live in `docs/adr/`", or a line that
+# speaks of decisions or ADRs and routes to `<directory>/README.md`
+recorded_decisions() {
+    awk '
+        function keep(path) {
+            sub(/^(\.\/)+/, "", path)
+            sub(/\/+$/, "", path)
+            if (path == "" || path == "docs" || path == "doc" || path ~ /[<{*]/) return 0
+            if (path ~ /^\// || path ~ /(^|\/)\.\.(\/|$)/) return 0
+            print path
+            return 1
+        }
+        { sub(/\r$/, "") }
+        /^[ \t]*(```|~~~)/ { fence = !fence; next }
+        fence { next }
+        {
+            line = tolower($0)
+            if (match(line, /(decision records?|adrs?) (live|are kept|are) in `[^`]+`/)) {
+                path = substr($0, RSTART, RLENGTH - 1)
+                sub(/^[^`]*`/, "", path)
+                if (keep(path)) exit
+            }
+            if (line !~ /decision|(^|[^a-z0-9])adrs?([^a-z0-9]|$)|why something is the way it is/) next
+            text = $0
+            while (match(text, /`[^`]+`/)) {
+                path = substr(text, RSTART + 1, RLENGTH - 2)
+                text = substr(text, RSTART + RLENGTH)
+                if (path ~ /\/README\.md$/) {
+                    sub(/\/README\.md$/, "", path)
+                    if (keep(path)) exit
+                }
+            }
+        }
+    ' "$1"
+}
+
+# the decisions directory, in the order of the layout contract: the one
+# the user names, which a script cannot know; the one a line or routing
+# row records in AGENTS.md, else in CLAUDE.md, GEMINI.md, or
+# .github/copilot-instructions.md, or a path in .adr-dir; one that
+# already holds numbered records; else docs/decisions. Sets DECISIONS,
+# without a trailing slash, and DECISIONS_FROM.
+decisions_dir() {
+    for file in AGENTS.md CLAUDE.md GEMINI.md .github/copilot-instructions.md; do
+        [ -f "$file" ] || continue
+        DECISIONS=$(recorded_decisions "$file")
+        if [ -n "$DECISIONS" ]; then
+            DECISIONS_FROM="recorded in $file"
+            return
+        fi
+    done
+    if [ -f .adr-dir ]; then
+        DECISIONS=$(awk '
+            { sub(/\r$/, ""); gsub(/^[ \t]+|[ \t]+$/, "") }
+            $0 != "" {
+                sub(/^(\.\/)+/, "")
+                sub(/\/+$/, "")
+                if ($0 != "" && $0 != "." && $0 !~ /^\// && $0 !~ /(^|\/)\.\.(\/|$)/) print
+                exit
+            }
+        ' .adr-dir)
+        if [ -n "$DECISIONS" ]; then
+            DECISIONS_FROM="recorded in .adr-dir"
+            return
+        fi
+    fi
+    for DECISIONS in docs/decisions docs/adr docs/adrs doc/adr docs/architecture/decisions; do
+        if printf '%s\n' "$FILES" | grep -qE "^$DECISIONS/"'[0-9][0-9][0-9][0-9][0-9]?-[^/]*\.md$'; then
+            DECISIONS_FROM="it already holds numbered records"
+            return
+        fi
+    done
+    DECISIONS=docs/decisions
+    DECISIONS_FROM="the default"
+}
+decisions_dir
+
+# every Markdown file directly inside the decisions directory
+records() {
+    printf '%s\n' "$FILES" | awk -v dir="$DECISIONS/" '
+        index($0, dir) == 1 && substr($0, length(dir) + 1) ~ /^[^\/]+\.md$/
+    '
+}
+
 
 check_agents_md() {
     if [ ! -s AGENTS.md ]; then
@@ -218,7 +303,8 @@ check_agents_md() {
 
 
 check_pages() {
-    for page in docs/README.md docs/ARCHITECTURE.md docs/PRODUCT.md docs/decisions/README.md; do
+    pass "decision records are checked in $DECISIONS/ ($DECISIONS_FROM)"
+    for page in docs/README.md docs/ARCHITECTURE.md docs/PRODUCT.md "$DECISIONS/README.md"; do
         printf '%s\n' "$FILES" | grep -qxF "$page" || warn "$page does not exist (or differs in case, or is ignored by git)"
     done
 
@@ -260,13 +346,14 @@ check_pages() {
     printf '%s\n' "$FILES" | grep -E '^docs/.*\.md$' | grep -vE '^docs/(components|archive|decisions)/' |
         while IFS= read -r page; do
             [ -f "$page" ] || continue
+            case "$page" in "$DECISIONS"/*) continue ;; esac
             grep -q '^## Pitfalls And Limits' "$page" &&
                 warn "$page looks like a component page; move it into docs/components/, or fold it into docs/ARCHITECTURE.md"
         done
 
     # a record is XXXXX-imperative-title.md; renaming one needs the user's
     # approval, so a dated or a four-digit name of an earlier run only warns
-    printf '%s\n' "$FILES" | grep -E '^docs/decisions/[^/]+\.md$' | while IFS= read -r page; do
+    records | while IFS= read -r page; do
         case "${page##*/}" in
             README.md) ;;
             [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*.md)
@@ -285,12 +372,16 @@ check_pages() {
 
     # a dated name also starts with four digits, so it is left out of the
     # count; 0007 and 00007 are the same number, so the zeros are dropped
-    printf '%s\n' "$FILES" | grep -v '^docs/decisions/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-' |
-        sed -n -e 's|^docs/decisions/\([0-9][0-9][0-9][0-9][0-9]\)-[^/]*\.md$|\1|p' \
-            -e 's|^docs/decisions/\([0-9][0-9][0-9][0-9]\)-[^/]*\.md$|\1|p' |
+    records | while IFS= read -r page; do
+        page=${page##*/}
+        case "$page" in
+            [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*) ;;
+            [0-9][0-9][0-9][0-9][0-9]-*.md | [0-9][0-9][0-9][0-9]-*.md) printf '%s\n' "${page%%-*}" ;;
+        esac
+    done |
         sed 's/^0*\([0-9]\)/\1/' | sort | uniq -d |
         while IFS= read -r number; do
-            fail "docs/decisions/ holds more than one record numbered $(printf '%05d' "$number")"
+            fail "$DECISIONS/ holds more than one record numbered $(printf '%05d' "$number")"
         done
 }
 
@@ -692,8 +783,11 @@ check_duplicates() {
 
 
 check_placeholders() {
-    printf '%s\n' "$FILES" |
-        grep -E '^(AGENTS|SKILLS|CLAUDE|GEMINI)\.md$|^\.github/copilot-instructions\.md$|^docs/.*\.md$|(^|/)\.agents/(skills/[^/]+/SKILL|agents/[^/]+)\.md$' |
+    {
+        printf '%s\n' "$FILES" |
+            grep -E '^(AGENTS|SKILLS|CLAUDE|GEMINI)\.md$|^\.github/copilot-instructions\.md$|^docs/.*\.md$|(^|/)\.agents/(skills/[^/]+/SKILL|agents/[^/]+)\.md$'
+        records
+    } | sort -u |
         while IFS= read -r file; do
             [ -f "$file" ] || continue
             # a root file routes, so a placeholder there counts even in code
@@ -701,7 +795,7 @@ check_placeholders() {
             case "$file" in docs/*) page=1 ;; *) page=0 ;; esac
             # decision records come from the make-adr templates, which mark
             # template text with [...], a bare { ... } block, and *(...)* notes
-            case "$file" in docs/decisions/*) adr=1 ;; *) adr=0 ;; esac
+            case "$file" in "$DECISIONS"/*) adr=1 ;; *) adr=0 ;; esac
             # a one-word placeholder is found by its word, so a new one in a
             # template needs its word in the lists below
             found=$(awk -v strict="$strict" -v page="$page" -v adr="$adr" '
@@ -713,7 +807,17 @@ check_placeholders() {
                     if (/^[ \t]*\$ \{[^{}]+\}[ \t]*$/ || /^[ \t]*\{[A-Z][^{}]*\}:?[ \t]*$/ || /\{what lives there\}/) flag(FNR)
                     next
                 }
-                /\{\{ OPTIONAL/ || /^\}\}$/ { flag(FNR); next }
+                /^\}\}$/ { flag(FNR); next }
+                {
+                    # a skill may name the marker in a code span to document
+                    # it; a root file counts it even there
+                    bare = $0
+                    if (!strict) {
+                        gsub(/``[^`]*``/, "", bare)
+                        gsub(/`[^`]*`/, "", bare)
+                    }
+                    if (bare ~ /\{\{ OPTIONAL/) { flag(FNR); next }
+                }
                 adr && (/^[ \t]*[{}][ \t]*$/ || /^\*\(/ ||
                     /Imperative Short Title|GIT Author Name/ ||
                     /\[(e\.g\.|Option [0-9X]|Describe a|One-sentence|Strength Tied|Weakness Tied|YYYY-MM-DD|PROPOSED [|]|Short paragraph|concise summary|Where this|How existing|How we will|Condition that|Two to Five|ADR-XXXXX,|\.\.\.)/) {
@@ -742,14 +846,17 @@ check_placeholders() {
 
 check_repository() {
     for path in AGENTS.md SKILLS.md CLAUDE.md GEMINI.md .github/copilot-instructions.md .agents/skills \
-        .agents/agents .claude/skills .claude/agents docs docs/README.md docs/decisions docs/tasks; do
+        .agents/agents .claude/skills .claude/agents docs docs/README.md "$DECISIONS" docs/tasks; do
         if [ -e "$path" ] && git check-ignore -q -- "$path"; then
             fail "$path is ignored by git: $(git check-ignore -v -- "$path" | awk -F '\t' 'NR == 1 { print $1 }')"
         fi
     done
 
+    # docs/adr or docs/adrs is no old location when it is the decisions
+    # directory the repository records or already uses
     for path in .claude/docs .cursorrules .windsurfrules .clinerules AGENT.md docs/adr docs/adrs docs/PRD.md \
         docs/tasks.md docs/gaps-and-risks.md; do
+        [ "$path" = "$DECISIONS" ] && continue
         printf '%s\n' "$FILES" | grep -qE "^$(printf '%s' "$path" | sed 's/\./\\./g')(/|$)" &&
             warn "$path is an old location; its content belongs in the layout"
     done

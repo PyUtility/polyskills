@@ -78,7 +78,8 @@ $ python push.py --no-verify
 ```
 
 The commit and the push in the temporary clone use your git configuration, so your global hooks and commit signing
-apply to them. When one of them blocks the proposal, `--no-verify` skips both for that run.
+apply to them. When one of them blocks the proposal, `--no-verify` skips both for that run; read
+[rules/no-verify.md](rules/no-verify.md) before you pass it.
 
 Without write access to the remote, the push is refused with exit code `4`: fork the repository on GitHub and run the
 hook again with `--fork`. The hook always asks before it pushes, and aborts without an interactive terminal. In Git Bash
@@ -98,7 +99,7 @@ hook again with `--fork`. The hook always asks before it pushes, and aborts with
 | `--dry-run` | `pull.py` | Report the changes and write nothing |
 | `--include-changed` | `push.py` | Also propose the local values of the tags that differ from the remote |
 | `--fork URL` | `push.py` | Push the branch to this fork of the remote |
-| `--no-verify` | `push.py` | Skip your git hooks and commit signing for the commit and the push of the proposal |
+| `--no-verify` | `push.py` | Skip your git hooks and commit signing for the commit and the push of the proposal (see [rules/no-verify.md](rules/no-verify.md)) |
 
 </div>
 

@@ -19,7 +19,7 @@
 
 [![HOOKS](https://img.shields.io/badge/🗜%20HOOKS-2-purple?style=plastic)](./extensions/hooks)
 [![SKILLS](https://img.shields.io/badge/💡%20SKILLS-12-orange?style=plastic)](./extensions/skills)
-[![AGENTS](https://img.shields.io/badge/🤖%20AGENTS-14-red?style=plastic)](./extensions/agents)
+[![AGENTS](https://img.shields.io/badge/🤖%20AGENTS-12-red?style=plastic)](./extensions/agents)
 [![COMMANDS](https://img.shields.io/badge/💻%20COMMANDS-1-blue?style=plastic)](./extensions/commands)
 
 </div>

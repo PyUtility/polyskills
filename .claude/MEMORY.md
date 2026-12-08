@@ -13,14 +13,18 @@ checkout path. `CLAUDE.md` imports it, so it loads on every request: keep it sho
     to ask for this more than once.
   * A hook and a command stay independent: neither names, links, nor needs the other. Asked on 2026-11-30 for the
     Tasks Checker hook and `/vendor-agnostic`.
+  * Every skill, agent, and command works alone and in any coding assistant: invoking one never starts another, apart
+    from a format skill's agent suite on `--full-suite`. Shared paths are kept in sync by copying from
+    `.claude/docs/extensions/layout.md`. Asked on 2026-12-07.
   * Tasks, gaps, and risks each get their own checklist, grouped under dated headings, newest first, with every item
     marked `[RED]`, `[YELLOW]`, or `[GREEN]` and sorted in that order within a date. Asked on 2026-12-07 for
     `/vendor-agnostic`.
   * Never normalize line endings or flag CRLF and LF as a problem: git handles them, and the owner works on both
     Windows and Linux. Leave each file's endings as they are. Asked on 2026-12-07.
-  * The rules of a flag or parameter that changes what a skill or command does (such as `--full-suite` or
-    `--clean-tasks`) live in `rules/`, not in `references/`, which only extends the skill's own guidance. Asked on
-    2026-12-07 for the two code format skills.
+  * The rules of a flag or parameter that changes what a skill, a command, or a hook script does (such as
+    `--full-suite`, `--clean-tasks`, or `--no-verify`) live in `rules/`, not in `references/`, which only extends the
+    skill's own guidance. Asked on 2026-12-07 for the two code format skills, and on 2026-12-08 for the Better Comments
+    hook.
 
 ## Environment
 
@@ -30,7 +34,17 @@ checkout path. `CLAUDE.md` imports it, so it loads on every request: keep it sho
 
   * 2026-11-26: Decision records follow the `make-adr` skill. `/vendor-agnostic` keeps exact copies of its two
     templates, changed in `make-adr` first; see `extensions/commands.md`.
+  * 2026-12-07, from the extensions audit:
+      * The format skills run alone; `--full-suite` runs their agent suite. The orchestrators were retired.
+      * `code-modification-rule`, `flaunt-product`, `god-mode`, and `noadmin-auto-mode` start only by name, enforced
+        by `disable-model-invocation` and `agents/openai.yaml`.
+      * `humanize-text` runs only on request; its governor mode and `always_load` were removed.
+      * Agents keep their Claude Code frontmatter, carry their limits in a Boundaries section, and get documented
+        wrappers for the other tools.
+  * 2026-12-08: the Better Comments `..versionrelease::` tag stays in both tag copies, and `push.py --no-verify` is an
+    opt-in flag with its rules in `rules/no-verify.md`.
 
 ## Open Items
 
-  * The plugin versions, the registrations, and the defects listed in `gaps.md` wait for the owner.
+  * The plugin versions, the held agent `model` values (D7), the meaning of `..versionrelease::`, the unverified facts,
+    and the defects listed in `gaps.md` wait for the owner.

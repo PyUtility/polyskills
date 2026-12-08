@@ -1,13 +1,15 @@
 ---
 name: noadmin-auto-mode
 description: >-
-  Governs unattended work: the administrator is away and the session carries on in auto mode. It keeps a plan file with
-  every decision, its reason, and the rejected alternatives, leaves unclear or critical decisions open, holds back
-  commits, review and security agents, and irreversible or outward-facing actions, runs workflows one at a time, and
-  researches the web only on request. Explicit-invoke only: it starts when the user invokes it by name
-  (/noadmin-auto-mode in Claude Code, $noadmin-auto-mode in Codex, or a request that names the skill in another tool),
-  never on its own. Saying that they are leaving without naming the skill, auto mode alone, silence, or a long task is
-  not a trigger. It ends only when the user writes "I'm back" or "I am back".
+  Governs unattended work: the administrator is away and the session carries on in auto mode or any mode that runs
+  without prompts. It keeps a plan file with every decision, its reason, and the rejected alternatives, leaves unclear
+  or critical decisions open, holds back commits, review and security agents, and irreversible or outward-facing
+  actions, runs workflows one at a time, and researches the web only on request. Explicit-invoke only: it starts when
+  the user invokes it by name (/noadmin-auto-mode in Claude Code, $noadmin-auto-mode in Codex, or a request that names
+  the skill in another tool), never on its own. Saying that they are leaving without naming the skill, auto mode alone,
+  silence, or a long task is not a trigger. It ends only when the user writes "I'm back" or "I am back". Examples of
+  asking for it by name: "/noadmin-auto-mode", "I'm stepping away, run noadmin-auto-mode", "keep working in
+  noadmin-auto-mode while I'm away".
 disable-model-invocation: true
 ---
 
@@ -26,8 +28,9 @@ administrator is back.
 
 ## Getting Started
 
-  1. Start this mode only on an explicit request (see **Starting the Mode**), and read this file and every file in
-     [rules/](rules/) in full before the first change.
+  1. Run only when the user invoked this skill by name (`/noadmin-auto-mode` in Claude Code, `$noadmin-auto-mode` in
+     Codex; see **Starting the Mode**). A tool that cannot enforce this still follows it. Read this file and every file
+     in [rules/](rules/) in full before the first change.
   2. Create the plan file from [resources/plan.md.template](resources/plan.md.template) before the first change (see
      **The Plan File**).
   3. Work through the assigned tasks. Take only the decisions that are yours to take, and log each one (see
@@ -39,7 +42,8 @@ administrator is back.
 ## Rules
 
 Every file is binding, and the checklist at the end of the plan answers for each of them. After a context compaction or
-a resume, read this file, every rule file, and the plan again before going on.
+a resume, read this file, every rule file, and the plan again before going on, from the skill folder that the plan
+records.
 
 <div align = "center">
 
@@ -61,22 +65,23 @@ or, in a tool without either, a request that names the skill, such as "I'm stepp
 Saying that they are leaving without naming the skill, auto mode alone, silence, and a long-running task start nothing.
 Before any change:
 
-  1. Record the baseline in the plan: the date and time from the system clock, the tasks in the administrator's own
-     words, the branch and commit, and the output of `git status --short`. The files it lists hold the administrator's
-     uncommitted work. With no task in the command, the tasks are those under way in the conversation.
+  1. Record the baseline in the plan: the date and time from the system clock, the absolute path of this skill's
+     folder, the tasks in the administrator's own words, the branch and commit, and the output of `git status --short`.
+     The files it lists hold the administrator's uncommitted work. With no task in the command, the tasks are those
+     under way in the conversation.
   2. Copy every authorization in the tasks, word for word (see **Precedence**).
   3. Write the questions you would have asked as open items. Do not wait for answers, because the administrator may
      already be gone.
   4. Confirm in one short message that the mode is on, where the plan file is, and that `I'm back` ends it. Name any
-     earlier plan that still has the status `UNATTENDED`. When the session is not in auto mode, add that a permission
-     prompt will stop the work until they return. Never change the permission mode yourself.
+     earlier plan that still has the status `UNATTENDED`. When the session still asks for permission before it acts,
+     add that a permission prompt will stop the work until they return. Never change the permission mode yourself.
 
 ## The Plan File
 
 Each session keeps one plan file, at `plans/noadmin-<YYYY-MM-DD>-<task>.md` from the repository root unless the
-administrator or the project names another place. Keep it out of `.claude/`, `.git/`, and other protected directories,
-where auto mode checks every write and may block it. Never overwrite the plan of an earlier session: add `-2` to the
-name.
+administrator or the project names another place. Keep it out of `.git/` and the tool's own configuration directories,
+such as `.claude/`: in Claude Code, auto mode checks every write there and may block it. Never overwrite the plan of an
+earlier session: add `-2` to the name.
 
   * Update it at once after each step, decision, message, and workflow run, never from memory at the end.
   * Keep every section of the template, and write `None` in an empty one.
@@ -155,8 +160,9 @@ When the return message arrives in a new session, find the plan with the status 
 
 ## Precedence
 
-Restrictions add up. When this skill and another instruction disagree (another skill, an agent file, `CLAUDE.md`, a
-project document), the one that holds back more wins. Do the rest of what the other one asks, and list the part you held
+Restrictions add up. When this skill and another instruction disagree (another skill, an agent file, one of the
+instruction files such as `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`, a project document), the one that holds back more
+wins. Do the rest of what the other one asks, and list the part you held
 back as pending. When another skill says to ask the user, the question becomes an open item. Format skills still govern
 everything you write.
 
@@ -167,18 +173,22 @@ permission mode, a permission rule, or a hook allows.
 
 ## Enforced Limits
 
-Everything above is instruction, and an instruction can be missed. Claude Code enforces permission deny rules in every
-mode. Before leaving, the administrator can merge [resources/settings.json.template](resources/settings.json.template)
-into `.claude/settings.local.json`, without the lines that would block a task (an allow rule cannot override a deny
-rule), and remove them again on return. The session never writes that file.
+Everything above is instruction, and an instruction can be missed. In Claude Code, permission deny rules are enforced in
+every mode. Before leaving, the administrator can merge
+[resources/settings.json.template](resources/settings.json.template) into `.claude/settings.local.json`, without the
+lines that would block a task (an allow rule cannot override a deny rule), and remove them again on return. The session
+never writes that file.
 
 The template is blunter than the rules: it denies every `rm` and `Remove-Item`, for example. It is not watertight
-either. A deny rule stops the usual form of a command and not every spelling of it (`git -C . push` gets through), so
-the rules of this skill apply with or without it.
+either. A Claude Code deny rule stops the usual form of a command and not every spelling of it (`git -C . push` gets
+through), so the rules of this skill apply with or without it.
+
+Other tools have their own permission, approval, or sandbox settings: the administrator sets the equivalent limits there
+before leaving.
 
 ## Quick Checklist
 
-  - [ ] Was the mode started on an explicit request, with every file in `rules/` read first?
+  - [ ] Was the mode started only because the user invoked it by name, with every file in `rules/` read first?
   - [ ] Did the plan file exist before the first change, and did I update it as I went?
   - [ ] Is every decision of mine logged with its reason and its rejected alternatives?
   - [ ] Did every unclear or critical decision stay open, with nothing built on it?

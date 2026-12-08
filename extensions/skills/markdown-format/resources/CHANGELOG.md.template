@@ -35,7 +35,7 @@ build has different parts/mapping. The following table gives a mapping between t
 
 </div>
 
-One can use the **`packaging`** version to convert between PyPI to semver and vice-versa. For more information, check
+One can use the **`packaging`** version to convert from PyPI to semver and vice-versa. For more information, check
 this [link](https://python-semver.readthedocs.io/en/latest/advanced/convert-pypi-to-semver.html).
 
 </details>
@@ -43,19 +43,18 @@ this [link](https://python-semver.readthedocs.io/en/latest/advanced/convert-pypi
 
 ## Release Note(s)
 
-The release notes are documented, the list of changes to each different release are documented. The `major.minor` patch
-are indicated under `h3` tags, while the `micro` and "version identifiers" are listed under `h4` and subsequent
-headlines.
+This section lists the changes in each release. Each `major.minor` release has an `h3` heading, and its `micro`
+releases and version identifiers are listed under `h4` and lower headings.
 
 <details>
 <summary>Click to open <code>Legend Guidelines</code> for the Project CHANGELOG.md File</summary>
 
   * 🎉 - **Major Feature** : something big that was not available before.
   * ✨ - **Feature Enhancement** : a miscellaneous minor improvement of an existing feature.
-  * 🛠️ - **Patch/Fix** : something that previously didn’t work as documented - or according to reasonable expectations -
+  * 🛠️ - **Patch/Fix** : something that previously didn't work as documented - or according to reasonable expectations -
     should now work.
   * ⚙️ - **Code Efficiency** : an existing feature now may not require as much computation or memory.
-  * 💣 - **Code Refactoring** : a breakable change often associated with `major` version bump.
+  * 💣 - **Code Refactoring** : a breaking change, often associated with a `major` version bump.
 
 </details>
 

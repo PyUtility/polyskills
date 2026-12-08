@@ -32,8 +32,8 @@ precise statement for a smoother one.
   3. Identify the **content type** (email, technical doc, code-adjacent text, general prose) and set
      the register from the table further down.
   4. Apply **Rewriting** and the **Core Principles**, then sweep the **AI-Tells Checklist**.
-  5. Run the **Self-Review Pass**. Return only the rewritten text unless the user asked for an
-     explanation, and preserve meaning, quotes, code, and names exactly.
+  5. Run the **Quick Checklist**. Return only the rewritten text unless the user asked for an explanation, and
+     preserve meaning, quotes, code, and names exactly.
 
 Never skip the Non-Negotiables, even for a one-line change.
 
@@ -94,24 +94,9 @@ Sweep these layers after drafting. The full lexical catalogue and extended lists
 
 ### Lexical
 
-Overused vocabulary signals machine drafting. Replace it with the plainest accurate word. A
-representative subset:
-
-<div align = "center">
-
-| Reconsider | Prefer |
-| :---: | --- |
-| delve into, dive deep | look at, examine, study |
-| leverage, utilize, harness | use |
-| facilitate, enable seamless | help, let, support |
-| robust, comprehensive, holistic | drop it, or name the actual quality |
-| navigate the landscape, in the realm of | in, within, for |
-| a testament to, underscores, highlights | shows, proves |
-| pivotal, crucial, vital, key | drop it, or show why it matters |
-
-</div>
-
-Do not swap a word that is technically correct in context. The right word always wins over the rule.
+Overused vocabulary signals machine drafting ("delve into", "leverage", "robust", "a testament to"). Replace it with the
+plainest accurate word from the lexical catalogue in [references/word-swaps.md](references/word-swaps.md). Do not swap
+a word that is technically correct in context. The right word always wins over the rule.
 
 ### Structural
 
@@ -132,13 +117,14 @@ Do not swap a word that is technically correct in context. The right word always
 ### Punctuation
 
   * Do not lean on semicolons to chain clauses the model could not commit to splitting.
-  * Replace the harmful typographic characters in prose, code documentation and comments: the em dash
-    (`—`) and en dash (`–`) with a hyphen-minus `-`, curly single quotes (`‘ ’`) with `'`, curly
-    double quotes (`“ ”`) with `"`, and the ellipsis character (`…`) with `...`. Replace nothing
+  * Never write an em dash (`—`) or an en dash (`–`). In a sentence, use a comma, a colon, parentheses, or a full stop
+    instead. Between a label and its text, as in a list item, and in a range such as `1-10`, use a hyphen-minus (`-`).
+  * Replace the other harmful typographic characters in prose, code documentation and comments: curly single quotes
+    (`‘ ’`) with `'`, curly double quotes (`“ ”`) with `"`, and the ellipsis character (`…`) with `...`. Replace nothing
     else: `©`, arrows, `≤`, `≥` and other LaTeX-style symbols, box-drawing characters, emoji and
     accented letters are allowed everywhere.
-  * Inside code, these characters are allowed only in output text that a program prints or shows (a
-    `print` call, a notice). Never change one elsewhere in code (a seed value, a string literal):
+  * Inside code, these characters (the dashes included) are allowed only in output text that a program prints or shows
+    (a `print` call, a notice). Never change one elsewhere in code (a seed value, a string literal):
     report each one with its file and line number, for example `seed/currency.sql:130`, and let the
     user decide what to do with it.
 
@@ -187,38 +173,26 @@ tuned or measured against them, and it must not be used to misrepresent the auth
 submitted for assessment or to disguise who wrote code. The whole approach rests on writing well, not
 on hiding anything.
 
-## Self-Review Pass
-
-Before emitting humanized text, confirm every box.
-
-  - [ ] Meaning, facts, identifiers, and code are unchanged.
-  - [ ] Em dashes and curly quotes: none anywhere, code included, except in output text a program prints or shows;
-    replaced by a period, comma, parentheses, or colon. Punctuation varies and does not lean on semicolons.
-  - [ ] Harmful typographic characters (em and en dashes, curly quotes, the ellipsis character) are replaced in prose,
-    documentation and comments; any other one inside code, outside program output text, is reported with file and line,
-    not changed. Arrows, `≤`, `≥` and LaTeX-style symbols stay.
-  - [ ] Sentence lengths vary: at least one short sentence and one longer one, and no run of three at about the same length.
-  - [ ] No overused lexical tells remain.
-  - [ ] No assistant tics and no conclusion that only restates the opening.
-  - [ ] Active voice and concrete specifics dominate.
-  - [ ] Register matches the audience and medium.
-  - [ ] Necessary hedges in safety, legal, or technical statements are intact.
-  - [ ] Nothing was fabricated to add texture.
-
-If a passage is borderline, score it with the rubric in
-[references/word-swaps.md](references/word-swaps.md) and fix the lowest-scoring signal first.
-
 ## Quick Checklist
+
+Before returning the text, confirm every box. If a passage is borderline, score it with the rubric in
+[references/word-swaps.md](references/word-swaps.md) and fix the lowest-scoring signal first.
 
   - [ ] Did the user invoke the skill by name, or ask to humanize, rewrite, or tighten this text?
   - [ ] Did I read the Non-Negotiables before editing?
-  - [ ] Did I leave every fenced, quoted, and identifier token exactly as written?
-  - [ ] Did I keep every token a governing skill requires (commit emoji, div wrappers, trailers)?
-  - [ ] Does the rewrite assert exactly what the original asserted, no more and no less?
-  - [ ] Did I vary sentence length and cut the lexical, tonal, and assistant tells?
+  - [ ] Did I leave every fenced, quoted, and identifier token, every fact, and all code exactly as written?
+  - [ ] Does the rewrite assert exactly what the original asserted, no more and no less, with nothing fabricated?
+  - [ ] Did I keep every token that a skill the user also invoked requires (commit emoji, div wrappers, trailers)?
+  - [ ] Is there no em dash and no en dash, each replaced as the dash rule in **Punctuation** says, and does
+    punctuation vary without leaning on semicolons?
+  - [ ] Are the other harmful typographic characters (curly quotes, the ellipsis character) replaced in prose,
+    documentation and comments, and is any one inside code, outside program output text, reported with file and line
+    rather than changed? Arrows, `≤`, `≥` and LaTeX-style symbols stay.
+  - [ ] Do sentence lengths vary, with at least one short and one longer sentence and no run of three at about the same
+    length?
+  - [ ] Are the lexical, tonal, and assistant tells gone, with no conclusion that only restates the opening?
+  - [ ] Do active voice and concrete specifics dominate?
   - [ ] Did I set the register from the content type rather than impose one voice?
-  - [ ] Did I keep protected hedges and avoid fabricating detail?
-  - [ ] Did I replace only the harmful typographic characters, only outside code, and report those inside code (except
-    program output text)?
+  - [ ] Are the protected hedges in safety, legal, security, or technical statements intact?
 
 </div>

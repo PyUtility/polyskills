@@ -7,12 +7,13 @@
 <div align = "justify">
 
 Do not confuse this file with an agents instruction file (`AGENTS.md`) or an agent definition. It governs which agents
-run while the administrator is away and the session is in auto mode.
+run while the administrator is away and the session is in auto mode or any mode that runs without prompts.
 
 ## Rules
 
-  1. Do not run an audit, review, or security agent, even when a skill, an agent file, or `CLAUDE.md` requires it. The
-     Python and SQL format skills are the usual case (see **Which Agents Run**).
+  1. Do not run an audit, review, or security agent, even when a skill, an agent file, or one of the instruction files
+     (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, ...) requires it. The Python and SQL agent suites, if installed, are the
+     usual case (see **Which Agents Run**).
   2. List every deferred agent under **Pending** in the plan: the agent, the skill that requires it, the files or diff
      it should cover, its phase, and the agents that wait behind it.
   3. Wait for the administrator. A deferred agent runs after the return, once the administrator has confirmed it.
@@ -29,17 +30,20 @@ run while the administrator is away and the session is in auto mode.
 
 ## Which Agents Run
 
+The named agents and commands are examples, for when they are installed; this rule file never starts one. Sort any
+other agent or command by what it does.
+
 <div align = "center">
 
 | Agent or Command | Runs | Remarks |
 | :---: | :---: | --- |
-| `python-code-reviewer`, `sql-code-reviewer`, `/code-review` | No | Review |
-| `python-code-security`, `sql-code-security`, `/security-review` | No | Security audit |
+| `python-code-reviewer`, `sql-code-reviewer`, a code review command (`/code-review` in Claude Code) | No | Review |
+| `python-code-security`, `sql-code-security`, a security review command (`/security-review` in Claude Code) | No | Security audit |
 | `python-code-testing`, `sql-code-testing` | If not gated | Deferred when the task's route puts a reviewer before it; the main session may still write and run tests |
 | `python-code-optimization`, `sql-code-optimization` | If not gated | Deferred when the task's route puts a reviewer before it |
 | `python-code-planning`, `sql-code-planning` | Yes | One at a time; its questions become open items |
 | `python-code-debugger`, `sql-code-debugger` | Yes | One at a time, never next to another agent |
-| Any other agent, command, or phase that audits, reviews, or signs off | No | For example the Audit phase of `god-mode` |
+| Any other agent, command, or phase that audits, reviews, or signs off | No | For example the Audit phase of `god-mode`, if installed |
 | Any other agent | Yes | Only when the task needs it, one at a time |
 
 </div>

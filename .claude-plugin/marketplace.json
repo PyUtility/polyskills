@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "polyskills",
-  "description": "LLM Essentials - a library of reusable Claude Code skills, agents, and workflows.",
+  "description": "LLM Essentials - a library of reusable skills, agents, and commands for coding assistants.",
   "owner": {
     "name": "Debmalya Pramanik",
     "email": "dpramanik.official@gmail.com"
@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "llm-essentials",
-      "description": "Code-formatting skills (Python/SQL/DBML/Markdown), emoji-conventional git commits, and multi-phase Python and SQL development agent suites.",
+      "description": "Code-formatting skills (Python/SQL/DBML/Markdown), emoji-conventional git commits, decision records, writing skills, and Python and SQL agent suites that run only on request (--full-suite).",
       "source": "./extensions",
       "category": "development",
       "version": "2.0.0",

@@ -13,7 +13,8 @@
 | Field | Value |
 | :---: | --- |
 | Status | `UNATTENDED` |
-| Skill | `noadmin-auto-mode`; after a context compaction or a resume, read `SKILL.md` and `rules/` again |
+| Skill | `noadmin-auto-mode`; after a context compaction or a resume, read `SKILL.md` and `rules/` in the skill folder again |
+| Skill folder | {absolute path of this skill's folder, filled at the start} |
 | Started | {YYYY-MM-DD HH:MM and time zone, from the system clock} |
 | Returned | {None until the return, then the time and the message} |
 | Branch and commit | `{branch}` at `{commit}`, or not a git repository |
@@ -117,7 +118,7 @@
 {the commit message}
 ```
 
-  * Files: {the files that belong to it, with the mixed ones marked}
+  * Files: {the files that belong to it, with the mixed ones marked and their backups under `backup/`}
 
 ## Checklist
 
@@ -126,6 +127,8 @@
   - [ ] `T-1`: {what was done, how it was checked, and what is left}.
 
 ### Rules
+
+The paths below are relative to the skill folder in **Session**; read the files there.
 
   - [ ] `SKILL.md`: the plan came first, every decision is logged, and nothing is built on an open item.
   - [ ] `rules/git.md`: {followed, or the rule number that was broken, what happened, and why}.

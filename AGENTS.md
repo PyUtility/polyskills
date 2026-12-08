@@ -15,29 +15,36 @@ is published as a plugin via [`.claude-plugin/marketplace.json`](./.claude-plugi
 ## 🧰 Available Skills
 
 The canonical skills live under [`extensions/skills/`](./extensions/skills/). Each is a standard
-`SKILL.md` (with YAML frontmatter) and applies only when its description matches the task at hand.
+`SKILL.md` (with YAML frontmatter) and applies only when its description matches the task at hand. Each skill works
+alone and starts no other skill; a format skill starts its agents only with `--full-suite`. A skill marked "only when
+invoked" carries an `agents/openai.yaml` that turns off implicit invocation, so Codex starts it only when you type
+`$<name>`.
 
 <div align = "center">
 
 | 🔖 Skill | 🎯 Applies When |
 | :---: | --- |
-| `code-modification-rule` | Only when explicitly invoked - dated change annotations in the header of any language. |
-| `dbml-code-format` | Creating, editing, or reviewing any `*.dbml` schema diagram (dbdiagram.io free tier). |
-| `flaunt-product` | Only when explicitly invoked - executive-ready rewrite of business prose, with every fact kept. |
-| `git-commiter` | Creating, amending, or writing any git commit message in this repository. |
+| `code-modification-rule` | Only when invoked - dated change annotations in the header of any language. |
+| `dbml-code-format` | Creating, editing, or reviewing any `*.dbml` schema diagram (dbdiagram.io free tier by default). |
+| `extend-init` | Not for Codex - it builds a Claude Code layout (`CLAUDE.md` and `.claude/docs/`). |
+| `flaunt-product` | Only when invoked - executive-ready rewrite of business prose, with every fact kept. |
+| `git-commiter` | Creating, amending, or writing any git commit message. |
+| `god-mode` | Only when invoked - a maximum-rigor protocol for a hard, high-stakes task. |
+| `humanize-text` | Only when you ask to humanize text, or invoke `$humanize-text` - rewrites prose so it reads as human writing. |
 | `make-adr` | Only when the user asks for an ADR - researches the decision with them, then records it in the repository's ADR directory (`docs/decisions/` by default). |
 | `markdown-format` | Creating, editing, or reviewing any `*.md` file (README, SKILL, AGENT, docs). |
-| `noadmin-auto-mode` | Only when explicitly invoked - unattended work in auto mode until the user writes "I'm back". |
-| `python-code-format` | Creating, editing, or reviewing any `*.py` file or Python code. |
-| `sql-code-format` | Creating, editing, or reviewing any `*.sql` file (PostgreSQL flavour). |
+| `noadmin-auto-mode` | Only when invoked - unattended work until the user writes "I'm back". |
+| `python-code-format` | Creating, editing, or reviewing any `*.py` file or Python code; `$python-code-format --full-suite` also runs the Python agents. |
+| `sql-code-format` | Creating, editing, or reviewing any `*.sql` file for PostgreSQL, MS-SQL, or MySQL; `--full-suite` also runs the SQL agents. |
 
 </div>
 
 > [!NOTE]
 > The Python and SQL *agent suites* under [`extensions/agents/python/`](./extensions/agents/python/) and
-> [`extensions/agents/sql/`](./extensions/agents/sql/) target Claude Code's subagent model, which Codex does not
-> implement. Use the skills above with Codex; the agent behaviour can be invoked via the `polyskills` CLI adapter
-> (prompt conversion) if needed.
+> [`extensions/agents/sql/`](./extensions/agents/sql/) are Markdown files with Claude Code frontmatter and a body that
+> any tool can read. Codex runs them as custom agents: wrap each one in a `.codex/agents/<name>.toml` file, as
+> [`extensions/agents/README.md`](./extensions/agents/README.md) shows. Without the wrappers, `--full-suite` reads each
+> agent file and applies it in turn.
 
 ## 📥 Loading the Skills into Codex
 
@@ -66,6 +73,11 @@ Pick whichever path matches your Codex build:
   3. **Manual copy (native discovery).** Copy any skill folder from
      [`extensions/skills/`](./extensions/skills/) into `~/.codex/skills/` (user-level) or
      `.agents/skills/` (project-level); Codex discovers `SKILL.md` files there at startup.
+
+The plugin ships the skills only. The `/vendor-agnostic` command lives in
+[`extensions/commands/vendor-agnostic/`](./extensions/commands/vendor-agnostic/) and is a skill folder too: install it
+with the CLI (`--source ./extensions/commands --name vendor-agnostic`) or copy it as above, then start it with
+`$vendor-agnostic`. Its `agents/openai.yaml` keeps Codex from starting it on its own.
 
 ## 🔗 References
 

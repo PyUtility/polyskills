@@ -71,6 +71,15 @@
             "backgroundColor": "transparent",
             "bold": false,
             "italic": false
+        },
+        {
+            "tag": "..versionrelease::",
+            "color": "#B56917",
+            "strikethrough": false,
+            "underline": false,
+            "backgroundColor": "transparent",
+            "bold": false,
+            "italic": false
         }
     ]
 }

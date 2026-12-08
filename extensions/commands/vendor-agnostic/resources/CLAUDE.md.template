@@ -8,6 +8,6 @@
   * {A setting, hook, or command that only Claude Code has, with the page that explains it}.
 }}
 
-{{ OPTIONAL: when the repository keeps a project memory for Claude Code
-@.claude/MEMORY.md
+{{ OPTIONAL: when the repository keeps a committed memory file for Claude Code, under the path it already imports
+@{memory path}
 }}

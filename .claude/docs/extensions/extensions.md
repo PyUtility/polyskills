@@ -20,13 +20,16 @@ here is built. The files are Markdown, templates, and a few scripts, read by Cla
 | `extensions/agents.md` | `extensions/agents/` | Changing the Python or SQL agent suites |
 | `extensions/commands.md` | `extensions/commands/` | Changing `/vendor-agnostic`, or adding a command |
 | `extensions/hooks.md` | `extensions/hooks/` | Changing a hook, or adding one |
+| `extensions/layout.md` | Several | Changing a path or a sentence that several extensions share |
 
 </div>
 
 ## Shared Conventions
 
   * Each extension is a folder named after it, and `polyskills manager --name <folder>` installs exactly that folder.
-    A folder therefore holds everything its extension needs.
+    A folder therefore holds everything its extension needs, links nothing outside itself, and starts no other
+    extension. Shared paths and sentences are copied from `extensions/layout.md`, never read across folders.
+  * Skills, agents, and commands work in any coding assistant that reads Agent Skills. Hooks may be tied to one tool.
   * Markdown follows the `markdown-format` skill. A `SKILL.md` or an agent file opens with YAML frontmatter, then the
     `center` and `justify` div wrappers, uses no emoji in its headings, and ends with a Quick Checklist.
   * Templates carry the suffix `.template` and live in `resources/`. Long guidance lives in `references/`, or in

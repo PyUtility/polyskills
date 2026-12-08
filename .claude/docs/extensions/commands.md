@@ -31,7 +31,11 @@
   * `.gitattributes` keeps every `*.sh` file at LF line endings, also in a Windows checkout.
   * Its two decision templates in `resources/docs/decisions/` are exact copies of the `make-adr` templates. Change them
     in `extensions/skills/make-adr/resources/` first, then copy them over. `check.sh` knows the `make-adr` placeholders
-    and flags a half-filled record under `docs/decisions/`.
+    and flags a half-filled record in the decisions directory.
+  * `check.sh` finds the decisions directory in the order of the **Decisions Directory** sentence of
+    `extensions/layout.md`: a line in the instruction files, then `.adr-dir`, then a folder that holds numbered
+    records, then `docs/decisions/`. It prints which one it used. `migration.md` holds the same sentence.
+  * `CLAUDE.md.template` imports the memory file through `@{memory path}`, so a project keeps its own path.
   * Its component page template, `resources/docs/components/page.md.template`, serves only a repository whose code is
     mostly JavaScript or TypeScript. Every other repository keeps component detail in `docs/ARCHITECTURE.md`, so a
     change to what a component page holds also touches `ARCHITECTURE.md.template`.
@@ -39,6 +43,8 @@
     that points at them. They share one item format: dated `##` groups, newest first, and items that open with `[RED]`,
     `[YELLOW]`, or `[GREEN]`, in that order within a date. A change to it touches all four templates, the Tasks, Gaps,
     And Risks section of `migration.md`, `check_checklists` in `check.sh`, and the two files of `rules/`.
+  * The single-page `resources/docs/tasks.md.template` was removed on 2026-12-07. The old `docs/tasks.md` page is still
+    named in the refresh steps of `SKILL.md`, `migration.md`, and `check.sh`, which move it when an earlier run left it.
   * `rules/` holds the jobs of the two flags: `clean-tasks.md` for `--clean-tasks` and `work-order.md` for
     `--work-order`. Each runs only when the user gives its flag, never inside a migration or a refresh. Keeping a
     flag's rules in `rules/` is the shared convention; see `extensions.md`.
@@ -54,5 +60,7 @@
     needs its word in the lists of `check_placeholders`, or a page that keeps it passes.
   * `check.sh` takes a page with the heading `## Pitfalls And Limits` outside `docs/components/` for a component page
     left by an earlier run. Keep that heading out of every other template.
+  * `check.sh` skips a `{{ OPTIONAL` marker inside a code span, so a skill can document it, since 2026-12-07. A root
+    file such as `AGENTS.md` counts it even there, as it counts every other placeholder.
 
 </div>

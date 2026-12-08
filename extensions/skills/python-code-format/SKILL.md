@@ -314,8 +314,8 @@ alignment, and blank line rules of this skill. Check the project root before wri
   * **File is missing** - create `.flake8` from the template in the exact same layout. Replace `<package>` with the
     package name and `<additional-directory>` with a directory to skip (or remove that entry).
   * **File does not follow the template** - adjust it to the template layout (sections, comments, and indentation) while
-    respecting every rule that is already in the file. Keep the existing `exclude`, `per-file-ignores`,
-    `max-line-length`, and any other option values as they are - only adjust the structure.
+    respecting every rule that is already in the file. Keep the existing `exclude` or `extend-exclude`,
+    `per-file-ignores`, `max-line-length`, and any other option values as they are - only adjust the structure.
   * **Existing `extend-ignore` codes** - never remove a code that is already in the file, even if the template does not
     have it. The final list is always the existing codes expanded with the template codes.
   * **Template codes missing from the file** - always ask the user for confirmation before adding them and proceeding
@@ -323,7 +323,7 @@ alignment, and blank line rules of this skill. Check the project root before wri
     rules.
 
 After writing code, run `flake8` (when available) on the changed files or package directories and fix every reported
-violation. Never run a bare `flake8 .` - it also walks a virtual environment in the project root.
+violation. Never run a bare `flake8 .` - it also walks any virtual environment that the configuration does not exclude.
 
 ### Mypy Configuration
 
@@ -351,38 +351,10 @@ that value, which breaks the option.
 
 ### Requirements Files
 
-Create or update a requirements file **only** when the user asks for it - never create one automatically. Use
-[`resources/requirements.txt.template`](./resources/requirements.txt.template) for runtime dependencies and
-[`resources/requirements-dev.txt.template`](./resources/requirements-dev.txt.template) for development and linting
-tools, and follow the same convention:
-
-  * Open the file with a header comment that states its purpose and the exact `pip install` command.
-  * Pin every package to an exact version (`package==x.y.z`) and write its name as published on PyPI, with any extras
-    (for example `PyYAML` or `SQLAlchemy[asyncio]`).
-  * Group packages under a `### Group Name ###` header with one blank line between groups, and keep packages without a
-    comment in alphabetical order within the group.
-  * Explain a package only when the reason is not obvious, in a comment directly above it - `# !` for a pin that must
-    not move without re-verification, `# ?` for why or how the package is used. Put one blank line before each comment.
-  * Keep development and linting tools in `requirements-dev.txt`, which starts with `-r requirements.txt` - anything in
-    `requirements.txt` ships to production.
-  * Keep every line of a requirements file within 79 characters.
-  * When updating an existing file, apply the convention to the entries you add or change, and keep its existing
-    groups, order, and comments unless the user asks to restructure it.
-
-Test the requirements in a virtual environment **only** when the user asks for it (for example "test the environment",
-"test the package", or "test the requirements"). Create the environment in a `venv` directory at the project root - if
-`venv` already exists, ask the user before reusing or recreating it. Install with the command from the file's header
-comment (including any flags such as `--only-binary=:all:`), then check for dependency conflicts:
-
-```shell
-$ python -m venv venv
-$ venv/bin/python -m pip install -r requirements.txt -r requirements-dev.txt
-$ venv/bin/python -m pip check
-```
-
-On Windows, use `venv\Scripts\python` in place of `venv/bin/python`. When the user asks to test the package, also run
-the project's test suite (for example `venv/bin/python -m pytest`) and `flake8` on the package directories from the same
-environment.
+Create, update, or test a requirements file **only** when the user asks for it - never create one automatically. Then
+read [references/requirements.md](references/requirements.md) in full and follow it: it covers the two templates
+(`requirements.txt` for runtime, `requirements-dev.txt` for development and linting tools), exact pins, grouping, and
+testing the environment in a `venv`.
 
 ### Module Level Initialization File
 

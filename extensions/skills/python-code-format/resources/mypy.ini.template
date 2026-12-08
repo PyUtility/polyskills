@@ -22,11 +22,13 @@
             | ^\.github/
             | ^\.gitlab/
 
-            # incoming the agentic era, ignore configuration directory
+            # coding assistant folders, which hold no package code
+            | ^\.agents/
             | ^\.claude/
-            | ^\.copilot/
+            | ^\.codex/
             | ^\.cursor/
             | ^\.gemini/
+            | ^\.opencode/
 
             # ignore following house-keeping/dev directories from checks
             | ^docs/
@@ -36,6 +38,7 @@
             | ^logs/
 
             # exclude virtual environment directories, installed packages
+            | ^\.venv/
             | ^env/
             | ^venv/
 

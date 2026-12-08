@@ -150,7 +150,8 @@ Center every column with `:---:`, except a descriptive or remarks column, which 
 
 </div>
 
-  * Do not use em dashes (`—`) - use a hyphen-minus (`-`) always.
+  * Never write an em dash (`—`) or an en dash (`–`). In a sentence, use a comma, a colon, parentheses, or a full stop
+    instead. Between a label and its text, as in a list item, and in a range such as `1-10`, use a hyphen-minus (`-`).
   * Do not use HTML `<b>`, `<i>`, `<em>`, `<strong>` inline - use Markdown emphasis only.
 
 ### Links
@@ -192,47 +193,10 @@ Short one-paragraph description of what the directory or project contains.
 
 ### Badge Style
 
-All badges use the Shields.io static badge format with these fixed parameters:
-
-```text
-https://img.shields.io/badge/<Label>-%20<Text>-<COLOR>?style=plastic&logo=<LOGO>
-```
-
-  * Add badges only when creating or editing a `README.md` - never add them to any other file. If another file already
-    has badges, keep them and apply the rules below to them.
-  * `style=plastic` is mandatory - never use `flat`, `flat-square`, or `for-the-badge`.
-  * Color each badge with the **official brand color** of the tool, service, or technology it represents - set both the
-    `<COLOR>` segment and the matching `&logo=<LOGO>` slug to that brand.
-  * When a badge has no associated brand (for example the `HOOKS`, `SKILLS`, `AGENTS`, and `COMMANDS` count badges in
-    the root `README.md`), pick any distinct color - a Shields.io named color such as `purple`, `orange`, `red`, or
-    `blue`, or a hex value - that no other badge in the same group already uses.
-  * Use `%20` to encode spaces within label or text segments.
-  * Place all badges inside the `center` div, each on its own line, with a blank line between the heading and the first
-    badge block.
-  * Wrap every badge in a link to the relevant file or URL: `[![Label](badge-url)](target-link)`.
-
-Common brand colors used in this repo (hex without the leading `#`, paired with the Shields.io logo slug):
-
-<div align = "center">
-
-| Brand / Service | Color | Logo Slug |
-| :---: | :---: | :---: |
-| Python | `3776AB` | `python` |
-| PyPI | `3775A9` | `pypi` |
-| Git | `F05032` | `git` |
-| GitHub | `181717` | `github` |
-| GitHub Actions | `2088FF` | `githubactions` |
-| PostgreSQL | `4169E1` | `postgresql` |
-| SQLite | `003B57` | `sqlite` |
-| Markdown | `000000` | `markdown` |
-| Grammarly | `15C39A` | `grammarly` |
-| Starship | `DD0B78` | `starship` |
-| Anthropic / Claude | `D97757` | `anthropic` |
-
-</div>
-
-For any brand not listed here, use the color from that project's brand guidelines or its
-[Simple Icons](https://simpleicons.org) entry.
+Badges appear only in a `README.md`, in the Shields.io static format with `style=plastic`, colored with the brand of
+what they represent, each on its own line in the `center` div and wrapped in a link. Read
+[references/badges.md](./references/badges.md), with the format rules and the brand colors, before adding or changing
+a badge.
 
 ### Section Emoji Prefix
 
@@ -279,9 +243,14 @@ description: >-
 Rules for frontmatter:
 
   * `name` must be kebab-case and match the directory name exactly.
-  * `description` must include concrete trigger phrases so the LLM can auto-invoke.
-  * Never add extra frontmatter keys beyond `name` and `description` unless the Agent-Skills standard explicitly
-    supports them (e.g. `allowed-tools`).
+  * `description` must include concrete trigger phrases: they help a tool pick the skill. An explicit-invoke skill
+    lists ways to ask for it by name instead.
+  * In a `SKILL.md`, use only the Agent Skills standard fields (`name`, `description`, `license`, `compatibility`,
+    `metadata`, `allowed-tools`) and, where a skill needs them, the documented vendor keys `disable-model-invocation`
+    and `argument-hint` (Claude Code), which other tools ignore. An agent file keeps only the keys its tool documents.
+    Never invent a key.
+  * Never write `---` inside a frontmatter value, not even in inline code: a loader may take it for the end of the
+    frontmatter and cut the value there.
   * The frontmatter block must be the very first content in the file - no blank line before the opening `---`.
 
 ### Body Structure
@@ -299,27 +268,9 @@ After the frontmatter, follow this section order:
 ## CHANGELOG.md Layout
 
 Build a new `CHANGELOG.md`, or restructure an existing one when the user asks, from
-[`resources/CHANGELOG.md.template`](./resources/CHANGELOG.md.template). The template is based on
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and carries two variants:
-
-  * **Python project** - keep the `{PYTHON: ...}` text (the project adheres to PEP 440) and the
-    `{{ ### FOR PYTHON PROJECT:: ... }}` block, a collapsible `PEP0440` Styling Guide with the PyPI-to-semver mapping
-    table.
-  * **Non-Python project** - keep the `{NOT PYTHON: ...}` text (the project adheres to Semantic Versioning) and drop the
-    Python-only block.
-
-Detect the variant from the project - a `pyproject.toml`, `setup.py`, or `setup.cfg` marks a Python package. If it is
-unclear (no packaging file, or a mixed-language repository), ask the user which variant to use before writing the file.
-Then:
-
-  * Remove the variant markers and replace every placeholder (`{repository}`, `v{}`, the release title and date, and
-    the `<...>` descriptions).
-  * Keep the **Release Note(s)** section and its collapsible legend: 🎉 major feature, ✨ feature enhancement, 🛠️
-    patch/fix, ⚙️ code efficiency, and 💣 code refactoring.
-  * Give each `major.minor` release a `###` heading, `` ### <Release Title> | `vX.Y.Z` (<yyyy-mm-dd>) ``, followed by a
-    short description and a `  * ` list whose items start with the matching legend emoji. Patch (`micro`) releases and
-    version identifiers go under `####` headings.
-  * Add the newest release at the top of the release notes. Legend emoji start list items - never put them in headings.
+[`resources/CHANGELOG.md.template`](./resources/CHANGELOG.md.template), in its Python or non-Python variant (ask the
+user when the project does not show which). Read [references/changelog.md](./references/changelog.md) for the variants,
+the placeholders, and the release headings before writing the file.
 
 ## CODE_OF_CONDUCT.md
 
@@ -328,31 +279,16 @@ Create a `CODE_OF_CONDUCT.md` only when the user asks for one. Copy
 [Contributor Covenant 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct.html) as published in the
 [typhed `.github` repository](https://github.com/typhed/.github/blob/master/.github/CODE_OF_CONDUCT.md). Do not apply
 the other rules in this skill to it: its reference-style links, list markers, line wrapping, and Contributor Covenant
-badge stay exactly as they are. Never edit an existing `CODE_OF_CONDUCT.md` unless the user asks.
+badge stay exactly as they are. The one change to make is the enforcement contact: ask the user how to report an
+incident (an email address or another channel) and put the answer in place of `[INSERT CONTACT METHOD]`. Never edit an
+existing `CODE_OF_CONDUCT.md` unless the user asks.
 
 ## Context File Exception
 
-`CLAUDE.md` (and `CLAUDE.local.md`), `AGENTS.md`, `GEMINI.md`, and `.github/copilot-instructions.md` are not pages for
-people to read. Coding assistants load them into the model context as instructions at the start of every session: Claude
-Code, for example, loads every `CLAUDE.md` from the working directory up to the root, plus one in a subdirectory when
-Claude works on files there (see the [Claude Code memory docs](https://code.claude.com/docs/en/memory)). Decoration in
-these files costs context on every request, and some syntax has a special meaning, so this skill governs them only in
-part. When creating or editing one of them:
-
-  * Do **not** add the `center` and `justify` div wrappers, badges, or emoji heading prefixes. Claude Code strips only
-    block-level HTML comments (`<!-- ... -->`) before loading; any other HTML reaches the model as raw text. An existing
-    `AGENTS.md` that uses the wrappers keeps them until the user asks to restructure it.
-  * Do **not** add YAML frontmatter. It has no meaning in these files - in Claude Code, only `.claude/rules/*.md` files
-    read frontmatter, and only the `paths:` field.
-  * Any `@path` outside a code span or fenced code block is parsed as an import of that file, in `CLAUDE.md`, in an
-    `AGENTS.md` it imports, and in other vendors' files as well. Keep real imports outside code, and wrap every other
-    literal `@` (an @-handle, a decorator) in backticks.
-  * Keep the file short and specific - the official guidance is under 200 lines, using plain headings and bullet lists.
-    An entry point that only hands over to `AGENTS.md` stays under 15 lines.
-  * Claude Code edits the file itself (`/init`, or a request to remember something), so keep a flat layout that new
-    content can be appended to.
-  * The remaining universal rules still apply: ATX headings in Title Case, `  * ` lists, fenced code blocks with a
-    language, inline links, no em dash, and the 120-character line limit.
+`CLAUDE.md` (and `CLAUDE.local.md`), `AGENTS.md`, `GEMINI.md`, and `.github/copilot-instructions.md` load into the
+model context as instructions on every session, so they get no div wrappers, badges, emoji headings, or frontmatter,
+keep every literal `@` in backticks, and stay short. Read [references/context-files.md](./references/context-files.md)
+before creating or editing one.
 
 ## Quick Checklist Before Generating Markdown
 
@@ -372,12 +308,15 @@ part. When creating or editing one of them:
   - [ ] Is every table wrapped in its own `<div align = "center">` block inside the `justify` div?
   - [ ] Is every table column centered (`:---:`) except descriptive or remarks columns (`---`), with no `:---` or
     `---:`?
-  - [ ] Is there no em dash anywhere - only hyphen-minus (`-`)?
+  - [ ] Is there no em dash and no en dash, replaced by a comma, colon, parentheses, or full stop in a sentence and by a
+    hyphen-minus (`-`) between a label and its text or in a range?
   - [ ] Does `SKILL.md` / `AGENT.md` have a YAML frontmatter block as the very first content?
   - [ ] Does the `name` key in frontmatter match the directory name in kebab-case?
+  - [ ] Does the frontmatter hold only the standard fields and documented vendor keys, with no `---` inside any value?
   - [ ] Was a `CHANGELOG.md` built from the template, with the Python or non-Python variant confirmed with the user when
     unclear?
-  - [ ] Was a `CODE_OF_CONDUCT.md` created only on request and copied verbatim from the template?
+  - [ ] Was a `CODE_OF_CONDUCT.md` created only on request and copied verbatim from the template, with the enforcement
+    contact the user gave in place of `[INSERT CONTACT METHOD]`?
   - [ ] Is a context file (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `copilot-instructions.md`) free of div wrappers,
     badges, emoji headings, and frontmatter, with every literal `@` in backticks?
 
