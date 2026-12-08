@@ -13,7 +13,7 @@ before changing either or adding a hook.
 
 | Hook | Runs | Language | Does |
 | :---: | :---: | :---: | --- |
-| `Better Comments (VS Code Extension)/` | On demand | Python | Syncs the comment tags of `code-modification-rule` between the VS Code settings and this repository |
+| `Better Comments (VS Code Extension)/` | On demand | Python | Syncs a shared set of comment tags between the VS Code settings and this repository |
 | `Tasks Checker (Claude Code Hook)/` | Claude Code `Stop` | POSIX sh | Asks Claude to tick the tasks a turn completed in a Markdown checklist |
 
 </div>
@@ -26,11 +26,23 @@ before changing either or adding a hook.
   * They use the standard library only and follow `python-code-format`, so they run the same on Windows, macOS, and
     Linux. They need Python 3.9 or later and a git client on the `PATH`, and `push.py` creates the pull request itself
     when a signed-in GitHub CLI (`gh`) is present.
+  * They name no skill: a plain script that any assistant, or the user, can run. `push.py` commits with the scope
+    `hooks`.
+  * `pull.py` reads the settings once to fail before the clone, and again after it, so an edit saved meanwhile is
+    kept. A new settings file gets the user's default mode, not the `0600` of a temporary file.
+  * `push.py` commits and pushes with the user's git configuration, so their global hooks and commit signing apply.
+    `--no-verify` skips both for one run. On 2026-12-08 the owner chose this opt-in flag over turning them off for
+    every run.
 
 ## Tasks Checker
 
   * `tasks-checker.sh` reads the checklist from `$TASKS_CHECKER_FILE`, or else `docs/tasks/tasks.md`, and counts the
-    lines that start with `- [ ]`. It never edits the checklist: Claude judges what is done and ticks it.
+    lines that start with `- [ ]`, minus those that match the extended regular expression `$TASKS_CHECKER_SKIP`. It
+    never edits the checklist: Claude judges what is done and ticks it.
+  * The untracked files are listed with `git ls-files -z` and hashed in one `git hash-object --stdin-paths` call, so a
+    non-ASCII name counts too. Run from a terminal, it reads no event from stdin.
+  * The command of `settings.json.template` runs the script only when it exists, so a clone without it never blocks a
+    stop.
   * The old defaults, `docs/tasks.md` and a root `tasks.md`, were dropped on 2026-12-07: every project of the owner
     keeps its checklist in `docs/tasks/tasks.md`. A test proves that neither is read.
   * It asks only when the work outside the checklist changed since the last check and the checklist did not. The
@@ -49,8 +61,9 @@ $ cd "extensions/hooks/Tasks Checker (Claude Code Hook)"
 $ sh tests/test.sh
 ```
 
-On 2026-11-26 the Better Comments suite ran 54 tests in about a minute. On 2026-12-07 the Tasks Checker suite passed 20
-of 20 in Git Bash. It last ran in WSL with dash on 2026-11-30, before the default path changed.
+On 2026-12-08 the Better Comments suite passed 59 tests in about a minute on Windows, with one skipped there (the
+file mode test needs POSIX), and the Tasks Checker suite passed 27 of 27 in Git Bash. The Tasks Checker last ran in WSL
+with dash on 2026-11-30, before the default path changed.
 
 ## Pitfalls And Limits
 

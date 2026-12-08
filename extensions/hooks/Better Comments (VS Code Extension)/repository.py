@@ -246,7 +246,7 @@ class Repository:
 
     def publish(
         self, text : str, message : str, names : list[str],
-        fork : Optional[str] = None,
+        fork : Optional[str] = None, verify : bool = True,
     ) -> Proposal:
         """
         Commit ``text`` as the settings template on a new branch, push
@@ -265,6 +265,11 @@ class Repository:
         :type  fork: Optional[str]
         :param fork: The URL of a fork to push the branch to, when the
             remote does not accept the push.
+
+        :type  verify: bool
+        :param verify: Run the git hooks and the commit signing of the
+            user on the commit and the push. ``False`` skips both, as
+            ``--no-verify`` asks.
 
         :raises HookError: When :attr:`ref` is not a branch, or the
             fork URL is not valid.
@@ -296,10 +301,14 @@ class Repository:
         title, _, body = message.partition("\n")
         message_file = self._root / "COMMIT_EDITMSG"
         message_file.write_bytes(message.encode("utf-8"))
-        _git("commit", "--quiet", "--file", str(message_file),
-             cwd = self.path)
+        # ? the commit and the push use the git configuration of the
+        # user; --no-verify skips their hooks and the commit signing
+        skip = () if verify else ("--no-verify",)
+        sign = () if verify else ("--no-gpg-sign",)
+        _git("commit", "--quiet", *skip, *sign,
+             "--file", str(message_file), cwd = self.path)
 
-        _git("push", "--quiet", "--", target,
+        _git("push", "--quiet", *skip, "--", target,
              f"HEAD:refs/heads/{branch}", cwd = self.path)
 
         upstream, head = github(self.remote), branch

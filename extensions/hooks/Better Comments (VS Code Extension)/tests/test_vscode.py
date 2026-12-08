@@ -171,6 +171,18 @@ class TestFile(HookTestCase):
         self.assertFalse(settings.backup.exists())
 
 
+    @unittest.skipIf(os.name == "nt", "Windows has no file mode bits")
+    def test_new_file_gets_default_mode(self) -> None:
+        mask = os.umask(0o022)
+        try:
+            Settings.load(self.settings).save(TAGS)
+        finally:
+            os.umask(mask)
+
+        mode = self.settings.stat().st_mode & 0o777
+        self.assertEqual(mode, 0o644)
+
+
     def test_save_twice(self) -> None:
         self.settings.write_text('{"a": 1}', encoding = "utf-8")
         settings = Settings.load(self.settings)

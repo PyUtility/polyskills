@@ -19,7 +19,7 @@ with a `README.md` that documents when the hook runs, how to register or call it
 
 | Hook | Tool | Runs | Purpose |
 | :---: | :---: | :---: | --- |
-| [Better Comments](Better%20Comments%20%28VS%20Code%20Extension%29/README.md) | VS Code extension | On demand | Syncs the comment tags of the `code-modification-rule` skill with the VS Code settings |
+| [Better Comments](Better%20Comments%20%28VS%20Code%20Extension%29/README.md) | VS Code extension | On demand | Syncs a shared set of Better Comments tags, such as `..versionadded::`, with the VS Code settings |
 | [Tasks Checker](Tasks%20Checker%20%28Claude%20Code%20Hook%29/README.md) | Claude Code | On `Stop` | Asks Claude to tick the tasks a turn completed in a Markdown checklist |
 
 </div>
@@ -29,8 +29,10 @@ with a `README.md` that documents when the hook runs, how to register or call it
 A hook runs the way the `README.md` of its folder describes:
 
   * **Event hooks** run before or after an event (a `pre-*` or `post-*` hook) once they are registered with the tool
-    that fires the event - for example a git hook in `.git/hooks/`, or a Claude Code hook in `settings.json`.
-  * **On-demand hooks** run only when they are called, with the command that their `README.md` gives.
+    that fires the event - for example a git hook in `.git/hooks/`, or a Claude Code hook in `settings.json`. Each one
+    works only in the tool it is registered with; another coding assistant defines its events its own way.
+  * **On-demand hooks** are plain scripts that run only when they are called, with the command that their `README.md`
+    gives. You or any coding assistant can run one.
 
 ## Adding a Hook
 

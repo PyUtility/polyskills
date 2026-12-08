@@ -14,8 +14,8 @@ Two git-like hooks keep the tags of the [Better
 Comments](https://marketplace.visualstudio.com/items?itemName=aaron-bond.better-comments) extension of VS Code in sync
 with this repository: `pull.py` brings the tags of [`settings.json.template`](./settings.json.template) into the VS Code
 settings, and `push.py` proposes the tags added locally as a pull request. The template is the source of truth for the
-annotation tags of the `code-modification-rule` skill. The hooks run **only when they are called** - they are never
-registered to run automatically.
+shared tags, such as `..versionadded::` and `refactor`. The hooks run **only when they are called** - they are never
+registered to run automatically, and any coding assistant, or you, can run them.
 
 ## Requirements
 
@@ -74,7 +74,11 @@ installed, otherwise with the compare page of GitHub in the browser (the URL is 
 $ python push.py
 $ python push.py --include-changed
 $ python push.py --fork https://github.com/<user>/polyskills.git
+$ python push.py --no-verify
 ```
+
+The commit and the push in the temporary clone use your git configuration, so your global hooks and commit signing
+apply to them. When one of them blocks the proposal, `--no-verify` skips both for that run.
 
 Without write access to the remote, the push is refused with exit code `4`: fork the repository on GitHub and run the
 hook again with `--fork`. The hook always asks before it pushes, and aborts without an interactive terminal. In Git Bash
@@ -89,11 +93,12 @@ hook again with `--fork`. The hook always asks before it pushes, and aborts with
 | `--settings PATH` | Both | The VS Code settings file, by default the user settings of VS Code |
 | `--workspace` | Both | Use `.vscode/settings.json` of the current folder |
 | `--remote URL` | Both | The repository with the template, by default `https://github.com/PyUtility/polyskills.git` |
-| `--ref BRANCH` | Both | The branch of the remote, by default `master` - also the base of the pull request |
+| `--ref BRANCH` | Both | The branch of the remote, by default `master` - also the base of the pull request. `pull.py` also reads a tag; `push.py` exits `2` on one |
 | `--force` | `pull.py` | Overwrite the local tags that differ from the remote (the local-only tags are kept) |
 | `--dry-run` | `pull.py` | Report the changes and write nothing |
 | `--include-changed` | `push.py` | Also propose the local values of the tags that differ from the remote |
 | `--fork URL` | `push.py` | Push the branch to this fork of the remote |
+| `--no-verify` | `push.py` | Skip your git hooks and commit signing for the commit and the push of the proposal |
 
 </div>
 
@@ -118,8 +123,8 @@ installs keep their settings elsewhere - pass that file with `--settings`.
 | :---: | --- |
 | `0` | Done, or nothing to do |
 | `1` | Rejected - `pull.py` found conflicts, or `push.py` was declined or had no terminal to ask |
-| `2` | Invalid usage, settings, or template |
-| `3` | A git, network, or branch failure |
+| `2` | Invalid usage, settings, or template, or a `--ref` that is not a branch for `push.py` |
+| `3` | A git or network failure, or a `--ref` that the remote does not have |
 | `4` | The remote refused the push - use `--fork` |
 | `130` | Interrupted |
 

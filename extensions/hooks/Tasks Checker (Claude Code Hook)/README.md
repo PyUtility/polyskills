@@ -27,7 +27,7 @@ checklist and decides, and the hook makes sure it never forgets to look.
   1. Copy [`tasks-checker.sh`](./tasks-checker.sh) to `.claude/hooks/tasks-checker.sh` in the project.
   2. Merge [`settings.json.template`](./settings.json.template) into `.claude/settings.json` to share the hook with the
      team, or into `.claude/settings.local.json` to keep it to yourself. When the file already has a `Stop` entry, add
-     the hook to its list.
+     the hook to its list. The command runs the script only when it exists, so a clone without it is never blocked.
   3. Start a new Claude Code session, and run `/hooks` to see it under `Stop`.
 
 ## The Checklist
@@ -39,12 +39,12 @@ so any checklist works. This layout keeps the history readable:
 ```markdown
 ## 2026-11-30
 
-  - [ ] **Add a retry to the fetch.** Done when the fetch test passes.
-  - [x] **Rename the CLI flag.** Done when the old flag warns. (done 2026-12-01)
+  - [ ] [RED] **Add a retry to the fetch.** Done when the fetch test passes.
+  - [x] [YELLOW] **Rename the CLI flag.** Done when the old flag warns. (done 2026-12-01)
 ```
 
 Give each task the conditions that prove it done. Claude ticks a task only when every one of them holds, and adds the
-date.
+date. A priority marker such as `[RED]` is optional; the hook ignores it.
 
 ## How It Works
 
@@ -74,13 +74,15 @@ never loops.
 | Variable | Default | Description |
 | :---: | :---: | --- |
 | `TASKS_CHECKER_FILE` | none | The checklist, relative to the repository root, tried before `docs/tasks/tasks.md` |
+| `TASKS_CHECKER_SKIP` | none | An extended regular expression; an open task whose line matches it does not count |
 
 </div>
 
-Set the variable in the hook command:
+Set a variable in the hook command, before the script runs. This one reads `TODO.md` and skips the tasks that wait for
+someone else:
 
 ```json
-"command": "TASKS_CHECKER_FILE=TODO.md sh \"${CLAUDE_PROJECT_DIR}/.claude/hooks/tasks-checker.sh\""
+"command": "f=\"${CLAUDE_PROJECT_DIR}/.claude/hooks/tasks-checker.sh\"; [ ! -f \"$f\" ] || TASKS_CHECKER_FILE=TODO.md TASKS_CHECKER_SKIP='Waiting for' sh \"$f\""
 ```
 
 ## Exit Codes
@@ -99,7 +101,9 @@ Set the variable in the hook command:
   * Editing the checklist in a turn counts as having looked at it. A turn that adds a task and completes another one is
     not checked.
   * Work done before the first run is part of the baseline, and is never checked.
-  * Every untracked file is hashed at each stop. A large folder that git does not ignore slows the hook down.
+  * Every untracked file is hashed at each stop, in one call to git. A large folder that git does not ignore slows the
+    hook down.
+  * Run by hand from a terminal, the hook reads no event, so it behaves as on a normal stop.
   * The hook runs in Claude Code only. Other assistants follow the checklist only when their instructions say so.
 
 ## Tests

@@ -13,7 +13,9 @@
 #
 # The checklist is the first file found of $TASKS_CHECKER_FILE and
 # docs/tasks/tasks.md, relative to the repository root. An open task
-# is a line that starts with "- [ ]" ("*" and "+" too).
+# is a line that starts with "- [ ]" ("*" and "+" too). A line that
+# matches the extended regular expression $TASKS_CHECKER_SKIP does
+# not count as open, for example a task that waits for someone else.
 #
 # The fingerprint of the last check is kept in the git directory, in
 # the file tasks-checker, so it is never committed. The first run in
@@ -32,13 +34,15 @@ export LC_ALL
 
 case ${1:-} in
     -h | --help)
-        sed -n '3,26p' "$0" | sed 's/^# \{0,1\}//'
+        sed -n '3,28p' "$0" | sed 's/^# \{0,1\}//'
         exit 0
         ;;
 esac
 
-# the event of Claude Code; only stop_hook_active matters here
-event=$(cat 2> /dev/null | tr -d ' \t\r\n')
+# the event of Claude Code; only stop_hook_active matters here, and a
+# terminal on stdin means no event, so nothing is read from it
+event=
+[ -t 0 ] || event=$(cat 2> /dev/null | tr -d ' \t\r\n')
 case $event in
     *'"stop_hook_active":true'*) active=1 ;;
     *) active=0 ;;
@@ -59,17 +63,20 @@ done
 
 
 # HEAD, the staged and unstaged changes, and the untracked files with
-# their content, all outside the checklist; one hash for the lot
+# their content, all outside the checklist; one hash for the lot. The
+# names come from -z, so git never quotes an unusual one, and a single
+# hash-object call hashes every untracked file.
 work_fingerprint() {
     {
         git rev-parse -q --verify HEAD
         git diff --cached --no-ext-diff -- . ":(exclude)$tasks"
         git diff --no-ext-diff -- . ":(exclude)$tasks"
-        git ls-files --others --exclude-standard -- . ":(exclude)$tasks" |
-            while IFS= read -r file; do
-                printf '%s ' "$file"
-                git hash-object -- "$file"
-            done
+        untracked=$(git ls-files -z --others --exclude-standard \
+            -- . ":(exclude)$tasks" | tr '\000' '\n')
+        if [ -n "$untracked" ]; then
+            printf '%s\n' "$untracked"
+            printf '%s\n' "$untracked" | git hash-object --stdin-paths
+        fi
     } 2> /dev/null | git hash-object --stdin
 }
 
@@ -93,7 +100,10 @@ last_list=${last#* }
 [ "$work" != "$last_work" ] || exit 0
 [ "$list" = "$last_list" ] || exit 0
 
-open=$(grep -c '^[[:space:]]*[-*+] \[ \]' "$tasks" 2> /dev/null) || open=0
+skip=${TASKS_CHECKER_SKIP:-}
+open=$(grep '^[[:space:]]*[-*+] \[ \]' "$tasks" 2> /dev/null |
+    if [ -n "$skip" ]; then grep -Ev -- "$skip"; else cat; fi |
+    grep -c .) || open=0
 [ "$open" -gt 0 ] || exit 0
 
 cat >&2 << EOF

@@ -144,9 +144,44 @@ printf 'x\n' > src/mod.py
 cd src || exit 1
 run "$STOP"; expect 2 "the hook finds the root from a subfolder"
 
+fresh unusual-name
+run "$STOP"
+printf 'new\n' > "caf$(printf '\303\251') \"draft\".py"
+run "$STOP"; expect 2 "a new file with an unusual name counts as a change"
+printf 'newer\n' > "caf$(printf '\303\251') \"draft\".py"
+run "$STOP"; expect 2 "a changed file with an unusual name counts as a change"
+
+fresh skipped-task
+printf '  - [ ] **Ship.** Done when it ships. Waiting for the vendor.\n' > docs/tasks/tasks.md
+git commit -q -am "waiting"
+TASKS_CHECKER_SKIP='Waiting for'
+export TASKS_CHECKER_SKIP
+run "$STOP"
+printf 'print(2)\n' > app.py
+run "$STOP"; expect 0 "a task that matches TASKS_CHECKER_SKIP is not open"
+printf '  - [ ] **Fix app.** Done when it prints 2.\n' >> docs/tasks/tasks.md
+git commit -q -am "another"
+run "$STOP"
+printf 'print(3)\n' > app.py
+run "$STOP"; expect 2 "the other open tasks still count"
+grep -q '1 open task' "$base/stderr"
+status=$?; expect 0 "the message counts only the tasks that are not skipped"
+unset TASKS_CHECKER_SKIP
+
 mkdir -p "$base/plain"
 cd "$base/plain" || exit 1
 run "$STOP"; expect 0 "a folder outside git passes"
+
+command=$(sed -n 's/.*"command": "\(.*\)"$/\1/p' "$here/settings.json.template" | sed 's/\\"/"/g')
+CLAUDE_PROJECT_DIR="$base/plain" sh -c "$command" < /dev/null > /dev/null 2>&1
+status=$?; expect 0 "the settings command passes when the script is missing"
+fresh settings-command
+mkdir -p .claude/hooks
+cp "$hook" .claude/hooks/tasks-checker.sh
+printf '%s' "$STOP" | CLAUDE_PROJECT_DIR="$repo" sh -c "$command" > /dev/null 2>&1
+printf 'print(2)\n' > app.py
+printf '%s' "$STOP" | CLAUDE_PROJECT_DIR="$repo" sh -c "$command" > /dev/null 2>&1
+status=$?; expect 2 "the settings command runs the script when it is there"
 
 repo="$base/no-commit"
 mkdir -p "$repo/docs/tasks"

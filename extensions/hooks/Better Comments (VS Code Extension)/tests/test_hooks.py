@@ -102,6 +102,27 @@ class TestPull(HookTestCase):
         self.assertFalse(backup.exists())
 
 
+    def test_edit_during_the_clone_is_kept(self) -> None:
+        self.settings.write_text(LOCAL_SETTINGS, encoding = "utf-8")
+        template = PullHook._template
+
+        def edit_then_read(args, repository):
+            text = self.settings.read_text(encoding = "utf-8")
+            text = text.replace("{", '{\n    "edited": true,', 1)
+            self.settings.write_text(text, encoding = "utf-8")
+            return template(args, repository)
+
+        with mock.patch.object(
+            PullHook, "_template", side_effect = edit_then_read
+        ):
+            code, output = self.pull()
+
+        self.assertEqual(code, ExitCode.OK, output)
+        text = self.settings.read_text(encoding = "utf-8")
+        self.assertIn('"edited": true', text)
+        self.assertEqual(Settings(text, "test").tags, template_tags())
+
+
     def test_conflict_is_rejected(self) -> None:
         tags = template_tags()
         tags[0]["color"] = "#000000"
@@ -260,8 +281,63 @@ class TestPush(HookTestCase):
                       "--format=%s", branch)
         self.assertEqual(
             subject.strip(),
-            "✨ feat(skills): add better comments tag `note`",
+            "✨ feat(hooks): add better comments tag `note`",
         )
+
+
+    def strict_git(self, hooks : bool, sign : bool) -> None:
+        """
+        Give the user a global git setup that blocks the proposal: a
+        hooks folder whose ``pre-commit`` and ``pre-push`` reject
+        everything, and commit signing with a program that is missing.
+
+        :type  hooks: bool
+        :param hooks: Add the rejecting hooks.
+
+        :type  sign: bool
+        :param sign: Turn on the commit signing.
+        """
+
+        config = ""
+        if hooks:
+            folder = self.temp / "strict-hooks"
+            folder.mkdir()
+            for name in ("pre-commit", "pre-push"):
+                path = folder / name
+                path.write_bytes(b"#!/bin/sh\nexit 1\n")
+                path.chmod(0o755)
+            config += f"[core]\n\thooksPath = {folder.as_posix()}\n"
+        if sign:
+            missing = (self.temp / "no-such-gpg").as_posix()
+            config += "[commit]\n\tgpgsign = true\n"
+            config += f"[gpg]\n\tprogram = {missing}\n"
+
+        gitconfig = os.environ["GIT_CONFIG_GLOBAL"]
+        with open(gitconfig, "w", encoding = "utf-8") as file:
+            file.write(config)
+
+
+    def test_your_hooks_apply_by_default(self) -> None:
+        self.strict_git(hooks = True, sign = False)
+        code, output = self.push(True)
+        self.assertEqual(code, ExitCode.GIT, output)
+        self.assertEqual(self.branches(), [])
+
+
+    def test_your_signing_applies_by_default(self) -> None:
+        self.strict_git(hooks = False, sign = True)
+        code, output = self.push(True)
+        self.assertEqual(code, ExitCode.GIT, output)
+        self.assertEqual(self.branches(), [])
+
+
+    def test_no_verify_skips_hooks_and_signing(self) -> None:
+        self.strict_git(hooks = True, sign = True)
+        code, output = self.push(True, "--no-verify")
+        self.assertEqual(code, ExitCode.OK, output)
+
+        (branch,) = self.branches()
+        self.assertRegex(branch, BRANCH + r"note$")
 
 
     def test_second_push_takes_a_new_branch_name(self) -> None:
@@ -467,7 +543,7 @@ class TestHelpers(unittest.TestCase):
         message = commit_message([MINE], [(old, new)])
 
         subject, _, body = message.partition("\n\n")
-        self.assertTrue(subject.startswith("✨🛠️ feat(skills): add"))
+        self.assertTrue(subject.startswith("✨🛠️ feat(hooks): add"))
         self.assertLessEqual(len(subject), 72)
         self.assertIn(
             '- add `note` - color "#00FF00", bold true', body
@@ -485,7 +561,7 @@ class TestHelpers(unittest.TestCase):
                 for idx in range(5)]
         subject = commit_message(tags, []).splitlines()[0]
         self.assertEqual(
-            subject, "✨ feat(skills): add 5 better comments tags"
+            subject, "✨ feat(hooks): add 5 better comments tags"
         )
 
 

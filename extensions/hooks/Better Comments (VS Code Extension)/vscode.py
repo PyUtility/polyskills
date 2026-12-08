@@ -100,6 +100,20 @@ def _blank(match : re.Match) -> str:
     return re.sub(r"[^\r\n]", " ", token)
 
 
+def _umask() -> int:
+    """
+    Read the file mode creation mask of the process. ``os.umask`` reads
+    it only by setting it, so the mask is set back at once.
+
+    :rtype:   int
+    :returns: The mask, such as ``0o022``.
+    """
+
+    mask = os.umask(0)
+    os.umask(mask)
+    return mask
+
+
 class Settings:
     """
     The text of a VS Code settings file, or of the settings template,
@@ -244,7 +258,8 @@ class Settings:
         Write the text with ``tags`` to the file it was loaded from.
         The previous file is copied to :attr:`backup`, and the new
         text is written to a temporary file that replaces the old one,
-        so an interrupted write never leaves half a file.
+        so an interrupted write never leaves half a file. The file
+        keeps its mode; a new one gets the default mode of the user.
 
         :type  tags: list[dict]
         :param tags: The new tags.
@@ -282,6 +297,8 @@ class Settings:
 
             if target.exists():
                 shutil.copymode(target, temp)
+            else:
+                os.chmod(temp, 0o666 & ~_umask())
             os.replace(temp, target)
         except OSError as error:
             if temp is not None:

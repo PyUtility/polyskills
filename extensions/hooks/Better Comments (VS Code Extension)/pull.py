@@ -84,11 +84,14 @@ class PullHook(BaseHook):
             with ``--dry-run``; ``1`` when a conflict rejects it.
         """
 
-        settings = self._settings(args)
+        self._settings(args)
         with Repository(args.remote, args.ref) as repository:
             template = self._template(args, repository)
 
-        change = self._compare(args, settings, template)
+        # ? the first read fails fast before the clone; the clone takes
+        # a while, so read again to keep an edit saved in the meantime
+        settings = self._settings(args)
+        change   = self._compare(args, settings, template)
         if change.conflicts and not args.force:
             print(
                 f"\nRejected: {len(change.conflicts)} tag(s) differ"

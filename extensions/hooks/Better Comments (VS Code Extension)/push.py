@@ -21,6 +21,11 @@ branch to a fork of it with ``--fork``.
 
     $ python push.py
     $ python push.py --fork https://github.com/<user>/polyskills.git
+    $ python push.py --no-verify
+
+The commit and the push use the git configuration of the user, so
+their hooks and commit signing apply. ``--no-verify`` skips both for
+one run, when one of them blocks the proposal.
 
 :NOTE: The hook always asks before it pushes, and aborts when it runs
     without an interactive terminal.
@@ -52,7 +57,8 @@ class PushHook(BaseHook):
         self, parser : argparse.ArgumentParser
     ) -> None:
         """
-        Add the ``--include-changed`` and ``--fork`` options.
+        Add the ``--include-changed``, ``--fork``, and
+        ``--no-verify`` options.
 
         :type  parser: argparse.ArgumentParser
         :param parser: The command line, with the shared options.
@@ -67,6 +73,11 @@ class PushHook(BaseHook):
             "--fork", metavar = "URL",
             help = "push the branch to this fork of the remote, when"
             " you cannot push to the remote itself",
+        )
+        parser.add_argument(
+            "--no-verify", action = "store_true",
+            help = "skip your git hooks and commit signing for the"
+            " commit and the push of the proposal",
         )
 
 
@@ -130,7 +141,7 @@ class PushHook(BaseHook):
             )
             result = repository.publish(
                 template.render(proposal), message, added + changed,
-                fork = args.fork,
+                fork = args.fork, verify = not args.no_verify,
             )
 
         print(f"\nPushed {result.branch} to {result.target}.")
@@ -151,10 +162,10 @@ def commit_message(
     added : list[dict], changed : list[tuple[dict, dict]]
 ) -> str:
     """
-    Write the commit message of a proposal in the style of the
-    ``git-commiter`` skill: an emoji subject of at most 72 characters,
-    one paragraph, and a bullet for each tag. The message has no
-    co-author trailer, as the user runs the hook.
+    Write the commit message of a proposal in the commit style of the
+    remote: an emoji subject of at most 72 characters, one paragraph,
+    and a bullet for each tag. The message has no co-author trailer,
+    as the user runs the hook.
 
     :type  added: list[dict]
     :param added: The local tags that the remote does not have.
@@ -172,11 +183,11 @@ def commit_message(
     names += [new["tag"] for _, new in changed]
 
     if added and changed:
-        prefix, verb = "✨🛠️ feat(skills)", "add and update"
+        prefix, verb = "✨🛠️ feat(hooks)", "add and update"
     elif added:
-        prefix, verb = "✨ feat(skills)", "add"
+        prefix, verb = "✨ feat(hooks)", "add"
     else:
-        prefix, verb = "🛠️ refactor(skills)", "update"
+        prefix, verb = "🛠️ refactor(hooks)", "update"
 
     noun    = "tags" if len(names) > 1 else "tag"
     quoted  = ", ".join(f"`{name}`" for name in names)
