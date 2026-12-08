@@ -51,16 +51,17 @@ simple task collapses most of the machinery and a hard task earns all of it.
     ambiguous, state your assumptions and proceed. Never spend a research or fan-out round on
     something one user question would settle.
   3. **Research.** Ground in reality before you design. Scale it: Light reads the directly relevant
-    files; Standard reads code plus targeted searches; Deep composes `/deep-research`. Prefer reading
-    and tool use over memory, and cite what you actually checked. Fan out only for genuinely
-    independent strands.
+    files; Standard reads code plus targeted searches; Deep researches several independent sources,
+    cross-checks them, and cites every claim. Prefer reading and tool use over memory, and cite what
+    you actually checked. Fan out only for genuinely independent strands.
   4. **Plan.** Decompose explicitly: the smallest correct sequence of steps. Before building, write
     the success criteria and one concrete example of a passing result, and state how you will
     validate. For Deep work, write the plan as a checklist the later phases tick off.
   5. **Build.** Execute the plan in scoped steps. If reality diverges from the plan, update the plan
-    vis rather than silently widening scope. Defer to the format and code skills as you build.
-  6. **Validate And Iterate.** This is the core loop. Run real checks: tests, the build, `/verify` for
-    behavior, and a re-read against the success criteria. Score the result against these dimensions:
+    visibly rather than silently widening scope.
+  6. **Validate And Iterate.** This is the core loop. Run real checks: tests, the build, running the
+    app to observe its real behavior, and a re-read against the success criteria. Score the result
+    against these dimensions:
     correctness, completeness, clarity, efficiency, and edge-case coverage, each rated 1 to 10. The bar
     is every dimension at 8 of 10 or higher with the accuracy gate passing. Stop when the bar is met,
     or stop after 3 rounds if it is not. A round counts as "stable" if no new weaknesses are
@@ -68,9 +69,11 @@ simple task collapses most of the machinery and a hard task earns all of it.
     signal diminishing returns, but do not override the 3-round cap. Fix the lowest real weakness
     first in each iteration.
   7. **Audit.** Review adversarially, separate from validation. Try to break the result and surface
-    assumptions you never checked. Compose `/code-review`, `/security-review` when a security surface
-    is touched, and `/simplify` once correctness is settled. For Light work this is a quick pass, not
-    a fan-out.
+    assumptions you never checked. Review the diff for correctness as an adversary would, run a
+    security review when the change touches a security surface (input handling, authentication,
+    secrets, permissions), and make a simplification pass once correctness is settled. If your tool
+    offers a dedicated command for one of these checks and the user asks for it, use it. For Light
+    work this is a quick pass, not a fan-out.
   8. **Report.** State honestly what you did, the final scores, what the accuracy gate caught and how
     you fixed it, the residual risks and unverified assumptions, and the real cost relative to the
     task. If the bar was not met within the round cap, say so and hand back the best result with the
@@ -98,11 +101,11 @@ for what applies at each level:
 
 | Dimension | Light | Standard | Deep |
 | :---: | --- | --- | --- |
-| **Research** | Read directly relevant files only; cite all sources | Read files plus targeted searches; cite all sources | Compose `/deep-research`; multi-source verified research |
+| **Research** | Read directly relevant files only; cite all sources | Read files plus targeted searches; cite all sources | Multi-source research: independent sources, cross-checked, every claim cited |
 | **Planning** | Outline the steps; success criteria optional for simple tasks | Write success criteria and one concrete passing example | Write plan as checklist; success criteria with examples |
-| **Building** | Single scoped step; no replanning needed | Scoped steps with visible replanning if reality diverges | Multiple steps with iterative replanning; defer to format skills |
+| **Building** | Single scoped step; no replanning needed | Scoped steps with visible replanning if reality diverges | Multiple steps with iterative replanning |
 | **Validation loops** | One pass: tests, build, re-read | One pass plus optional second loop | Full three-round iterate-and-score loop with accuracy gate |
-| **Audit depth** | Quick adversarial pass only | Targeted audit of high-risk areas | Full audit; compose `/code-review`, `/security-review`, `/simplify` |
+| **Audit depth** | Quick adversarial pass only | Targeted audit of high-risk areas | Full audit: adversarial correctness review, security review when a security surface is touched, simplification pass |
 | **Subagent fan-out** | None | None; optional single validation agent | Fan-out for independent research strands or candidate solutions |
 | **Score-and-iterate** | No formal scoring required | Optional scoring if helpful | Full scoring loop; bar is 8/10+ on all dimensions or stop at 3 rounds |
 | **Report expectations** | Brief summary of what was done | Statement of what was done, scores if generated, residual risks | Honest final scores, accuracy gate status, residual risks, real cost breakdown |
@@ -121,37 +124,23 @@ sequential or dependent steps, and do not fan out on trivial tasks.
   * Turn up extended thinking only for genuinely hard, multi-step reasoning. It can hurt easy tasks,
     so do not reach for it by reflex.
 
-## Composition With Existing Skills
+## Working With Other Skills
 
-Reuse the specialists. Do not reimplement what a skill already does.
+This skill starts no other skill and no named agent; the only subagents it starts are the general ones
+of a fan-out, which it briefs itself. When a skill that governs part of this output, such as its file
+format, is also in use, that skill's rules win for that part. God-mode sets the sequencing and the
+rigor only, and it never strips a token such a skill requires.
 
-<div align = "center">
+## Checks That Cannot Run
 
-| Phase | Compose With | Why |
-| :---: | :---: | --- |
-| Research | `/deep-research` | Multi-source, fact-checked, cited research with built-in verification |
-| Validate | `/verify` | Run the app and observe real behavior instead of claiming it works |
-| Audit | `/code-review` | Correctness bugs and reuse or efficiency findings on the diff |
-| Audit | `/security-review` | Security review when the change touches a security surface |
-| Audit | `/simplify` | Quality-only cleanup once correctness is settled |
-| Build | format and code skills | `markdown-format`, `python-code-format`, `sql-code-format`, `git-commiter`, `humanize` |
+If a check cannot run (no test suite, an app that will not start, no web access), returns an error,
+or produces no output:
 
-</div>
-
-### Handling Unavailable Or Failed Composed Skills
-
-If a composed skill is unavailable, returns an error, or produces no output:
-
-  1. **Note the gap clearly** in the Report phase, naming the missing skill and what it would have checked.
+  1. **Note the gap clearly** in the Report phase, naming the check and what it would have caught.
   2. **Describe the manual substitute** you performed instead: what you looked for and what you checked.
-  3. **Mark the work as unverified** on that dimension. Do not claim the score if the specialist skill was supposed to
-     run.
-  4. **For Light tasks**, skip the specialist audit; the gap is acceptable for the classification.
+  3. **Mark the work as unverified** on that dimension. Do not claim the score the check was meant to earn.
+  4. **For Light tasks**, the gap is acceptable for the classification.
   5. **For Standard or Deep tasks**, the gap is a residual risk; state it plainly.
-
-Precedence: when a governor skill owns the artifact, it is authoritative on structure, required
-tokens, and formatting. God-mode orchestrates sequencing and rigor only; it never overrides a
-governor or strips a token one requires.
 
 ## Honesty And Safety Guardrails
 
@@ -176,7 +165,7 @@ These are gates, not preferences. The high-stakes framing never licenses crossin
   - [ ] Did the accuracy gate pass, with no broken test and no altered fact, independent of the score?
   - [ ] Did I score against the rubric, fix the lowest real weakness first, and respect the 3-round cap?
   - [ ] Did I avoid gaming the judge, keeping scores honest and never degrading work to raise a number?
-  - [ ] Did I defer to the format and code governor skills on their artifacts?
+  - [ ] When a skill that governs part of the output was also in use, did its rules win for that part?
   - [ ] Did I confirm any irreversible action and never fabricate to hit the bar?
   - [ ] Did the final report state real scores, residual risks, and real cost?
 

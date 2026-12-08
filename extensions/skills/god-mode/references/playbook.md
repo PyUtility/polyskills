@@ -67,7 +67,7 @@ its own work is a real blind spot, so more rounds are not safer.
 Judge-noise caveat: a single model scoring its own output carries position, verbosity, and
 self-preference bias, and scores wobble across runs. Treat single-point movements as noise, anchor on
 the rubric descriptions rather than a bare number, and on high-stakes work get an independent pass
-from a fresh subagent or `/code-review` rather than trusting one self-score.
+from a fresh subagent or a separate review pass over the result rather than trusting one self-score.
 
 ## Worked Validation Round
 
