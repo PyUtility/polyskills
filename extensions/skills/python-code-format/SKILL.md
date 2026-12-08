@@ -257,12 +257,11 @@ doing a code refactoring or there is a major change (ignore for small changes).
 # ? informational note - explains a decision or points to a reference
 
 # regular single-line comment - plain explanation
-
-# ..versionchanged:: <yyyy-mm-dd> One Line Title Case Change Summary
 ```
 
-Never add comments explaining obvious code. Only comment where intent is non-obvious, or does not follow standard
-approach. A single space before an inline comment is allowed (flake8 `E261` is ignored).
+Do not add dated change annotations, such as `..versionchanged::`, unless the user asks for them. Never add comments
+explaining obvious code. Only comment where intent is non-obvious, or does not follow standard approach. A single space
+before an inline comment is allowed (flake8 `E261` is ignored).
 
 ### Comprehension Patterns
 

@@ -45,8 +45,9 @@ Adding, renaming, or removing a skill updates, in the same change:
     output is also in use, its rules win for that part. In Claude Code only one command runs per message, so
     `/sql-code-format /code-modification-rule` runs only the first. `god-mode` describes its research, validation,
     and audit checks itself instead of calling a tool's commands, such as `/deep-research` or `/code-review`.
-  * `code-modification-rule` runs alongside a language skill, and the Better Comments hook keeps its comment tags in
-    sync with VS Code; see `extensions/hooks.md`.
+  * `code-modification-rule` runs alongside a language skill. It ships its Better Comments tags in its own
+    `resources/settings.json.template`, and the Better Comments hook keeps a second copy as its source of truth.
+    Neither links to the other, so a tag added to one is added to the other; see `extensions/hooks.md`.
   * `make-adr` owns decision records, and `/vendor-agnostic` keeps exact copies of its two templates. Change them in
     `make-adr` first, then copy them over; see `extensions/commands.md`.
   * `extend-init` and `/vendor-agnostic` build rival layouts. Do not run `extend-init` on a repository that

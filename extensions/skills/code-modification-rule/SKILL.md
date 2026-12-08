@@ -89,9 +89,6 @@ For example, in the header of a SQL file:
 *********************************************************************/
 ```
 
-A language skill may also place an annotation as an in-line comment at the change itself (`python-code-format` does);
-when that skill is active, follow its placement as well.
-
 ## Comment Tags
 
 These are the five default tags of Better Comments, which any comment can start with; they are colored as soon as the
@@ -149,10 +146,10 @@ Every entry of the setting has the same shape, and only `//` is struck through (
 }
 ```
 
-Set up, sync, or share the tags only when the user explicitly asks for it, with the Better Comments
-[hooks](https://github.com/PyUtility/polyskills/tree/master/extensions/hooks/Better%20Comments%20%28VS%20Code%20Extension%29)
-of this repository: `pull.py` syncs the tags into the VS Code settings, and `push.py` proposes the tags added locally as
-a pull request.
+Set up the tags only when the user explicitly asks for it. The full setting, with all eight tags, is in
+[resources/settings.json.template](resources/settings.json.template): ask whether the tags belong in the user or the
+workspace `settings.json` of VS Code, then merge its `better-comments.tags` list into that file, adding the missing tags
+and keeping every tag already there.
 
 ## Working With Other Skills
 
@@ -161,8 +158,6 @@ a pull request.
     runs. A language skill that applies to the changed file still runs alongside it.
   * When a language skill is also in use, it owns the header layout, its width, and the line limits; this skill only
     adds annotation lines inside them.
-  * When that language skill defines its own annotation placement, follow both: the header lines of this skill and the
-    in-line comments of the language skill.
 
 ## Quick Checklist
 
@@ -173,6 +168,6 @@ a pull request.
   - [ ] Does every annotation use the comment marker of the language (or none in a docstring or block-only comment)?
   - [ ] Does every line respect the line limit of the active language skill?
   - [ ] Did I leave every earlier annotation untouched?
-  - [ ] Did I recommend Better Comments without installing it, and run the hooks only on explicit request?
+  - [ ] Did I recommend Better Comments without installing it, and set up the tags only on explicit request?
 
 </div>
