@@ -17,7 +17,8 @@
     `--full-suite` hint of the two code format skills.
   * **Body.** A Getting Started list, the rules, and a closing Quick Checklist, inside the `markdown-format` wrappers.
   * **Invocation.** The format skills (`python-code-format`, `sql-code-format`, `dbml-code-format`,
-    `markdown-format`, `git-commiter`) and `humanize-text` apply whenever their kind of file or text is touched. The
+    `markdown-format`, `git-commiter`) apply whenever their kind of file or text is touched. `humanize-text` runs only
+    when the user invokes it by name or asks to humanize, rewrite, or tighten a text, never over other output. The
     explicit-invoke skills (`code-modification-rule`, `flaunt-product`, `noadmin-auto-mode`, `god-mode`,
     `extend-init`) start only when the user invokes them by name, and their descriptions say so. The first four also
     carry `disable-model-invocation: true` and an `agents/openai.yaml` with `allow_implicit_invocation: false`, as a
