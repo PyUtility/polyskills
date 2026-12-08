@@ -26,10 +26,16 @@ $ {command}
 
   * {A trap or a limit, why it exists, and what to do about it}.
 
-{{ OPTIONAL: when decisions about this component need their reasons kept
+{{ OPTIONAL: when decisions about this component need their reasons kept, and the repository has no decisions directory
 ## Decisions
 
   * {YYYY-MM-DD}: {the decision}, because {the reason}.
+}}
+
+{{ OPTIONAL: when the repository has a decisions directory and a record concerns this component
+## Decisions
+
+  * {The decision in one line}: see `{record path from the repository root}`.
 }}
 
 {{ OPTIONAL: when other documents are often needed with this one

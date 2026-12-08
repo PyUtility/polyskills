@@ -65,16 +65,22 @@ them; keep ``dbo`` empty and use the named schemas above.
 BEGIN TRANSACTION;
 GO
 
-PRINT '  >> Creating Core Schema ...';
+PRINT '  >> Creating the Schemas ...';
 
 IF SCHEMA_ID(N'core') IS NULL
     EXEC (N'CREATE SCHEMA core AUTHORIZATION <owner-role>;');
+IF SCHEMA_ID(N'auth') IS NULL
+    EXEC (N'CREATE SCHEMA auth AUTHORIZATION <owner-role>;');
+IF SCHEMA_ID(N'events') IS NULL
+    EXEC (N'CREATE SCHEMA events AUTHORIZATION <owner-role>;');
+IF SCHEMA_ID(N'projects') IS NULL
+    EXEC (N'CREATE SCHEMA projects AUTHORIZATION <owner-role>;');
 GO
 
 PRINT '  >> Creating Core Table(s) (optionally seed) ...';
 :r schemas/core/initialize.sql
 
-PRINT '  >> Creating other Schemas and Optionally Seed Table(s) ...';
+PRINT '  >> Creating other Table(s) (optionally seed) ...';
 :r schemas/auth/initialize.sql
 :r schemas/events/initialize.sql
 :r schemas/projects/initialize.sql

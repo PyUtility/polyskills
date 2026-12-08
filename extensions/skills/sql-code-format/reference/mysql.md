@@ -8,7 +8,7 @@
 
 Inherit the original skill and the general rules, and extend them with the rules below for MySQL. The rules target
 MySQL 8.0 and the 8.4 LTS release, and call out the features that need a specific minor version. Every file keeps the
-block comment header, the 4-space indentation, and the leading-comma style of `SKILL.md`.
+block comment header of `SKILL.md`, and the 4-space indentation and the leading-comma style of `general.md`.
 
 ## Getting Started
 
@@ -37,7 +37,7 @@ of the default schema rule of `SKILL.md`: never create application objects in th
 
 ## Naming and Identifiers
 
-  * Identifiers may be up to 64 characters, but the 30-character limit of `SKILL.md` still applies.
+  * Identifiers may be up to 64 characters, but the house limit of 30 characters in `SKILL.md` still applies.
   * Whether a table name is case-sensitive depends on the operating system (`lower_case_table_names`), so keep every
     name in lowercase `snake_case`.
   * Quote a name with backticks only when it needs them.

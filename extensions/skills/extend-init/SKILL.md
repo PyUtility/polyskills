@@ -36,12 +36,15 @@ to one document. Project memory, when enabled, lives in the repository and trave
   4. Read every file you will change in full before changing it: `CLAUDE.md`, `CLAUDE.local.md`, the docs directory,
      the memory file, and any hook, script, or setting that names a document path.
   5. When the user or the project has a Markdown format skill or a prose skill, apply it to every file this skill
-     writes. The templates follow a common layout, and an installed format skill wins over them.
+     writes. The templates follow a common layout, and an installed format skill wins over them. `CLAUDE.md` and the
+     memory file are the exception to a format skill: Claude Code loads them as raw text on every request, so they stay
+     plain Markdown (see **What Stays In CLAUDE.md**).
   6. Ask before you delete, rename, or move a file the user wrote, and before you copy anything from the per-machine
      memory into a file that git tracks.
   7. Stop when the repository is vendor-agnostic: `AGENTS.md` at the root already routes tasks to documents, and
      `CLAUDE.md` only imports it. This skill would move the router back into `CLAUDE.md`, where every other assistant
-     loses it. Tell the user, offer the `/vendor-agnostic` command instead, and go on only when they insist.
+     loses it. Tell the user, offer the `/vendor-agnostic` command instead if it is installed, and go on only when they
+     insist.
 
 ## Parameters
 
@@ -52,7 +55,7 @@ memory=off`.
 
 | Key | Default | Meaning |
 | :---: | :---: | --- |
-| `docs` | `.claude/docs/` | Root directory of the documents, relative to the repository root. Every path in the routing table is relative to it. |
+| `docs` | `.claude/docs/` | Root directory of the documents, relative to the repository root. Every path in the routing table is relative to it, apart from a row that says it routes outside it (see [layout](references/layout.md)). |
 | `memory` | `.claude/MEMORY.md` | Project memory file that `CLAUDE.md` imports. `off` writes no memory file and no import line. |
 | `import-memory` | `on` | Fold durable entries from Claude Code's per-machine auto memory into the project memory. Ignored when `memory=off`. |
 | `mode` | `auto` | `create`, `migrate`, or `refresh`; `auto` picks one from what already exists (see **Modes**). |
@@ -71,12 +74,22 @@ CLAUDE.md                     router: summary, commands, rules, routing table, m
         <member>.md           one document per member
         <subgroup>/
             <member>.md
-    <topic>.md                cross-cutting topics: the Claude Code setup, testing, known gaps
+    <topic>.md                cross-cutting topics: the Claude Code setup, testing
+    gaps.md                   known gaps and open questions, instead of a guess
 ```
 
 The tree mirrors how the code is organized, so the document for a code path is easy to guess. A component gets its own
 file, and a set of related components gets a directory. [references/layout.md](references/layout.md) has the rules for
-drawing the tree, naming the files, sizing them, and building the routing table.
+drawing the tree, naming the files, sizing them, building the routing table, and keeping decisions in one place.
+
+## Decisions
+
+A decision and its reason are written down once. The decisions directory is, in this order: the one the user names; the
+one recorded in the repository, as a line or routing row in `AGENTS.md`, else in `CLAUDE.md`, `GEMINI.md`, or
+`.github/copilot-instructions.md`, or as a path in an `.adr-dir` file at the root; one that already holds decision
+records; else `docs/decisions/`. This skill uses that directory only when it exists, and never creates one. When it
+exists, the router, the documents, and the memory point at its records instead of restating them (see **Decisions** in
+[references/layout.md](references/layout.md)).
 
 ## Modes
 
@@ -93,14 +106,15 @@ drawing the tree, naming the files, sizing them, and building the routing table.
 ## Workflow
 
   1. **Survey.** List the top-level directories, then the build, test, lint, and run commands from the manifests, CI
-     workflows, and READMEs. Note existing documents, `.claude/rules/`, hooks, and settings. In a large repository,
-     hand each top-level area to a read-only subagent and keep only its conclusions.
+     workflows, and READMEs. Note existing documents, the decisions directory (see **Decisions**), `.claude/rules/`,
+     hooks, and settings. In a large repository, when your tool can start subagents, hand each top-level area to a
+     read-only subagent and keep only its conclusions.
   2. **Draw the tree.** Decide the components and groups with [references/layout.md](references/layout.md). In
      `migrate` and `refresh`, map every section of the old content to its new home so that nothing is dropped. Show the
      planned tree with each move or rename, and wait for the user's go-ahead before the first move.
   3. **Write the documents** from [resources/doc.md.template](resources/doc.md.template) and, for a group overview,
      [resources/overview.md.template](resources/overview.md.template). Write only facts you checked against the code.
-     Record what is missing or unclear in the gaps document instead of guessing.
+     Record what is missing or unclear in `<docs>/gaps.md` instead of guessing.
   4. **Write `CLAUDE.md`** from [resources/CLAUDE.md.template](resources/CLAUDE.md.template). Keep only what every
      session needs; everything else goes into a document and gets a row in the routing table.
   5. **Write the memory** (unless `memory=off`) from [resources/MEMORY.md.template](resources/MEMORY.md.template), then
@@ -135,7 +149,7 @@ and aim for about 100.
 | [`resources/MEMORY.md.template`](resources/MEMORY.md.template) | The project memory file |
 | [`resources/doc.md.template`](resources/doc.md.template) | One component document |
 | [`resources/overview.md.template`](resources/overview.md.template) | The overview of a group directory |
-| [`references/layout.md`](references/layout.md) | Drawing the tree, naming, sizing, the routing table, migrating old content |
+| [`references/layout.md`](references/layout.md) | Drawing the tree, naming, sizing, the routing table, decisions, migrating old content |
 | [`references/memory.md`](references/memory.md) | The project memory and the import from the per-machine memory |
 | [`references/validation.md`](references/validation.md) | The checks that end every run |
 

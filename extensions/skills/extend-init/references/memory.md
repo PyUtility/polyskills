@@ -35,8 +35,8 @@ The file loads on every request, so it holds only short, durable facts that stee
 | :---: | --- |
 | Owner Preferences | How the owner wants work done: corrections and confirmed approaches, each with its reason |
 | Environment | Machine and tool facts that commands depend on, written so that they hold on every machine |
-| Decisions And Changes | Dated one-line decisions, newest first, each pointing at the document with the detail |
-| Open Items | What is pending or known to be missing, pointing at the gaps document |
+| Decisions And Changes | Dated one-line decisions, newest first, each pointing at its record when the repository has a decisions directory, else at the document with the detail (see **Decisions** in [layout](layout.md)) |
+| Open Items | What is pending or known to be missing, pointing at `<docs>/gaps.md` |
 
 </div>
 

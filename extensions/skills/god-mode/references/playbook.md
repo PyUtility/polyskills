@@ -29,11 +29,11 @@ Pick the technique that fits the task. Most are cheap; a few cost real tokens, n
 | Self-consistency | High-stakes answers with several solution paths: sample a few, reconcile or vote | medium |
 | ReAct grounding | Facts or external state matter: interleave reasoning with real tool calls and reads | medium |
 | Evaluator-optimizer | Quality matters and you can score it: generate, score, revise, repeat to the cap | medium |
-| Extended thinking | Genuinely hard, multi-step reasoning only. It can hurt easy tasks, so do not default to it | high |
+| Higher reasoning effort | Genuinely hard, multi-step reasoning only. It can hurt easy tasks, so do not default to it | high |
 
 </div>
 
-Use the cheapest technique that fits. Self-consistency and extended thinking earn their cost only on
+Use the cheapest technique that fits. Self-consistency and a higher reasoning effort earn their cost only on
 hard problems where a wrong answer is expensive.
 
 ## Scoring Rubric
@@ -59,15 +59,21 @@ factual error, breaks a test, regresses working behavior, alters a true claim, o
 that did not happen fails outright, regardless of the five numbers. A high score never buys back a
 broken fact.
 
-Stop condition: pass when every dimension is 8 or higher and the gate passes, or when two consecutive
-rounds produce stable scores. Round cap: three. After the cap, stop and hand back the best result
-with the remaining gaps named. Refinement plateaus and can even degrade, and the same model scoring
-its own work is a real blind spot, so more rounds are not safer.
+Stop rule: this is the only statement of it, and `SKILL.md` points here. A round is stable when it finds no new
+weakness and no score rises by more than 0.5 points. End the loop at the first of these:
+
+  * Every dimension is 8 or higher and the gate passes. The bar is met, and this is the only pass.
+  * Two consecutive rounds are stable. The loop has reached diminishing returns.
+  * The third round ends. Three rounds is the cap.
+
+On either of the last two, stop and hand back the best result with the remaining gaps named. Refinement plateaus and
+can even degrade, and the same model scoring its own work is a real blind spot, so more rounds are not safer.
 
 Judge-noise caveat: a single model scoring its own output carries position, verbosity, and
 self-preference bias, and scores wobble across runs. Treat single-point movements as noise, anchor on
 the rubric descriptions rather than a bare number, and on high-stakes work get an independent pass
-from a fresh subagent or a separate review pass over the result rather than trusting one self-score.
+(from a fresh subagent, if your tool can start one, or else a separate review pass over the result) rather than
+trusting one self-score.
 
 ## Worked Validation Round
 

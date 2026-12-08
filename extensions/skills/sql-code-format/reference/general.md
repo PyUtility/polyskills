@@ -69,9 +69,9 @@ CREATE VIEW <schema-name>.<view-name>_vw AS
   * Join condition `ON` stays on the same line,
   * Each joined column condition on its own line,
   * Column list uses leading comma style: `, column_name` (comma before column, aligned),
-  * `CASE` blocks: `WHEN`/`ELSE`/`END AS alias` always on seperate indented lines,
+  * `CASE` blocks: `WHEN`/`ELSE`/`END AS alias` always on separate indented lines,
   * `WHERE` clause: each condition on its own line with `AND` or `OR` prefix.
-  * Use abbreviated names as alias when refering to, for example `employee_mw` can be refered as `emp`,
+  * Use abbreviated names as alias when referring to, for example `employee_mw` can be referred to as `emp`,
     `country_mw` can be aliased as `cntry` etc.
 
 ## DML Command Structure
@@ -90,8 +90,8 @@ INSERT INTO <schema-name>.<table-name> (<field>, <field>, ...) VALUES
     ...;
 ```
 
-If there are too many field names, and cannot be fit to a line of less than 120 characters then break the line like
-below:
+If there are too many field names to fit on one line within the line limit of **Rule Sets** (70 characters by default,
+never past 80), then break the line like below:
 
 ```sql
 INSERT INTO <schema-name>.<table-name> (
@@ -117,8 +117,8 @@ modification does not follow the rules, modify the content along with the reques
     data types, and functions. User-defined object names (tables, columns, aliases, schemas) must be in `snake_case`.
   * Keep SQL lines within **70 characters** by default and never past **80**; the rows of a seed `INSERT` (one row per
     line) are the only exception. Break long expressions across multiple lines using the leading-comma style
-    (`, expression`) consistent with the column list style in `SKILL.md`. Long `WHERE` conditions,
-    `JOIN` predicates, and function argument lists should each go on their own indented line.
+    (`, expression`) consistent with the column list style of **CREATE VIEW Statements** above.
+    Long `WHERE` conditions, `JOIN` predicates, and function argument lists should each go on their own indented line.
   * Always place a single space on both sides of comparison and assignment operators (`=`, `<>`, `!=`, `<`, `>`, `<=`,
     `>=`) and arithmetic operators (`+`, `-`, `*`, `/`).
   * Always use `IS NULL` or `IS NOT NULL` to test for `NULL` values. Never use `= NULL` or `<> NULL` as these

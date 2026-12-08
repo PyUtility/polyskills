@@ -41,7 +41,8 @@ Leave out vendored code, generated files, build output, and directories that onl
 | Two or more components under one code directory | A directory `<group>/` with one `<member>.md` each |
 | Members that share conventions, a run recipe, or a contract | Add the overview `<group>/<group>.md` |
 | A member too large for one document | Turn it into `<group>/<member>/` with its own members |
-| A topic that spans the code: testing, the Claude Code setup, known gaps, a glossary | `<topic>.md` at the root |
+| A topic that spans the code: testing, the Claude Code setup, a glossary | `<topic>.md` at the root |
+| Known gaps and open questions, recorded instead of a guess | `gaps.md` at the root, always under this name |
 
 </div>
 
@@ -72,7 +73,8 @@ Write what a reader cannot get quickly from the code, and point at the code for 
   * Its purpose and when to read it ("read this before changing ...").
   * The invariants and contracts other parts depend on, and the order in which things run or build.
   * The commands that apply only to this component.
-  * Pitfalls, limits, and decisions, each with its reason and, where known, its date.
+  * Pitfalls, limits, and decisions, each with its reason and, where known, its date. When the repository has a
+    decisions directory, a decision links to its record instead (see **Decisions**).
   * Links to related documents by their path from the docs root, for example `see <group>/<member>.md`. Never copy
     another document's content.
 
@@ -84,12 +86,27 @@ list of files or objects that a script keeps current) may close a document, betw
 The table in `CLAUDE.md` has two columns: what the task touches, and the document to read.
 
   * Paths in the `Read` column are relative to the docs root, and the sentence above the table names the root once.
+  * A row may route outside the docs root, to the index of the decisions directory (see **Decisions**) or to another
+    page that exists, such as a package README. Give that path from the repository root and say so in the row, for
+    example `docs/decisions/README.md` (from the repository root), then the matching record.
   * Write one row per task area. When sibling documents mirror sibling code directories, a single pattern row covers
     them: `<code-dir>/<name>/` routes to `<group>/<name>.md`, followed by the list of names.
   * A row may name an overview and a member together: `<group>/<group>.md`, then `<group>/<member>.md`.
   * Every row points at a file that exists, and every document is reachable from a row, directly, through a pattern,
     or through its overview.
   * Order rows from the most common task to the least common, with the cross-cutting topics last.
+
+## Decisions
+
+A decision and its reason are written down in one place. **Decisions** in [SKILL.md](../SKILL.md) says how to find
+the decisions directory.
+
+  * **With a decisions directory**, its records hold the decisions. `CLAUDE.md` routes to its index with a row from
+    the repository root, a document's **Decisions** section links the records about its component, and a memory entry
+    points at its record. A decision from the old content or the per-machine memory that has no record yet goes into
+    `gaps.md` as a decision still to be recorded, and the report names it.
+  * **Without one**, a document keeps the decisions about its component in its **Decisions** section, and a memory
+    entry points at that document.
 
 ## Migrating Existing Content
 

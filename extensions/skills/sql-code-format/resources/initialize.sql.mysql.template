@@ -43,10 +43,10 @@ USE <database>;
 
 /*********************************************************************
 Objects of the database are loaded in a strict order from their own
-directories under ``schemas/<database>/``: types and lookups, then
-tables, functions, procedures, views and triggers, the dated
-migrations, and the seeds last. The order ensures all the constraints
-are valid and the migrations run before any data is inserted.
+directories under ``schemas/<database>/``: tables, functions,
+procedures, views and triggers, the dated migrations, and the seeds
+last. The order ensures all the constraints are valid and the
+migrations run before any data is inserted.
 *********************************************************************/
 
 SELECT '  >> Creating Database Object(s) (optionally seed) ...'

@@ -1,15 +1,14 @@
 ---
 name: make-adr
 description: >-
-  Takes an architecture decision from an open problem to a written record. It researches the problem against the
-  repository and the web, sets out the alternatives and their trade-offs, and works through them with the user, round
-  by round, until the user confirms the decision. Only then does it write the architecture decision record (ADR),
-  `XXXXX-imperative-title.md`, in the repository's decisions directory (`docs/decisions/` unless one exists), confirmed
-  with the user once and recorded in the instruction files, and indexes it in `README.md`. A decision that adds to a
-  record goes into it as a dated additional change; a major change gets a new record that supersedes the old one. It
-  also accepts and deprecates records. Starts only when the user asks. Trigger phrases: the /make-adr command, "create
-  an ADR", "write an architecture decision record", "record this decision", "help me decide between X and Y and record
-  it", "add this to ADR 00004", "supersede ADR 00004", "deprecate ADR 00004".
+  Takes an architecture decision from an open problem to a written record. It researches the alternatives against the
+  repository and the web, and works through their trade-offs with the user, round by round, until the user confirms the
+  decision. Only then does it write the architecture decision record (ADR), `XXXXX-imperative-title.md`, in the
+  repository's decisions directory (`docs/decisions/` unless one exists), and indexes it in `README.md`. It also adds
+  dated changes to a record, and supersedes, accepts, and deprecates records. Starts only when the user asks. Trigger
+  phrases: /make-adr in Claude Code ($make-adr in Codex), "create an ADR", "write an architecture decision record",
+  "record this decision", "help me decide between X and Y and record it", "add this to ADR 00004", "supersede ADR
+  00004", "deprecate ADR 00004".
 ---
 
 <div align = "center">
@@ -30,15 +29,16 @@ its tags.
 
 ## Getting Started
 
-  1. Start only when the user asks: the `/make-adr` command, or a request for an ADR or for help with a decision that
-     should end in one. You may suggest a record when a conversation settles an architecture decision, but start only
-     after the user agrees.
+  1. Start only when the user asks: `/make-adr` in Claude Code, `$make-adr` in Codex, or a request for an ADR or for
+     help with a decision that should end in one. You may suggest a record when a conversation settles an architecture
+     decision, but start only after the user agrees.
   2. Read this file and both templates in [resources/](resources/) in full, and each reference as you reach its step:
-     [research](references/research.md) and [record](references/record.md).
+     [research](references/research.md), [record](references/record.md), [statuses](references/statuses.md), and
+     [naming](references/naming.md).
   3. Find the decisions directory (see **Location**). Read its `README.md` and every record that shares a tag or a
-     topic with the request, in full: they show the next number, a record the decision adds to or replaces, and any
-     accepted decision it would contradict. When one of them is still proposed, tell the user before the first round
-     (see **Proposed Records**).
+     topic with the request, in full: they show the next number, a missing record (see [naming](references/naming.md)),
+     a record the decision adds to or replaces, and any accepted decision it would contradict. When one of them is
+     still proposed, tell the user before the first round (see **Proposed Records**).
   4. Pick the task (see **Tasks**). A new decision runs the full **Decision Loop**; a status change does not. When a
      record already covers the topic, whether the decision adds to it or replaces it is settled at the **Confirm**
      step, once the outcome is final (see **Add or Supersede**).
@@ -50,12 +50,17 @@ its tags.
 ## Location
 
 A repository keeps one decisions directory, relative to its root (`git rev-parse --show-toplevel`, or the working
-directory outside a git repository). Take the first that applies:
+directory outside a git repository). The decisions directory is, in this order: the one the user names; the one
+recorded in the repository, as a line or routing row in `AGENTS.md`, else in `CLAUDE.md`, `GEMINI.md`, or
+`.github/copilot-instructions.md`, or as a path in an `.adr-dir` file at the root; one that already holds decision
+records; else `docs/decisions/`. Take the first that applies:
 
   1. **Named by the user**: a directory the user asks for explicitly in this request, as in "put it in
      `architecture/adr/`".
-  2. **Recorded**: the directory an earlier run recorded (see **Recording the Directory**), or a path written in an
-     `.adr-dir` file at the root.
+  2. **Recorded**: a line or a routing row that names the directory in `AGENTS.md`, else in `CLAUDE.md`, `GEMINI.md`,
+     or `.github/copilot-instructions.md`, as an earlier run writes it (see **Recording the Directory**); or a path
+     written in an `.adr-dir` file at the root, as `adr-tools` keeps it. Only when none of them names one, use a
+     directory the assistant's memory holds for the project, from a run that had no instruction file to record it in.
   3. **Already in the repository**: a directory that already holds decision records, in any layout. Look for one named
      `decisions`, `adr`, or `adrs`, such as `docs/decisions/`, `docs/adr/`, `doc/adr/`, or
      `docs/architecture/decisions/`, and for any directory of numbered `NNNNN-<title>.md` or `NNNN-<title>.md`
@@ -74,7 +79,7 @@ directory outside a git repository). Take the first that applies:
   * A record numbered in four digits, such as `0007-use-postgresql-for-session-storage.md`, keeps its name, and the
     next record takes the next number in five digits (`00008`). Mixed widths list out of order, so offer the rename
     in the first-time confirmation, and rename only when the user chooses it, updating every link as a renumbering
-    does (see **Naming and Numbering**).
+    does (see [naming](references/naming.md)).
 
 The default layout:
 
@@ -88,12 +93,13 @@ docs/decisions/
 ### Recording the Directory
 
 Once the user confirms the directory, record it where the next run, and every other assistant, will find it, so that
-nobody has to ask again:
+nobody has to ask again. Record it in `AGENTS.md` when that file exists, because every assistant reads it; otherwise in
+each of `CLAUDE.md`, `GEMINI.md`, and `.github/copilot-instructions.md` that exists. When none exists, ask which one to
+create, and recommend `AGENTS.md`.
 
-  * **The instruction file** of the repository: `AGENTS.md` when it exists, because every assistant reads it;
-    otherwise each of `CLAUDE.md`, `GEMINI.md`, and `.github/copilot-instructions.md` that exists. When none exists,
-    ask which one to create, and recommend `AGENTS.md`.
-  * **The assistant's memory** for the project, when it keeps one.
+  * The instruction file is the one record. Keep the directory in the assistant's memory for the project only when the
+    user wants no instruction file, and say that other assistants and other machines will not find it there.
+  * An `.adr-dir` file at the root records it too. Update it together with the line when the directory changes.
 
 When the file already names the decisions directory, such as a routing row for why something is the way it is, that
 row is the record: update it when the directory changes, and add nothing. Otherwise add one plain line to its rules,
@@ -121,6 +127,9 @@ is gone. Then confirm and record again.
 | Repair | "fix the ADR index" | No | The index, rebuilt from the records; no record changes |
 
 </div>
+
+**Accept** and **Deprecate** change a status as [references/statuses.md](references/statuses.md) describes, and
+**Repair** rebuilds the index as **The Index** in [references/naming.md](references/naming.md) describes.
 
 A new decision arrives in one of two shapes. An **open problem** ("Redis or PostgreSQL for sessions?") runs every step
 of the loop. A **decision already taken** ("record that we chose PostgreSQL") gets the research all the same: the
@@ -161,7 +170,8 @@ the first round: name the record, its date, and what it proposes. Then do what t
 
   * **Fix or amend it**: the decision stays in that record. Run the loop on it and edit it in place, since a proposed
     record is still open.
-  * **Supersede it**: write the new record, and mark the proposed one superseded, with its remark.
+  * **Supersede it**: write the new record, and mark the proposed one superseded, with its remark (see
+    [statuses](references/statuses.md)).
   * **Leave it**: keep it as it is, and go on only when the new decision does not touch it.
 
 The same alert comes at the **Confirm** step when a new `PROPOSED` record would supersede an accepted one, because the
@@ -191,9 +201,9 @@ options still in play and those dropped, the leading option with its reason, and
      its reason, the scope, the migration, the status, the tags, and the file path, and the consequences and the
      enforcement when the rounds discussed them. Ask whether to write it.
   6. **Write.** Only an explicit confirmation of the finalized decision, such as "yes, write it" or "I'm satisfied",
-     ends the loop. Write the
-     record or the addition and update the index (see [references/record.md](references/record.md)), then report the
-     path and the index row. Until the change is committed, apply the user's corrections in place.
+     ends the loop. Write the record or the addition, named and numbered as [references/naming.md](references/naming.md)
+     describes, and update the index (see [references/record.md](references/record.md)), then report the path and the
+     index row. Until the change is committed, apply the user's corrections in place.
 
 Rules for every round:
 
@@ -208,52 +218,8 @@ Rules for every round:
     rounds. Do not ask about them just to fill the record.
   * Never take silence, a reply on another topic, or agreement with one finding as the final confirmation.
   * Set the status at the confirmation: `ACCEPTED` when the user calls the decision final, `PROPOSED` when it still
-    needs the approval of others.
+    needs the approval of others (see [statuses](references/statuses.md)).
   * When the user drops the decision ("leave it", "never mind"), stop and write nothing.
-
-## Statuses
-
-<div align = "center">
-
-| `ADR Status` | Index Flag | Meaning |
-| :---: | :---: | --- |
-| `PROPOSED` | 🚧 | Settled with the user and waiting for the approval of others; the text may still change |
-| `ACCEPTED` | ✅ | In force |
-| `DEPRECATED` | ❌ | No longer applies, and no record replaces it |
-| `SUPERSEDED (ADR-XXXXX)` | 🛠️ | Replaced by the newer record named in the brackets |
-
-</div>
-
-  * An accepted record keeps everything it says: nothing in it is reworded or removed, apart from a typo, a broken
-    link, and a proposed addition, which stays open until it is accepted and then loses its `(Proposed)` marker. It
-    grows only by dated additional changes (see **Add or Supersede**), and its status, tags, links, and remark change.
-  * A proposed record may be edited until it is accepted; an additional decision still gets its dated entry. When the
-    edit touches the decision itself, run the loop again. Accepting it changes the status and the index flag, and
-    completes a supersede that waited for it (see **Proposed Records**).
-  * A record in another layout changes its status where it states it, such as under its `## Status` heading.
-  * A superseded or deprecated record carries a **remark** as the first line of its body, inside the `justify` div, so
-    that a reader meets it before the decision. Ask for the reason when the user gave none:
-    `**Superseded On:** YYYY-MM-DD - by [ADR-00012](00012-use-a-self-hosted-auth-service.md): <the reason>`, or
-    `**Deprecated On:** YYYY-MM-DD - <the reason>`.
-  * Superseded means a newer record takes its place; deprecated means it stops applying and nothing replaces it.
-  * The template has no rejected status. A proposal that is turned down is deprecated the same way.
-
-## Naming and Numbering
-
-  * **Number**: five digits, zero-padded, one above the highest number in the directory; the first record is `00001`.
-  * **No deletion**: a record is never deleted. A gap in the numbers, an index row without its file, or a deletion in
-    `git log --diff-filter=D -- <directory>` means one was. Stop and ask the user what to do. The default is to
-    renumber the records after the gap so that the numbers run without a hole, renaming each file with `git mv`, and to
-    update every link to them: the index, the `ADR-XXXXX` references and links in other records, and every other file
-    in the repository that names them. Say that commits and issues outside the repository keep the old numbers.
-  * **Title**: a short imperative phrase in Title Case that names the choice, not the problem: "Use PostgreSQL for
-    Session Storage", not "Session Storage Discussion". The same text goes in `File Title` and in the `#` heading. An
-    addition never changes the title or the file name.
-  * **Slug**: the title in lowercase kebab-case, ASCII only, without punctuation, starting with the verb:
-    `00007-use-postgresql-for-session-storage.md`. Keep it under about 50 characters by dropping filler words.
-  * **Reference**: name a record as `ADR-00007` in frontmatter values, and link to its file in the body.
-  * **Collision**: when two branches add the same number, the record merged second takes the next free number, and its
-    links and index row move with it.
 
 ## Superseding a Record
 
@@ -261,25 +227,12 @@ Rules for every round:
      old record and of its additional changes that still holds, so that the newest record is complete on its own. Its
      `Related Link(s)` names the old record.
   2. In the old record, set the status to `SUPERSEDED (ADR-<new number>)`, add the new record to its
-     `Related Link(s)`, and add the remark (see **Statuses**). Change nothing else in it.
+     `Related Link(s)`, and add the remark (see [statuses](references/statuses.md)). Change nothing else in it.
   3. In the index, set the old row's flag to 🛠️, add the new row, and add a row to the replacement table.
 
 A record is superseded as a whole, even when the new decision replaces only part of it: step 1 carries the rest
 forward, so that a reader never has to combine two records. When the new record is `PROPOSED`, steps 2 and 3 wait for
 its acceptance, unless the user chose to supersede at once (see **Proposed Records**).
-
-## The Index
-
-The `README.md` of the decisions directory lists every record. Keep its text from the template and any text the user
-added; change only the two tables.
-
-  * **Records table**: one row per record, in number order: the number (`00007`), the slug linked to its file
-    (`[use-postgresql-for-session-storage](00007-use-postgresql-for-session-storage.md)`), the status flag, and
-    the tags exactly as in the record. An addition that brings new tags updates them in the row.
-  * **Replacement table**: one row per replacement, the old file and the new one, both linked. A chain keeps every row
-    (`00002` to `00005`, then `00005` to `00009`), and no row is ever removed. It stays empty until a record is replaced.
-  * Every record has exactly one row, every row points to a file that exists, and every flag matches the status in
-    the record. **Repair** rebuilds both tables from the records and reports each row it changed.
 
 ## Resources
 
@@ -291,6 +244,8 @@ added; change only the two tables.
 | [`resources/README.md.template`](resources/README.md.template) | The index, written once when the directory is created |
 | [`references/research.md`](references/research.md) | Researching the options and presenting them in a round |
 | [`references/record.md`](references/record.md) | Filling the frontmatter and each section, writing an addition, and the checks before saving |
+| [`references/statuses.md`](references/statuses.md) | The four statuses, their index flags, and the remark of a superseded or deprecated record |
+| [`references/naming.md`](references/naming.md) | Numbering, naming, a missing record, and the two tables of the index |
 
 </div>
 

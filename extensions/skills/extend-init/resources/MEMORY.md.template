@@ -13,8 +13,8 @@ checkout path. `CLAUDE.md` imports it, so it loads on every request: keep it sho
 
 ## Decisions And Changes
 
-  * {YYYY-MM-DD}: {the decision or change in one line}; see `{group}/{member}.md`.
+  * {YYYY-MM-DD}: {the decision or change in one line}; see `{its decision record, or else group/member.md}`.
 
 ## Open Items
 
-  * {Pending work or a known gap}; see `{gaps document}`.
+  * {Pending work or a known gap}; see `{docs}/gaps.md`.

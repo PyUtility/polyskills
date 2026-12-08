@@ -128,7 +128,7 @@ Initialization files are `psql` scripts and follow this frame:
   * `\ir <path>` to include each object file in order; the path is relative to the including file.
 
 A migration runs alone in one transaction from its schema directory: `psql -1 -v ON_ERROR_STOP=1 -d <database> -f
-migrations/<YYYY-MM-DD>.sql`.
+migrations/<YYYY-MM-DD>-<slug>.sql`.
 
 ### Guarded DDL
 
@@ -257,8 +257,8 @@ ON CONFLICT (data_source_id) DO UPDATE SET
 
 ### Migrations
 
-  * Name a migration `migrations/<YYYY-MM-DD>.sql`, describe every change in its header, and chain it from the schema
-    `initialize.sql` after the tables and before the seeds.
+  * Name a migration `migrations/<YYYY-MM-DD>-<slug>.sql`, where the slug names the change, describe every change in its
+    header, and chain it from the schema `initialize.sql` after the tables and before the seeds.
   * Guard every block against the catalog, so a second run changes nothing.
   * Set `lock_timeout` before an `ALTER TABLE` on a busy table, add a foreign key or check as `NOT VALID` and validate
     it in a separate step, and remember that a volatile default or a new identity column rewrites the whole table.

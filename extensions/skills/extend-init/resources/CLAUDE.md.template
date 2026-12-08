@@ -29,7 +29,7 @@ $ {command}
 ## Rules
 
   1. {A rule that applies to every task, with the document that explains it: see `{group}/{member}.md`}.
-  2. Do not invent what is missing: record it in `{gaps document}` and ask before acting.
+  2. Do not invent what is missing: record it in `{docs}/gaps.md` and ask before acting.
   3. Update the documents a change affects as the last step of the change.
 
 ## Read Only What The Task Needs
@@ -42,6 +42,10 @@ The documents live under `{docs}`. Read the row that matches the task, never the
 | `{code dir}/<name>/` for {name}, {name}, {name} | `{group}/<name>.md` |
 | `{code dir}/` | `{group}/{group}.md`, then the member document |
 | {Cross-cutting topic} | `{topic}.md` |
+{{ OPTIONAL: when the repository has a decisions directory
+| Why something is the way it is | `{decisions directory}/README.md` (from the repository root), then the matching record |
+}}
+| Known gaps, open questions | `gaps.md` |
 
 {{ OPTIONAL: unless memory=off
 ## Memory

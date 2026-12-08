@@ -58,16 +58,22 @@ needs ``REVOKE CREATE ON SCHEMA public FROM PUBLIC``.
 
 BEGIN;
 
-\echo '  >> Creating Core Schema ...'
+\echo '  >> Creating the Schemas ...'
 \encoding UTF8
 
 CREATE SCHEMA IF NOT EXISTS
     core AUTHORIZATION <owner-role>;
+CREATE SCHEMA IF NOT EXISTS
+    auth AUTHORIZATION <owner-role>;
+CREATE SCHEMA IF NOT EXISTS
+    events AUTHORIZATION <owner-role>;
+CREATE SCHEMA IF NOT EXISTS
+    projects AUTHORIZATION <owner-role>;
 
 \echo '  >> Creating Core Table(s) (optionally seed) ...'
 \ir schemas/core/initialize.sql
 
-\echo '  >> Creating other Schemas and Optionally Seed Table(s) ...'
+\echo '  >> Creating other Table(s) (optionally seed) ...'
 \ir schemas/auth/initialize.sql
 \ir schemas/events/initialize.sql
 \ir schemas/projects/initialize.sql

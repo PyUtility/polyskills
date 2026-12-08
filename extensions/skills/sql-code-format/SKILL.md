@@ -28,11 +28,11 @@ The skill is to be used when you are working with a `*.sql` file extension. Anal
 correct database flavor (if not provided) or always ask user if you are not sure. Cross reference the following style
 guideline entirely before making any changes:
 
-  1. @reference/postgres.md : Use this file in addition for any changes related to a PostgreSQL database.
-  2. @reference/mssql.md    : Use this file in addition for any changes related to an MS-SQL (SQL Server) database.
-  3. @reference/mysql.md    : Use this file in addition for any changes related to a MySQL database.
-  4. @reference/general.md  : Use this file for the rules every flavor shares, and alone when the flavor is not listed
-     above.
+  1. [reference/postgres.md](reference/postgres.md): read it as well for any change to a PostgreSQL database.
+  2. [reference/mssql.md](reference/mssql.md): read it as well for any change to an MS-SQL (SQL Server) database.
+  3. [reference/mysql.md](reference/mysql.md): read it as well for any change to a MySQL database.
+  4. [reference/general.md](reference/general.md): the rules every flavor shares, and alone when the flavor is not
+     listed above.
 
 Each flavor reference sets a target version. If the server runs an older release, always recommend the upgrade and ask
 the user to confirm before writing any SQL; only when the user declines, write for the older release with the fallbacks
@@ -82,10 +82,10 @@ general layout for the `database/` directory of a project:
 
 ```text
 database/
-    initialize.sql                       # bootstrap, includes every schema
+    initialize.sql                       # bootstrap, creates every schema, includes each
     schemas/
         core/
-            initialize.sql               # creates the schema, loads its objects
+            initialize.sql               # loads the objects of the schema
             tables/  functions/  views/  triggers/  migrations/  seed/
         auth/  events/  projects/        # the same layout as core/
 ```
@@ -98,7 +98,7 @@ database/
 | `schemas/<schema>/functions/<name>.sql` | User-defined functions. |
 | `schemas/<schema>/views/<name>.sql` | Standard views. |
 | `schemas/<schema>/triggers/<table-name>.sql` | Every trigger of one table, in a file named after the table (see **Trigger Files**). |
-| `schemas/<schema>/migrations/<YYYY-MM-DD>.sql` | Dated, guarded changes for a database built before that date. |
+| `schemas/<schema>/migrations/<YYYY-MM-DD>-<slug>.sql` | Dated, guarded changes for a database built before that date; the slug names the change, so two migrations of one day never collide. |
 | `schemas/<schema>/seed/<table-name>.sql` | Idempotent seed data of one table; the file needs no header. |
 
 </div>
@@ -190,10 +190,12 @@ the schema note, and the order of the includes.
 ## Naming Convention
 
 SQL code should follow the strict naming convention to categorize objects. Every object name - tables, columns,
-constraints, indexes, views, functions, procedures, types, and triggers - is hard-limited to **30 characters** (the
-strictest limit across the flavors), is recommended to stay within **25 characters**, and uses the **singular** form
-(`country_mw`, never `countries_mw`). Extend the list to include naming convention based on a particular database
-flavor. Use the following suffixes:
+constraints, indexes, views, functions, procedures, types, and triggers - is hard-limited to **30 characters**, is
+recommended to stay within **25 characters**, and uses the **singular** form (`country_mw`, never `countries_mw`). The
+30 characters are a house limit, stricter than any flavor needs (PostgreSQL allows 63, MySQL 64, and MS-SQL 128), so a
+name stays short and portable. When a name would pass it, drop the table suffixes first (`fk_bill_client` for `bill_tx`
+and `client_mw`), then abbreviate a part the same way everywhere. Extend the list to include naming convention based on
+a particular database flavor. Use the following suffixes:
 
 <div align = "center">
 
@@ -268,8 +270,8 @@ nothing. The flavor reference shows the guard of each object.
 
   * Every DDL statement is guarded, with the guard the flavor reference gives for each object.
   * A seed is an upsert that changes only the rows whose values differ.
-  * A change to an existing table is a dated migration (`migrations/<YYYY-MM-DD>.sql`), guarded the same way, chained
-    from the schema `initialize.sql` after the tables and before the seeds, and runnable on its own.
+  * A change to an existing table is a dated migration (`migrations/<YYYY-MM-DD>-<slug>.sql`), guarded the same way,
+    chained from the schema `initialize.sql` after the tables and before the seeds, and runnable on its own.
 
 ## Line Length
 

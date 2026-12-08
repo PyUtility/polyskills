@@ -10,7 +10,7 @@ Write the record only when everything is finalized (see **Decision Loop** in [SK
 it comes from the decision loop: the repository, the research and its sources, or the user. Copy
 [resources/XXXXX-imperative-title.md.template](../resources/XXXXX-imperative-title.md.template) to
 `<directory>/<number>-<slug>.md`, fill it as described below, and update the index (see **The Index** in
-[SKILL.md](../SKILL.md)). A decision that adds to an existing record goes into that record instead (see **Writing an
+[naming](naming.md)). A decision that adds to an existing record goes into that record instead (see **Writing an
 Additional Change**).
 
 ## Frontmatter
@@ -34,7 +34,7 @@ alias, a tag, a boolean, or nothing. A value that contains ` #` is cut at the `#
 the parse, so write no Markdown links there, and give an issue as its full URL rather than as `#12`.
 
 ```yaml
-Document Tag(s): "*nix, auth, login"
+Document Tag(s): "2fa, auth, login"
 Related Link(s):
   - ADR-00004
   - "@scope/package"
@@ -129,6 +129,7 @@ layout and is never reformatted unasked.
     on acceptance.
   - [ ] A superseded or deprecated record has its remark as the first line of its body.
   - [ ] The index has the new row, and its flag and tags match the record.
-  - [ ] The Markdown format holds: lines within 120 characters, `  * ` lists, no em or en dash, and both div wrappers.
+  - [ ] When the project uses a Markdown format skill, the record follows its rules; otherwise it keeps the layout of
+    the template.
 
 </div>

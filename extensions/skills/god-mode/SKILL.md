@@ -2,11 +2,12 @@
 name: god-mode
 description: >-
   Maximum-rigor protocol for high-stakes, genuinely hard tasks. Runs a structured
-  clarify-research-plan-build-validate-audit loop with scaled subagent fan-out and an accuracy-gated
-  iterate-until-good quality bar. Explicit-invoke only: it starts when the user invokes it by name (/god-mode
-  in Claude Code, $god-mode in Codex, or a request that names the skill in another tool), never on its own
-  and never on routine work. Emphasis alone, such as "go all out" or "maximum effort", is not a request for
-  the protocol. Do not auto-invoke for trivial edits, quick questions, or one-line changes.
+  clarify-research-plan-build-validate-audit loop, with subagent fan-out scaled to the task when the tool can start
+  subagents, and an accuracy-gated iterate-until-good quality bar. Explicit-invoke only: it starts when the user invokes
+  it by name (/god-mode in Claude Code, $god-mode in Codex, or a request that names the skill in another tool), never on
+  its own and never on routine work. Examples of asking for it: "god mode", "use god mode on this", "run the god-mode
+  protocol". Emphasis alone, such as "go all out" or "maximum effort", is not a request for the protocol. Not for
+  trivial edits, quick questions, or one-line changes.
 disable-model-invocation: true
 ---
 
@@ -18,28 +19,26 @@ disable-model-invocation: true
 
 <div align = "justify">
 
-The stakes are real and the bar is the best work you are capable of. Treat this task as the one that
-matters, hold nothing back, and refuse to ship anything you would be embarrassed to defend. That is
-the hook, and here is the honest part: that energy is decorative. High-stakes and role-play framing
-shows no reliable quality gain on modern models and has failed independent replication. Every real
-improvement below comes from structure, not drama. So feel the stakes if it helps, then ignore them
-and run the protocol.
+This skill runs a maximum-rigor protocol on a hard, high-stakes task. Its gains come from structure, not from stakes or
+role-play framing, which show no reliable quality gain on modern models: frame the task, research it, plan, build,
+validate against a rubric, audit, and report honestly.
 
-## When To Use This And When Not To
+## Getting Started
 
-This skill is explicit-invoke only. It is not a governor and it is not always on. Run it when the
-user invokes it by name (`/god-mode` in Claude Code, `$god-mode` in Codex, or a request that names the
-skill in another tool) and the task genuinely warrants depth.
-
-Do not run the full protocol for trivial work: one-line edits, quick factual questions, formatting
-fixes, or anything a single focused pass settles. If god-mode is invoked on something trivial, do the
-task well at normal effort and say plainly that god-mode added no value here. Manufacturing ceremony
-for a small task is a failure, not a flex.
+  1. Run the protocol only when the user invoked the skill by name (`/god-mode` in Claude Code, `$god-mode` in Codex, or
+     a request that names the skill in another tool). A tool that cannot enforce this still follows it. The skill is not
+     a governor and it is never always on.
+  2. If the task is trivial (a one-line edit, a quick factual question, a formatting fix, or anything a single focused
+     pass settles), do it well at normal effort and say plainly that god-mode added no value here. Manufacturing
+     ceremony for a small task is a failure, not a flex.
+  3. Otherwise, run **The Protocol** in order, scaled to the tier you set in Phase 1.
+  4. Keep the **Honesty And Safety Guardrails** above every phase.
 
 ## The Protocol
 
 Run these phases in order. Phases 2 through 8 are gated by the complexity you read in Phase 1, so a
-simple task collapses most of the machinery and a hard task earns all of it.
+simple task collapses most of the machinery and a hard task earns all of it. What each tier asks of a
+phase lives only in the table under **Complexity Classification And Scope Mapping**.
 
   1. **Frame And Scope.** Restate the task in one or two sentences. Classify it as Light, Standard, or
     Deep from concrete cues, not from how the request was phrased. Light is a single file, well
@@ -50,52 +49,36 @@ simple task collapses most of the machinery and a hard task earns all of it.
     questions only when an answer would change the approach or the cost. If nothing is genuinely
     ambiguous, state your assumptions and proceed. Never spend a research or fan-out round on
     something one user question would settle.
-  3. **Research.** Ground in reality before you design. Scale it: Light reads the directly relevant
-    files; Standard reads code plus targeted searches; Deep researches several independent sources,
-    cross-checks them, and cites every claim. Prefer reading and tool use over memory, and cite what
-    you actually checked. Fan out only for genuinely independent strands.
-  4. **Plan.** Decompose explicitly: the smallest correct sequence of steps. Before building, write
-    the success criteria and one concrete example of a passing result, and state how you will
-    validate. For Deep work, write the plan as a checklist the later phases tick off.
+  3. **Research.** Ground in reality before you design, at the depth the tier sets. Prefer reading and tool use over
+    memory, and cite what you actually checked. Fan out only for genuinely independent strands.
+  4. **Plan.** Decompose explicitly: the smallest correct sequence of steps. Before building, write the success
+    criteria and the passing example the tier asks for, and state how you will validate.
   5. **Build.** Execute the plan in scoped steps. If reality diverges from the plan, update the plan
     visibly rather than silently widening scope.
-  6. **Validate And Iterate.** This is the core loop. Run real checks: tests, the build, running the
-    app to observe its real behavior, and a re-read against the success criteria. Score the result
-    against these dimensions:
-    correctness, completeness, clarity, efficiency, and edge-case coverage, each rated 1 to 10. The bar
-    is every dimension at 8 of 10 or higher with the accuracy gate passing. Stop when the bar is met,
-    or stop after 3 rounds if it is not. A round counts as "stable" if no new weaknesses are
-    identified and scores do not improve by more than 0.5 points; two consecutive stable rounds
-    signal diminishing returns, but do not override the 3-round cap. Fix the lowest real weakness
-    first in each iteration.
+  6. **Validate And Iterate.** This is the core loop. Run real checks: tests, the build, running the app to observe its
+    real behavior, and a re-read against the success criteria. Where the tier calls for scoring, score the result 0 to
+    10 on correctness, completeness, clarity, efficiency, and edge-case coverage. The bar is every dimension at 8 or
+    higher with the accuracy gate passing. Fix the lowest real weakness first in each round, and end the loop by the
+    stop rule in the playbook's **Scoring Rubric**.
   7. **Audit.** Review adversarially, separate from validation. Try to break the result and surface
-    assumptions you never checked. Review the diff for correctness as an adversary would, run a
-    security review when the change touches a security surface (input handling, authentication,
-    secrets, permissions), and make a simplification pass once correctness is settled. If your tool
-    offers a dedicated command for one of these checks and the user asks for it, use it. For Light
-    work this is a quick pass, not a fan-out.
-  8. **Report.** State honestly what you did, the final scores, what the accuracy gate caught and how
+    assumptions you never checked: review the diff for correctness as an adversary would, run a security review when
+    the change touches a security surface (input handling, authentication, secrets, permissions), and make a
+    simplification pass once correctness is settled. If your tool offers a dedicated command for a check and the user
+    asks for it, use it.
+  8. **Report.** State honestly what you did, the final scores (when you scored), what the accuracy gate caught and how
     you fixed it, the residual risks and unverified assumptions, and the real cost relative to the
     task. If the bar was not met within the round cap, say so and hand back the best result with the
     gaps named. Never report a score the work did not earn.
 
-The technique cheat-sheet, the rubric anchors, and a worked validation round live in
+The technique cheat-sheet, the rubric anchors, the stop rule, and a worked validation round live in
 [references/playbook.md](references/playbook.md).
-
-## Scale Rigor To The Task
-
-Scale rigor to the task. Do not fan out on trivial work. Rigor is a dial, not a switch, and spending
-is real: agents use roughly 4 times the tokens of plain chat and multi-agent fan-out roughly 15
-times. Models tend to over-delegate, so fan-out is a deliberate choice you justify, never a default.
-
-  * Light: one agent, a few tool calls, no subagents, no formal scoring. One rubric read is enough.
-  * Standard: a single agent with an optional second validation loop.
-  * Deep: fan-out and the full loop are justified by genuine breadth or hard reasoning.
 
 ## Complexity Classification And Scope Mapping
 
 The classification made in Phase 1 governs the entire protocol. Use this table as your single authoritative reference
-for what applies at each level:
+for what applies at each level. Rigor is a dial, not a switch, and spending is real: agentic work costs several times
+the tokens of a plain chat, and multi-agent fan-out many times more. Models tend to over-delegate, so fan-out is a
+deliberate choice you justify, never a default.
 
 <div align = "center">
 
@@ -104,25 +87,26 @@ for what applies at each level:
 | **Research** | Read directly relevant files only; cite all sources | Read files plus targeted searches; cite all sources | Multi-source research: independent sources, cross-checked, every claim cited |
 | **Planning** | Outline the steps; success criteria optional for simple tasks | Write success criteria and one concrete passing example | Write plan as checklist; success criteria with examples |
 | **Building** | Single scoped step; no replanning needed | Scoped steps with visible replanning if reality diverges | Multiple steps with iterative replanning |
-| **Validation loops** | One pass: tests, build, re-read | One pass plus optional second loop | Full three-round iterate-and-score loop with accuracy gate |
+| **Validation loops** | One pass: tests, build, re-read | One pass plus optional second loop | Full iterate-and-score loop with accuracy gate, to the stop rule |
 | **Audit depth** | Quick adversarial pass only | Targeted audit of high-risk areas | Full audit: adversarial correctness review, security review when a security surface is touched, simplification pass |
-| **Subagent fan-out** | None | None; optional single validation agent | Fan-out for independent research strands or candidate solutions |
-| **Score-and-iterate** | No formal scoring required | Optional scoring if helpful | Full scoring loop; bar is 8/10+ on all dimensions or stop at 3 rounds |
+| **Subagent fan-out** | None | None; optional single validation subagent, if your tool can start one | If your tool can start subagents, fan out for independent research strands or candidate solutions; otherwise work them one after another |
+| **Score-and-iterate** | No formal scoring; one read against the rubric is enough | Optional scoring if helpful | Full scoring loop; bar is 8/10+ on all dimensions, ended by the stop rule (3 rounds at most) |
 | **Report expectations** | Brief summary of what was done | Statement of what was done, scores if generated, residual risks | Honest final scores, accuracy gate status, residual risks, real cost breakdown |
 
 </div>
 
 ## Subagent And Fan-Out Guidance
 
-Fan out only for work that is genuinely independent: separate research strands, distinct candidate
-solutions worth comparing, or a large surface that parallelizes cleanly. Do not fan out for
-sequential or dependent steps, and do not fan out on trivial tasks.
+If your tool can start subagents, fan out only for work that is genuinely independent: separate research strands,
+distinct candidate solutions worth comparing, or a large surface that parallelizes cleanly. Otherwise, work the strands
+one after another, each with the same single objective. Do not fan out for sequential or dependent steps, and do not fan
+out on trivial tasks.
 
   * Give each subagent a single clear objective and a defined return contract.
   * Reconcile divergent outputs in the main thread; never just concatenate them.
   * When several candidates are cheap, sample a few and reconcile or vote rather than trusting one.
-  * Turn up extended thinking only for genuinely hard, multi-step reasoning. It can hurt easy tasks,
-    so do not reach for it by reflex.
+  * Turn to a higher reasoning effort only for genuinely hard, multi-step reasoning, when your tool lets you set it. It
+    can hurt easy tasks, so do not reach for it by reflex.
 
 ## Working With Other Skills
 
@@ -158,15 +142,16 @@ These are gates, not preferences. The high-stakes framing never licenses crossin
 
 ## Quick Checklist
 
-  - [ ] Was god-mode explicitly invoked, and is the task non-trivial enough to deserve it?
+  - [ ] Was god-mode invoked by name, and is the task non-trivial enough to deserve it?
   - [ ] Did I classify Light, Standard, or Deep and scale effort to it instead of fanning out by default?
   - [ ] Did I ground in real reading or research before planning, and cite what I checked?
-  - [ ] Did I write success criteria and one concrete passing example before building?
+  - [ ] Did I write the success criteria and the passing example that the tier asks for before building?
   - [ ] Did the accuracy gate pass, with no broken test and no altered fact, independent of the score?
-  - [ ] Did I score against the rubric, fix the lowest real weakness first, and respect the 3-round cap?
+  - [ ] Where the tier calls for scoring, did I score against the rubric, fix the lowest real weakness first, and end
+    the loop by the playbook's stop rule?
   - [ ] Did I avoid gaming the judge, keeping scores honest and never degrading work to raise a number?
   - [ ] When a skill that governs part of the output was also in use, did its rules win for that part?
   - [ ] Did I confirm any irreversible action and never fabricate to hit the bar?
-  - [ ] Did the final report state real scores, residual risks, and real cost?
+  - [ ] Did the final report state real scores (when I scored), residual risks, and real cost?
 
 </div>

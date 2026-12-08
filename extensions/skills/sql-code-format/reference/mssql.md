@@ -8,8 +8,8 @@
 
 Inherit the original skill and the general rules, and extend them with the rules below for Microsoft SQL Server (T-SQL)
 and Azure SQL. The rules target SQL Server 2016 SP1 and later, which adds `CREATE OR ALTER`, and call out the features
-that need a newer release. Every file keeps the block comment header, the 4-space indentation, and the leading-comma
-style of `SKILL.md`.
+that need a newer release. Every file keeps the block comment header of `SKILL.md`, and the 4-space indentation and the
+leading-comma style of `general.md`.
 
 ## Getting Started
 
@@ -58,7 +58,8 @@ The following prefixes and suffixes are added for an MS-SQL database:
 
 Name every constraint, defaults included. An unnamed constraint gets a generated name (`DF__bill_tx__bill_ty__3A81B327`)
 that differs from one database to the next and breaks a later `DROP CONSTRAINT` script. Identifiers may be up to 128
-characters, but the 30-character limit of `SKILL.md` still applies. Quote a name with brackets only when it needs them.
+characters, but the house limit of 30 characters in `SKILL.md` still applies. Quote a name with brackets only when it
+needs them.
 
 ## Batches and Scripts
 
@@ -203,7 +204,7 @@ Pair it with an `UPDATE ... FROM` over the same `VALUES` list that changes only 
 
 ## Domains and Extensions
 
-SQL Server has neither, so the `domain/` and `extensions/` directories of `SKILL.md` are not used:
+SQL Server has neither, so the PostgreSQL `domain/` and `extensions/` directories are not used:
 
   * There is no `CREATE DOMAIN`. An alias type (`CREATE TYPE <schema>.<name> FROM <base-type> NOT NULL`) carries only
     `NULL` or `NOT NULL`, so write every check and default as a named constraint on the column. Never use the
