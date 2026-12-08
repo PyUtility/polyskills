@@ -7,10 +7,10 @@ description: >-
   technical detail into business language, and credits leadership, while every number, date, owner and
   capability stays true.
   Explicit-invoke only: it starts when the user invokes it by name (/flaunt-product in Claude Code,
-  $flaunt-product in Codex, or a request that names the skill in another tool), never on its own. Runs
-  alongside humanize-text, markdown-format or any format skill. Does a short web search for trending
-  executive vocabulary only when the user explicitly asks for research. Never applies to code, commit
-  messages, data files, or legal and safety text.
+  $flaunt-product in Codex, or a request that names the skill in another tool), never on its own. It
+  starts no other skill. Does a short web search for trending executive vocabulary only when the user
+  explicitly asks for research. Never applies to code, commit messages, data files, or legal and safety
+  text.
 disable-model-invocation: true
 ---
 
@@ -278,22 +278,12 @@ one line.
 
 ## Composition With Other Skills
 
-This skill stands alone and needs no other skill. When the user runs it alongside another, split the
-work this way.
-
-<div align = "center">
-
-| Skill | It Governs | This Skill Governs |
-| :---: | --- | --- |
-| humanize-text | Rhythm, punctuation, tics, sentence variety | Vocabulary, framing and flattery (its hype rule yields here) |
-| markdown-format | File structure, headings, lists, tables, wrapping | The wording inside the slots it leaves open |
-| Document skills | Layout, styles and file mechanics | The words in each text frame |
-| Code and commit skills | Everything | Nothing; never apply this skill to code, commits or data |
-
-</div>
-
-When two skills disagree about a sentence, the truth fence wins first, the format skill second, and
-this skill decides the wording.
+This skill stands alone: it needs no other skill and starts no other skill or agent. When a skill that
+governs part of this output, such as its file format or document layout, is also in use, that skill's
+rules win for that part, and this skill decides the wording inside the slots it leaves open. When a
+skill that only refines style is also in use, this skill's vocabulary, framing, and flattery stay. When
+two rules disagree about a sentence, the truth fence wins first, the format skill second, and this
+skill decides the wording.
 
 ## What Not To Do
 

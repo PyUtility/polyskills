@@ -156,11 +156,12 @@ a pull request.
 
 ## Working With Other Skills
 
-  * The skill never runs on its own; invoke it explicitly, alone or with a language skill, for example
-    `/sql-code-format /code-modification-rule` or `/python-code-format /code-modification-rule`.
-  * The language skill owns the header layout, its width, and the line limits; this skill only adds annotation lines
-    inside them.
-  * When a language skill defines its own annotation placement, follow both: the header lines of this skill and the
+  * The skill never runs on its own and starts no other skill or agent. Invoke it by name; in Claude Code,
+    `/code-modification-rule` must open the message, because a second command after it is passed on as text and never
+    runs. A language skill that applies to the changed file still runs alongside it.
+  * When a language skill is also in use, it owns the header layout, its width, and the line limits; this skill only
+    adds annotation lines inside them.
+  * When that language skill defines its own annotation placement, follow both: the header lines of this skill and the
     in-line comments of the language skill.
 
 ## Quick Checklist

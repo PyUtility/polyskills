@@ -54,27 +54,15 @@ These three rules are the spine of the skill. They are gates, not preferences.
      rewrite would change any of them, revert that part. When a sentence contains an immutable token
      (inline code, identifier, quoted string), rewrite only the words outside that token. Do not
      restructure the sentence in a way that would require moving or rephrasing the token itself.
-  2. **Deference to format skills.** When another skill governs the artifact, it is authoritative on
-     structure, required tokens, and formatting, and humanize only refines the free prose in the
-     slots it leaves open. See the precedence table below.
+  2. **Deference to format skills.** This skill starts no other skill or agent. When a skill that
+     governs part of this output, such as its file format, is also in use, it is authoritative on
+     structure, required tokens, and formatting for that part, and humanize only refines the free
+     prose in the slots it leaves open. If such a skill requires a token, keep it. When a skill that
+     sets vocabulary and framing on purpose is also in use, keep its word choices and touch only
+     rhythm, punctuation, and tics.
   3. **Meaning preservation.** Change how something is said, never what it asserts. Do not alter a
      claim's scope, quantifiers, modality (`may`, `must`, `should`), or confidence level. Add no new
      claims and drop no existing conditions. When unsure, keep the original wording.
-
-<div align = "center">
-
-| Artifact | Governing Skill | What Humanize May Touch |
-| :---: | :---: | --- |
-| Git commit subject or body | `git-commiter` | Only the prose inside a body paragraph. Never the emoji prefix, the section layout, or the trailer. |
-| Any `*.md` file | `markdown-format` | Only the sentence-level prose. The div wrappers, headings, list markers, and em-dash ban win. |
-| `*.py` file | `python-code-format` | Comment and docstring wording only. Code is immutable. |
-| `*.sql` file | `sql-code-format` | Comment wording only. Statements are immutable. |
-| Prose rewritten with `/flaunt-product` | `flaunt-product` | Rhythm, punctuation, and tics only. Its vocabulary, framing, and flattery win over the lexical and hype rules. |
-
-</div>
-
-Humanize is a subordinate prose refiner, not a structural authority. If a governing skill requires a
-token, keep it.
 
 ## Operating Modes
 
@@ -182,7 +170,7 @@ Register follows the audience and the medium. Do not impose one "humanized voice
 | :---: | --- | --- | --- |
 | Email and business comms | A person, a thread, an ask | One clear ask, a subject that states it, contractions | "I hope this finds you well", "just circling back", padded apologies |
 | Technical docs (README, PRD, notes) | Skimmed for facts | Exact terms, versions, numbers; neutral precise tone | Marketing voice, "comprehensive guide" framing, hype adjectives |
-| Code-adjacent (commits, PRs, comments) | Read by maintainers | Imperative mood, the reason for the change | Restating what the code does; defer structure to `git-commiter` |
+| Code-adjacent (commits, PRs, comments) | Read by maintainers | Imperative mood, the reason for the change | Restating what the code does |
 | General prose | A reader, not a spec | Rhythm, voice, a point of view | Filler, hedging, generic openers and closers |
 
 </div>

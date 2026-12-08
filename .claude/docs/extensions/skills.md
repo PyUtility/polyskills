@@ -39,8 +39,10 @@ Adding, renaming, or removing a skill updates, in the same change:
   * `python-code-format` and `sql-code-format` run their agent suites (`extensions/agents/python/`,
     `extensions/agents/sql/`) only when the user passes `--full-suite`, as each skill's `rules/full-suite.md`
     describes; see `extensions/agents.md`.
-  * `humanize-text` refines only the prose that `markdown-format`, `git-commiter`, and the code format skills leave
-    open.
+  * `humanize-text`, `flaunt-product`, `code-modification-rule`, and `markdown-format` start no other skill and name
+    no other skill's rules. Each states one generic rule instead: when a skill that governs part of the output is also
+    in use, its rules win for that part. In Claude Code only one command runs per message, so
+    `/sql-code-format /code-modification-rule` runs only the first.
   * `code-modification-rule` runs alongside a language skill, and the Better Comments hook keeps its comment tags in
     sync with VS Code; see `extensions/hooks.md`.
   * `make-adr` owns decision records, and `/vendor-agnostic` keeps exact copies of its two templates. Change them in

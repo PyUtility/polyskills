@@ -131,9 +131,10 @@ Center every column with `:---:`, except a descriptive or remarks column, which 
   * Always specify the language identifier on the opening fence. Use `text` for plain terminal output or unknown
     formats.
   * Common language identifiers used in this repo: `python`, `sql`, `shell`, `json`, `markdown`, `yaml`, `text`.
-  * When a format skill exists for the language in a code block (for example `python-code-format` for `python` blocks or
-    `sql-code-format` for `sql` blocks), the code inside the block must follow that skill's rules - spacing, naming,
-    docstrings, and its own line-length limit - exactly as in a source file.
+  * When a format skill for the language of a code block is also in use (for example `python-code-format` for `python`
+    blocks or `sql-code-format` for `sql` blocks), the code inside the block follows that skill's rules - spacing,
+    naming, docstrings, and its own line-length limit - exactly as in a source file. Otherwise, keep the code as
+    written.
   * Prefix interactive shell commands with `$` inside `shell` blocks.
 
 ### Emphasis and Inline Code
@@ -365,7 +366,7 @@ part. When creating or editing one of them:
   - [ ] Are badges used only in a `README.md` (or where a file already has them), with `style=plastic`, their brand
     color (or a distinct color without a brand), and a link?
   - [ ] Do all fenced code blocks have an explicit language specifier?
-  - [ ] Does the code in each block follow the format skill for its language (if one exists)?
+  - [ ] Does the code in each block follow the format skill for its language, when that skill is in use?
   - [ ] Are unordered list items using `  * ` (2 spaces + asterisk)?
   - [ ] Are checklists using `  - [ ] ` (2 spaces + hyphen)?
   - [ ] Is every table wrapped in its own `<div align = "center">` block inside the `justify` div?
