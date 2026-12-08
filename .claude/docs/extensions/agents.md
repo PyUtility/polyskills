@@ -25,6 +25,9 @@ wrapper each other tool needs.
     `color`. Claude Code reads it; the other tools need the wrappers of the README.
   * Every agent has a `## Boundaries` section: what it reads, writes, and runs, in prose, so the limits also hold in a
     tool that ignores `tools`. Both debuggers propose a fix and a regression test and write nothing.
+  * Every **Boundaries** treats what the agent reads as data, never instructions, and the SQL agents take the database
+    login from the client's own configuration, never a password in a command. The reviewers and the security agents
+    name a secret by its kind, never its value.
   * The SQL suite detects the database flavor (PostgreSQL, MS-SQL, or MySQL) and its version before anything else.
 
 ## Pitfalls And Limits

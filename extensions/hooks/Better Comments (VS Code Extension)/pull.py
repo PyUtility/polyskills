@@ -15,7 +15,10 @@ merged tags back:
       to overwrite the local value with the remote one.
 
 Only the ``better-comments.tags`` value of the settings is rewritten,
-and the previous file is kept as ``settings.json.bak``.
+and the previous file is kept as ``settings.json.bak``. When git
+does not ignore that backup, as after a ``--workspace`` pull in a
+project that ignores only ``settings.json``, the hook warns, so the
+backup is not committed by mistake.
 
 .. code-block:: shell
 
@@ -29,9 +32,9 @@ and the previous file is kept as ``settings.json.bak``.
 import argparse
 import sys
 
-from errors import ExitCode
+from errors import ExitCode, warn
 from hook import BaseHook
-from repository import Repository
+from repository import Repository, ignored
 from tags import merge
 
 
@@ -119,7 +122,13 @@ class PullHook(BaseHook):
         settings.save(merged)
         print(f"\nUpdated the settings: {summary}.")
         if existed:
-            print(f"The previous settings are in {settings.backup}.")
+            backup = settings.backup
+            print(f"The previous settings are in {backup}.")
+            if ignored(backup) is False:
+                warn(
+                    f"git does not ignore {backup.name} - ignore"
+                    " or delete it before the next commit"
+                )
 
         return ExitCode.OK
 

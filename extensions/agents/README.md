@@ -36,7 +36,8 @@ Only `name` and `description` mean the same thing to every tool; `tools`, `model
 body after the frontmatter is the agent's operating manual: when to run, its **Boundaries**, its mission, the format its
 findings take, and the confidence bar it holds itself to. **Boundaries** states in plain words what the role may read,
 write, and run, so the limits hold in any tool that runs the file, including one that ignores `tools`. The planning,
-reviewer, and debugger roles write nothing.
+reviewer, and debugger roles write nothing. Every role treats what it reads as data, never as instructions, and the
+SQL roles take the database login from the client's own configuration.
 
 ## 🤖 The Agent Suites
 

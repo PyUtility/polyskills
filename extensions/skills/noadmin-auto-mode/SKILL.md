@@ -179,9 +179,11 @@ every mode. Before leaving, the administrator can merge
 lines that would block a task (an allow rule cannot override a deny rule), and remove them again on return. The session
 never writes that file.
 
-The template is blunter than the rules: it denies every `rm` and `Remove-Item`, for example. It is not watertight
-either. A Claude Code deny rule stops the usual form of a command and not every spelling of it (`git -C . push` gets
-through), so the rules of this skill apply with or without it.
+The template is blunter than the rules: it denies every `rm` and `Remove-Item`, for example, and every `curl`, `wget`,
+and `Invoke-WebRequest`, which a local test may need. It is not watertight either. A Claude Code deny rule stops the
+usual form of a command and not every spelling of it (`git -C . push` gets through). A file rule stops the Read tool
+and the shell commands Claude Code recognizes, such as `cat`, but not a script that opens the file itself. The rules
+of this skill apply with or without it.
 
 Other tools have their own permission, approval, or sandbox settings: the administrator sets the equivalent limits there
 before leaving.

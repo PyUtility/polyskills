@@ -148,10 +148,10 @@ Defines single-column or composite indexes and unique constraints.
 
 ```dbml
 indexes {
-  column_name                         [name: 'idx_col']
+  column_name                         [name: 'ix_col']
   column_name                         [unique, name: 'uq_col']
   (col1, col2)                        [unique, name: 'uq_composite']
-  (col1, col2)                        [name: 'idx_composite']
+  (col1, col2)                        [name: 'ix_composite']
   (col1, col2)                        [pk, name: 'cpk_composite']
 }
 ```
@@ -231,27 +231,28 @@ The `project` block's `note` supports full markdown and typically includes:
 
 ---
 
-## 11. What Is NOT Supported on the Free Tier
+## 11. What This Skill Treats As Paid-Tier
 
 <div align = "center">
 
-| feature | tier |
+| feature | treated as |
 | :---: | :---: |
-| `enum` blocks | premium |
-| sticky notes / diagram colors | premium UI |
-| access control / sharing permissions | premium |
-| versioned schema history | premium |
-| multi-diagram projects | premium |
+| `enum` blocks | paid tier |
+| sticky notes / diagram colors | paid tier |
+| access control / sharing permissions | paid tier |
+| versioned schema history | paid tier |
+| multi-diagram projects | paid tier |
 
 </div>
 
-Do not generate any of the above constructs.
+Do not generate any of the above constructs unless the user passed `--paid-tier`. Then
+[`paid-tier.md`](../rules/paid-tier.md) covers enums, colors, and sticky notes, and the other rows stay out.
 
 ---
 
 ## 12. Constraint Comment Convention (house style)
 
-Every constraint name appearing in the SQL DDL must be echoed in `schema.dbml`
+Every constraint name appearing in the SQL DDL must be echoed in the `.dbml` file
 as a `//` comment on the same line as the column or index it governs:
 
 ```dbml

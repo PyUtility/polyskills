@@ -174,5 +174,6 @@ skill decides the wording.
   - [ ] Is the form of address gender-neutral unless the user supplied one?
   - [ ] Would a second run of this skill change nothing?
   - [ ] If Research mode ran, did the user see the vetted term list, or hear that no web search was available?
+  - [ ] If Research mode ran, did every query stay free of product names, clients, and figures?
 
 </div>

@@ -1,15 +1,18 @@
 <div align = "center">
 
-# DBML Paid-Tier Reference
+# Paid-Tier Features
 
 </div>
 
 <div align = "justify">
 
-Syntax for the DBML constructs that [dbdiagram.io](https://dbml.dbdiagram.io/home) renders only on a paid plan (see
-section 11 of [`general.md`](./general.md)): enums, colors and sticky notes. Use them only when the user asks for them.
-Everything in `general.md` and every house rule of `SKILL.md` still applies: lowercase syntax, 2-space indentation,
-constraint names in `//` comments, inline refs, and the table note template.
+Read this file only when `--paid-tier` is among the arguments of the skill (`/dbml-code-format --paid-tier` in Claude
+Code, `$dbml-code-format --paid-tier` in Codex). Without the flag the skill writes free-tier DBML only.
+
+It holds the syntax for the DBML constructs that this skill treats as paid-tier on
+[dbdiagram.io](https://dbml.dbdiagram.io/home) (see section 11 of [`general.md`](../reference/general.md)): enums,
+colors and sticky notes. Everything in `general.md` and every house rule of `SKILL.md` still applies: lowercase syntax,
+2-space indentation, constraint names in `//` comments, inline refs, and the table note template.
 
 The `@dbml/core` parser reads table group notes and colors only in its `dbmlv2` mode:
 `new Parser().parse(source, 'dbmlv2')`. Every example below parses there.
@@ -18,9 +21,8 @@ The `@dbml/core` parser reads table group notes and colors only in its `dbmlv2` 
 
 ## 1. When To Use
 
-  * The user asks for enums, colors, header colors or sticky notes, or for a styled diagram.
-  * The user asks for a tool that reads the file and honors these settings, such as a schema browser that colors its
-    containers.
+  * Only when the user passed `--paid-tier`. A request for enums, colors, or sticky notes without the flag does not
+    turn this file on.
   * Say in the `project` note that the file uses paid-tier features, so the next editor does not strip them as
     free-tier violations.
 
@@ -111,7 +113,7 @@ note core_routines [color: #fde68a] {
 ## 6. Relationship Line Color
 
 ```dbml
-ref fk_city_state_code: core.city_mw.(country_code, state_code) > core.state_mw.(country_code, state_code) [update: cascade, delete: restrict, color: #64748b]
+ref fk_city_state: core.city_mw.(country_code, state_code) > core.state_mw.(country_code, state_code) [update: cascade, delete: restrict, color: #64748b]
 ```
 
   * `color` is a setting of a file-level ref only: inline refs take no settings.

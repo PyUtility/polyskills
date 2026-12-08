@@ -91,6 +91,8 @@ class TestPull(HookTestCase):
         self.assertIn("// keep this comment", text)
         self.assertEqual(Settings(text, "test").tags, template_tags())
 
+        self.assertNotIn("git does not ignore", output)
+
         backup = self.settings.with_name("settings.json.bak")
         backup.unlink()
         before = self.settings.read_bytes()
@@ -121,6 +123,26 @@ class TestPull(HookTestCase):
         text = self.settings.read_text(encoding = "utf-8")
         self.assertIn('"edited": true', text)
         self.assertEqual(Settings(text, "test").tags, template_tags())
+
+
+    def test_backup_that_git_would_commit_warns(self) -> None:
+        project = self.temp / "project"
+        git("init", "--quiet", str(project))
+        self.settings = project / ".vscode" / "settings.json"
+        self.settings.parent.mkdir()
+        self.settings.write_text(LOCAL_SETTINGS, encoding = "utf-8")
+
+        code, output = self.pull()
+        self.assertEqual(code, ExitCode.OK, output)
+        self.assertIn("git does not ignore settings.json.bak", output)
+
+        ignore = project / ".gitignore"
+        ignore.write_text("*.bak\n", encoding = "utf-8")
+        self.settings.write_text(LOCAL_SETTINGS, encoding = "utf-8")
+
+        code, output = self.pull()
+        self.assertEqual(code, ExitCode.OK, output)
+        self.assertNotIn("git does not ignore", output)
 
 
     def test_conflict_is_rejected(self) -> None:
@@ -511,6 +533,14 @@ class TestHelpers(unittest.TestCase):
         self.assertEqual(
             redact("fatal: https://user:ghp_secret@github.com/o/r"),
             "fatal: https://github.com/o/r",
+        )
+        self.assertEqual(
+            redact("https://user:p@ss@github.com/o/r"),
+            "https://github.com/o/r",
+        )
+        self.assertEqual(
+            redact("https://github.com/o/r@v1 and a@b"),
+            "https://github.com/o/r@v1 and a@b",
         )
 
 

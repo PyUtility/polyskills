@@ -58,7 +58,7 @@ _NO_PROMPT = {
 _SCHEMES = {"file", "git", "http", "https", "ssh"}
 _SCHEME  = re.compile(r"^([A-Za-z][A-Za-z0-9+.-]*)://")
 _HELPER  = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*::")
-_USER    = re.compile(r"(?<=://)[^/@\s]+@")
+_USER    = re.compile(r"(?<=://)[^/\s]+@")
 
 _GITHUB = re.compile(
     r"^(?:https?://(?:[^/@]+@)?github\.com(?::443)?/"
@@ -456,10 +456,39 @@ def redact(text : str) -> str:
 
     :rtype:   str
     :returns: The text, with ``https://user:token@host`` printed as
-        ``https://host``.
+        ``https://host``. The removed part ends at the last ``@``
+        before the host, so a password with a raw ``@`` goes too.
     """
 
     return _USER.sub("", text)
+
+
+def ignored(path : pathlib.Path) -> Optional[bool]:
+    """
+    Whether git ignores ``path``, asked of the repository that holds
+    it, so a file the hooks leave behind is not committed unseen.
+
+    :type  path: pathlib.Path
+    :param path: The file to check.
+
+    :rtype:   Optional[bool]
+    :returns: ``True`` when git ignores the file, ``False`` when a
+        commit could pick it up, and ``None`` outside a repository
+        or when git cannot tell.
+    """
+
+    command = [
+        "git", *_CONFIG, "check-ignore", "--quiet", "--", path.name
+    ]
+    try:
+        result = subprocess.run(
+            command, cwd = path.parent, capture_output = True,
+            check = False,
+        )
+    except OSError:
+        return None
+
+    return {0 : True, 1 : False}.get(result.returncode)
 
 
 def github(remote : str) -> Optional[tuple[str, str]]:

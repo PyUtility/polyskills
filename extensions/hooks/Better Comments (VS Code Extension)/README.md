@@ -59,9 +59,10 @@ $ python pull.py --force
 ```
 
 Only the `better-comments.tags` value is rewritten - every other setting, the comments outside that value, the byte
-order mark, and the line endings of the file stay as they are, and the previous file is kept as `settings.json.bak`. A
-comment inside the old `better-comments.tags` value is dropped, as the value is written again. A second pull with no
-remote change writes nothing, and a read-only settings file is never changed.
+order mark, and the line endings of the file stay as they are, and the previous file is kept as `settings.json.bak`.
+When git does not ignore that backup, as after a `--workspace` pull, the hook warns, so the backup is not committed by
+mistake. A comment inside the old `better-comments.tags` value is dropped, as the value is written again. A second
+pull with no remote change writes nothing, and a read-only settings file is never changed.
 
 ## Push the Tags
 

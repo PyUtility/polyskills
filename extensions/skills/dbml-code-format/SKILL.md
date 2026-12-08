@@ -3,8 +3,9 @@ name: dbml-code-format
 description: >-
   Governs all DBML schema diagram creation, editing, reviews, and modification from scratch for *.dbml files. Always
   read the file in full before writing or modifying DBML. Use this skill when a user asks to "create/edit/update/review
-  a DBML file" or any database schema diagram in a project that references this skill. Applies to
-  dbdiagram.io-compatible DBML (free-tier only).
+  a DBML file" or any database schema diagram in a project that references this skill. Writes dbdiagram.io-compatible
+  DBML on the free tier. Only when the user passes --paid-tier does it also use enums, colors, and sticky notes.
+argument-hint: "[--paid-tier]"
 ---
 
 <div align = "center">
@@ -17,7 +18,7 @@ description: >-
 
 This skill governs the authoring of production-quality ER schema diagrams in DBML
 (Database Markup Language) as used with [dbdiagram.io](https://dbml.dbdiagram.io/home).
-The output must be free-tier compatible - no enterprise or premium-only features.
+The output stays free-tier compatible unless the user passes `--paid-tier` (see **Paid-Tier Features**).
 
 ## Getting Started
 
@@ -251,8 +252,9 @@ table <schema>.<table_name> {
 
 ### Publication Tables - Special Highlight
 
-If a table is exposed via a PostgreSQL `CREATE PUBLICATION` statement,
-the note **must** open with a blockquote callout naming the publication:
+If the database publishes a table for logical replication (for example with
+a PostgreSQL `CREATE PUBLICATION` statement), the note of that table **must**
+open with a blockquote callout naming the publication:
 
 ```dbml
   note: '''
@@ -268,8 +270,10 @@ the note **must** open with a blockquote callout naming the publication:
   '''
 ```
 
-The publication name must match the PostgreSQL publication in
-`database/publications/<publication-name>.sql`.
+The publication name must match the publication defined in the repository's
+SQL files. Find where the repository defines its publications (one project
+keeps them in `database/publications/<publication-name>.sql`); when you cannot
+find them, ask the user for the name.
 
 ## Table Groups
 
@@ -291,7 +295,9 @@ tablegroup reference_geography {
 }
 ```
 
-Typical groups for this project:
+Take the group names from the repository: reuse the `tablegroup` names of an
+existing `.dbml` file, or the domains its SQL files are organized by. When the
+repository shows no pattern, ask the user. For example, one project uses:
 
   * `published_<domain>` - tables exposed via logical replication.
   * `reference_<domain>` - master/lookup tables that feed the published ones.
@@ -347,11 +353,21 @@ Only use the following constructs - all are available on the free tier:
   * `//` single-line comments.
   * `'''` triple-quoted multi-line notes (table and project level).
 
-Never use the following:
+Never use the following without `--paid-tier`:
 
-  * `enum` blocks (premium on dbdiagram.io).
+  * `enum` blocks, which this skill treats as paid-tier.
   * `ref` blocks at the file level when inline refs suffice.
-  * Sticky notes or colors (premium UI features).
+  * Sticky notes or colors, which this skill treats as paid-tier.
+
+## Paid-Tier Features
+
+By default the skill writes free-tier DBML only. When the arguments the user gave include `--paid-tier`
+(`/dbml-code-format --paid-tier` in Claude Code, `$dbml-code-format --paid-tier` in Codex), read
+[rules/paid-tier.md](rules/paid-tier.md) in full and follow it. Every other rule of this skill still applies.
+
+Only the flag turns these features on. When the user asks for an enum, a color, or a sticky note without it, say that
+it needs `--paid-tier` instead of adding it. A file that already uses them keeps them as they are: never strip them as
+free-tier violations, and add or change them only with `--paid-tier`.
 
 ## Quick Checklist Before Generating DBML
 
@@ -360,7 +376,7 @@ Never use the following:
   - [ ] Are all keywords and settings in lowercase?
   - [ ] Do `note:` blocks use Title Case for headings and Sentence case for body text (not all-lowercase)?
   - [ ] Is every table prefixed with its schema (`schema.table_name`)?
-  - [ ] Does every column carry its constraint name as a `//` comment?
+  - [ ] Does every constrained column carry its constraint name as a `//` comment?
   - [ ] Do all foreign-key columns use inline `ref: >` with cascade behaviour in the comment?
   - [ ] Do the constraint names follow **Naming Convention** (`pk_`, `cpk_`, `fk_<src-table>_<ref-table>`, `uq_`,
     `ck_`), and match the SQL files when the project has them?
@@ -368,6 +384,6 @@ Never use the following:
   - [ ] Does every table have a `note: '''...'''` block?
   - [ ] Are publication tables highlighted with the blockquote callout in their note?
   - [ ] Are tables grouped by domain using `tablegroup` blocks?
-  - [ ] Are only free-tier DBML features used?
+  - [ ] Are only free-tier DBML features used, unless the user passed `--paid-tier`?
 
 </div>

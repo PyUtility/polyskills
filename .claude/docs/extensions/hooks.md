@@ -30,6 +30,10 @@ before changing either or adding a hook.
     `hooks`.
   * `pull.py` reads the settings once to fail before the clone, and again after it, so an edit saved meanwhile is
     kept. A new settings file gets the user's default mode, not the `0600` of a temporary file.
+  * `pull.py` warns when git does not ignore the `settings.json.bak` it leaves, as after a `--workspace` pull, so the
+    backup is not committed by mistake.
+  * Every URL a hook prints loses its user and password, up to the last `@` before the host, so a password with a
+    raw `@` is removed too.
   * `push.py` commits and pushes with the user's git configuration, so their global hooks and commit signing apply.
     `--no-verify` skips both for one run, under the rules of `rules/no-verify.md`. On 2026-12-08 the owner chose this
     opt-in flag over turning them off for every run, and asked for its rules in `rules/`.
