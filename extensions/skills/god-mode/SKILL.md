@@ -1,13 +1,13 @@
 ---
 name: god-mode
-description:
-  Explicitly-invoked maximum-rigor protocol for high-stakes, genuinely hard tasks. Runs a structured
+description: >-
+  Maximum-rigor protocol for high-stakes, genuinely hard tasks. Runs a structured
   clarify-research-plan-build-validate-audit loop with scaled subagent fan-out and an accuracy-gated
-  iterate-until-good quality bar. Invoke ONLY on explicit request, never on routine work. Trigger
-  phrases include the /god-mode command, "god mode", "go all out", "maximum effort", "give it all",
-  "do your absolute best", "pull out all the stops", "no shortcuts on this one". Emphasis alone is not
-  the trigger; an explicit request for the protocol is. Do not auto-invoke for trivial edits, quick
-  questions, or one-line changes.
+  iterate-until-good quality bar. Explicit-invoke only: it starts when the user invokes it by name (/god-mode
+  in Claude Code, $god-mode in Codex, or a request that names the skill in another tool), never on its own
+  and never on routine work. Emphasis alone, such as "go all out" or "maximum effort", is not a request for
+  the protocol. Do not auto-invoke for trivial edits, quick questions, or one-line changes.
+disable-model-invocation: true
 ---
 
 <div align = "center">
@@ -28,7 +28,8 @@ and run the protocol.
 ## When To Use This And When Not To
 
 This skill is explicit-invoke only. It is not a governor and it is not always on. Run it when the
-user asks for it by command or phrase and the task genuinely warrants depth.
+user invokes it by name (`/god-mode` in Claude Code, `$god-mode` in Codex, or a request that names the
+skill in another tool) and the task genuinely warrants depth.
 
 Do not run the full protocol for trivial work: one-line edits, quick factual questions, formatting
 fixes, or anything a single focused pass settles. If god-mode is invoked on something trivial, do the

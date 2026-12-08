@@ -4,10 +4,11 @@ description: >-
   Governs unattended work: the administrator is away and the session carries on in auto mode. It keeps a plan file with
   every decision, its reason, and the rejected alternatives, leaves unclear or critical decisions open, holds back
   commits, review and security agents, and irreversible or outward-facing actions, runs workflows one at a time, and
-  researches the web only on request. Explicit-invoke only: start it when the user types /noadmin-auto-mode or says that
-  they are leaving and the work should go on without them. Auto mode alone, silence, or a long task is not a trigger. It
-  ends only when the user writes "I'm back" or "I am back". Trigger phrases: the /noadmin-auto-mode command, "no admin
-  mode", "unattended mode", "I'm stepping away, carry on", "keep working while I'm away".
+  researches the web only on request. Explicit-invoke only: it starts when the user invokes it by name
+  (/noadmin-auto-mode in Claude Code, $noadmin-auto-mode in Codex, or a request that names the skill in another tool),
+  never on its own. Saying that they are leaving without naming the skill, auto mode alone, silence, or a long task is
+  not a trigger. It ends only when the user writes "I'm back" or "I am back".
+disable-model-invocation: true
 ---
 
 <div align = "center">
@@ -55,8 +56,10 @@ a resume, read this file, every rule file, and the plan again before going on.
 
 ## Starting the Mode
 
-The administrator starts it with the `/noadmin-auto-mode` command, or by saying that they are leaving and the work
-should go on without them. Auto mode alone, silence, and a long-running task start nothing. Before any change:
+The administrator starts it by invoking it by name: `/noadmin-auto-mode` in Claude Code, `$noadmin-auto-mode` in Codex,
+or, in a tool without either, a request that names the skill, such as "I'm stepping away, run noadmin-auto-mode".
+Saying that they are leaving without naming the skill, auto mode alone, silence, and a long-running task start nothing.
+Before any change:
 
   1. Record the baseline in the plan: the date and time from the system clock, the tasks in the administrator's own
      words, the branch and commit, and the output of `git status --short`. The files it lists hold the administrator's

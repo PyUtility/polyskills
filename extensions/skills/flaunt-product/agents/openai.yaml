@@ -1,0 +1,4 @@
+# Codex starts a skill on its own unless this file says otherwise, and
+# this one starts only when the user invokes it by name.
+policy:
+  allow_implicit_invocation: false

@@ -19,8 +19,10 @@
   * **Invocation.** The format skills (`python-code-format`, `sql-code-format`, `dbml-code-format`,
     `markdown-format`, `git-commiter`) and `humanize-text` apply whenever their kind of file or text is touched. The
     explicit-invoke skills (`code-modification-rule`, `flaunt-product`, `noadmin-auto-mode`, `god-mode`,
-    `extend-init`) start only when the user asks, and their descriptions say so. `make-adr` starts on any request for
-    a decision record.
+    `extend-init`) start only when the user invokes them by name, and their descriptions say so. The first four also
+    carry `disable-model-invocation: true` and an `agents/openai.yaml` with `allow_implicit_invocation: false`, as a
+    command does, so neither Claude Code nor Codex starts them on its own; `extend-init` works only in Claude Code and
+    has only the Claude Code key. `make-adr` starts on any request for a decision record.
   * **Templates.** Each skill names its own placeholder markers, so read the skill before filling one of its
     templates.
 

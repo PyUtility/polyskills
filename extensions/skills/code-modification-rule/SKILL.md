@@ -2,12 +2,12 @@
 name: code-modification-rule
 description: >-
   Adds dated modification annotations - `refactor`, `..versionadded::`, and `..versionchanged::` - to the header of a
-  changed file, in the comment syntax of any programming language. Explicit-invoke only: apply it only when the user
-  calls it (the /code-modification-rule command) or asks for it by name, never by default and never on its own
-  initiative. It extends, and runs alongside, a language skill such as python-code-format or sql-code-format. Trigger
-  phrases include the /code-modification-rule command, "add modification notes", "annotate the change", "add a
-  versionadded note", "add a versionchanged note", and "add a refactor note". Sets up or checks the Better Comments
-  extension only when the user explicitly asks for it.
+  changed file, in the comment syntax of any programming language. Explicit-invoke only: it starts when the user
+  invokes it by name (/code-modification-rule in Claude Code, $code-modification-rule in Codex, or a request that names
+  the skill in another tool), never by default and never on its own initiative. It extends, and runs alongside, a
+  language skill such as python-code-format or sql-code-format. Sets up or checks the Better Comments extension only
+  when the user explicitly asks for it.
+disable-model-invocation: true
 ---
 
 <div align = "center">
@@ -26,8 +26,9 @@ limits, and this skill only adds the annotation lines.
 
 ## Getting Started
 
-  1. Apply the skill only when it is explicitly invoked (`/code-modification-rule`, or the user asks for it by name).
-     Never add an annotation on your own, and never as the default of another skill.
+  1. Apply the skill only when it is explicitly invoked (`/code-modification-rule` in Claude Code,
+     `$code-modification-rule` in Codex, or a request that names the skill in another tool). Never add an annotation on
+     your own, and never as the default of another skill.
   2. Read the **entire** target file and its header. When a language skill is active, follow its header layout and line
      limits.
   3. Pick the annotation for each change (see **Annotations**) and write it as the last lines of the header, above its

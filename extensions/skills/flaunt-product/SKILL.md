@@ -6,12 +6,12 @@ description: >-
   leads with one headline number, lifts the vocabulary with current AI and industry terms, turns every
   technical detail into business language, and credits leadership, while every number, date, owner and
   capability stays true.
-  Explicit-invoke only. Trigger phrases include the /flaunt-product command, "flaunt this", "make this
-  sound impressive", "make it executive-ready", "make it boardroom-ready", "pitch this to leadership",
-  "dress it up", "add buzzwords", "flatter management", "write to the MD / CEO / director", and
-  "talking points for the leadership meeting". Runs alongside humanize-text, markdown-format or any
-  format skill. Does a short web search for trending executive vocabulary only when the user explicitly
-  asks for research. Never applies to code, commit messages, data files, or legal and safety text.
+  Explicit-invoke only: it starts when the user invokes it by name (/flaunt-product in Claude Code,
+  $flaunt-product in Codex, or a request that names the skill in another tool), never on its own. Runs
+  alongside humanize-text, markdown-format or any format skill. Does a short web search for trending
+  executive vocabulary only when the user explicitly asks for research. Never applies to code, commit
+  messages, data files, or legal and safety text.
+disable-model-invocation: true
 ---
 
 <div align = "center">
