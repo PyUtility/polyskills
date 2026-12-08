@@ -1,0 +1,63 @@
+<div align = "center">
+
+# Park And Replay: {name}
+
+</div>
+
+<div align = "justify">
+
+The working plan of `/park-and-replay`. It lives in the git directory, so it is never committed or stashed, and it
+records every answer as it is given, so a new session can resume the run from it.
+
+## Run
+
+<div align = "center">
+
+| Field | Value |
+| :---: | :---: |
+| Branch | `park-and-replay/{name}` |
+| Started From | `{starting branch}` at `{base commit}` |
+| Merge Target | `{target branch}` |
+| Stash | `{stash commit}` |
+| Flags | {flags, or none} |
+| Started | {yyyy-mm-dd} |
+
+</div>
+
+## Guard Rail
+
+<div align = "center">
+
+| Measure | Value | Recommended |
+| :---: | :---: | :---: |
+| Lines | {lines} | 500 or more |
+| Files | {files} | 10 or more |
+| Documentation | {share}% of the lines | Half or less |
+
+</div>
+
+{Every measure passed, or: the measure that fell short, and the user's answer.}
+
+## Groups
+
+<div align = "center">
+
+| ID | Title | Files | Lines | Status | Commit |
+| :---: | --- | :---: | :---: | :---: | :---: |
+| G1 | {title} | {files} | {lines} | pending | |
+
+</div>
+
+A status is `pending`, `approved`, `rejected`, or `folded into G{n}`. A group moved with **Later** stays `pending`, at
+the end of the table.
+
+## G1: {Title}
+
+  * **Change**: {what the group changes and why, in one or two sentences}
+  * **Paths**:
+      * `{path}`: {whole file, new file, deleted file, or the hunks it takes, such as lines 40 to 62}
+  * **Shares A File With**: {each later group that changes the same files, with the file, or none}
+  * **Decisions**:
+      * {yyyy-mm-dd}: {the answer, what changed, and the commit when there is one}
+
+</div>

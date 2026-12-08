@@ -25,6 +25,8 @@ checkout path. `CLAUDE.md` imports it, so it loads on every request: keep it sho
     `--full-suite`, `--clean-tasks`, or `--no-verify`) live in `rules/`, not in `references/`, which only extends the
     skill's own guidance. Asked on 2026-12-07 for the two code format skills, and on 2026-12-08 for the Better Comments
     hook.
+  * Whenever a change is brought back from a stash, name the other parked changes still to come in the same files.
+    Asked on 2026-12-08 for `/park-and-replay`.
 
 ## Environment
 
@@ -43,6 +45,8 @@ checkout path. `CLAUDE.md` imports it, so it loads on every request: keep it sho
         wrappers for the other tools.
   * 2026-12-08: the Better Comments `..versionrelease::` tag stays in both tag copies, and `push.py --no-verify` is an
     opt-in flag with its rules in `rules/no-verify.md`.
+  * 2026-12-08: `/park-and-replay` is a command. It merges into `master` (else `main`, or a branch the user names or
+    started from), `--show-commit` shows the message after the commit, and its plan lives in the git directory.
 
 ## Open Items
 

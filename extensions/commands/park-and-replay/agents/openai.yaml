@@ -1,0 +1,5 @@
+# Codex starts a skill on its own unless this file says otherwise, and
+# this one moves uncommitted work into a stash: run it only when the
+# user asks.
+policy:
+  allow_implicit_invocation: false

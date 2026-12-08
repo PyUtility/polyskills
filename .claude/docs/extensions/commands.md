@@ -6,8 +6,8 @@
 
 <div align = "justify">
 
-`extensions/commands/<name>/` holds commands: skills that only the user starts by name. The only one today is
-`/vendor-agnostic`. Read this before changing it or adding a command. The guide for users is
+`extensions/commands/<name>/` holds commands: skills that only the user starts by name. There are two,
+`/vendor-agnostic` and `/park-and-replay`. Read this before changing one or adding a command. The guide for users is
 `extensions/commands/README.md`.
 
 ## How A Command Is Built
@@ -49,6 +49,27 @@
     `--work-order`. Each runs only when the user gives its flag, never inside a migration or a refresh. Keeping a
     flag's rules in `rules/` is the shared convention; see `extensions.md`.
 
+## The Park-And-Replay Command
+
+`/park-and-replay` turns one large uncommitted change into reviewed commits. It parks the change in a stash on a
+`park-and-replay/<name>` branch, groups it, replays the groups one at a time for the user's answer, and merges the
+branch into the target after the user confirms.
+
+  * It names no other skill. A commit message follows the repository's own convention, so whatever governs commits
+    in the user's setup applies on its own.
+  * It refers to the stash by its commit, never `stash@{0}`, and keeps its plan in the git directory
+    (`git rev-parse --git-path`), never in the working tree. Both let a run resume in a new session.
+  * With every group it shows, it names the parked changes still to come in the same files. The owner asked for
+    this on 2026-12-08.
+  * The merge target is `master`, or `main` in a repository without `master`, unless the user names a branch or
+    picks the one the work started from.
+  * The guard rail numbers (500 lines, 10 files, documentation at most half) stand in the description, the body of
+    `SKILL.md`, and `resources/replay-plan.md.template`. Change the three together.
+  * `rules/` holds its two flags: `revalidate-on-done.md`, and `show-commit.md`, which shows the message after the
+    commit is made.
+  * `references/replay.md` holds the git commands of every step, tested on Git 2.56 on 2026-12-08.
+    `git stash show --include-untracked` needs Git 2.32 or later, and the reference names the fallback.
+
 ## Pitfalls And Limits
 
   * `check.sh` checks the repository it runs in (`git rev-parse --show-toplevel`). Test a change in a scratch git
@@ -62,5 +83,7 @@
     left by an earlier run. Keep that heading out of every other template.
   * `check.sh` skips a `{{ OPTIONAL` marker inside a code span, so a skill can document it, since 2026-12-07. A root
     file such as `AGENTS.md` counts it even there, as it counts every other placeholder.
+  * In this repository, where skills and agents are Markdown, the documentation share of the `/park-and-replay`
+    guard rail warns on most changes. The user can insist, and the command goes on.
 
 </div>

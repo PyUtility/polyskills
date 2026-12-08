@@ -1,7 +1,7 @@
 {
   "name": "llm-essentials",
   "version": "2.0.0",
-  "description": "Agent Skills that work in any coding assistant, the Python and SQL agent suites, and a command: code formatting (Python/SQL/DBML/Markdown), emoji-conventional git commits, decision records, prose rewriting, and a command that moves a repository to one vendor-agnostic AGENTS.md layout. Each extension works alone; a format skill runs its agent suite only with --full-suite.",
+  "description": "Agent Skills that work in any coding assistant, the Python and SQL agent suites, and two commands: code formatting (Python/SQL/DBML/Markdown), emoji-conventional git commits, decision records, prose rewriting, a command that moves a repository to one vendor-agnostic AGENTS.md layout, and one that replays a large uncommitted change as reviewed commits. Each extension works alone; a format skill runs its agent suite only with --full-suite.",
   "author": {
     "name": "Debmalya Pramanik",
     "email": "dpramanik.official@gmail.com",
