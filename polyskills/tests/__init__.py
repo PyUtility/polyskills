@@ -2,7 +2,7 @@
 
 """
 Test Suite for the Polyskills Package
-=====================================
+-------------------------------------
 
 A :mod:`unittest` based automated test-suite for the :mod:`polyskills`
 package. The default run is hermetic: the CLI, path-resolution, and the

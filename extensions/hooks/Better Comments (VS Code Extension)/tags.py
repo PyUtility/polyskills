@@ -1,8 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Compare and Merge Lists of Better Comments Tags
-
 A Better Comments tag is a JSON object identified by its ``tag``
 string, with the style properties ``color``, ``strikethrough``,
 ``underline``, ``backgroundColor``, ``bold``, and ``italic``. Two

@@ -1,9 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Custom Exception Hierarchy for Polyskills
------------------------------------------
-
 A small, explicit exception hierarchy rooted at :class:`PolyskillsError`
 so callers can distinguish the failure modes of the remote pipeline -
 input validation, remote transport, and archive extraction - from

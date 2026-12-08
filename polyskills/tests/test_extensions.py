@@ -1,9 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Static Checks of the Extension Library
---------------------------------------
-
 Validates the files under ``extensions/`` without a network and
 without a coding assistant. The checks guard what a loader or a user
 would otherwise find the hard way:

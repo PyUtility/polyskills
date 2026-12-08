@@ -1,8 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Base Class of the Better Comments Hooks
-
 ``pull.py`` and ``push.py`` share the options that select the VS Code
 settings and the remote, the report of the difference between the
 local and the remote tags, and the handling of errors and exit

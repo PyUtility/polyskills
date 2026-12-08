@@ -1,9 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Best-Effort Tracking Façade For The Polyskills Database
-=======================================================
-
 Provides the high-level, best-effort API the rest of the framework
 uses to record extension fetches into and read them back from the
 SQLite tracking database. The module is the only public entry point

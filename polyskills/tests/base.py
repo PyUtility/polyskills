@@ -1,9 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Shared Fixtures and Constants for the Polyskills Test Suite
------------------------------------------------------------
-
 Centralizes the live-repository coordinates, the expected payload,
 and the bring-up/tear-down lifecycle for every concrete test case so
 that individual modules stay focused on the contract they verify and

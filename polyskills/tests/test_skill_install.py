@@ -1,9 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Cross-Platform Skill Installation Tests
-----------------------------------------
-
 Validates that the :mod:`polyskills` framework can correctly resolve
 the per-platform user skill directory and extract a ``SKILL.md``-based
 skill from a remote repository into that directory structure.

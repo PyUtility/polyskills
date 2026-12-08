@@ -1,9 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-SQLAlchemy ORM Models For The Polyskills Tracking Database
-==========================================================
-
 Defines the strictly normalised relational schema that backs the
 ``~/.polyskills/records.db`` tracking database. The schema is modelled
 with the SQLAlchemy 2.0 typed declarative mapping (``Mapped`` /

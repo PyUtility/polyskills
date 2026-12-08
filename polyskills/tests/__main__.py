@@ -1,9 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Entry-point for ``python -m polyskills.tests``
-----------------------------------------------
-
 Discovers and runs every ``test_*.py`` module that lives under the
 :mod:`polyskills.tests` package and exits with a shell-friendly
 status code so the entry-point can be wired straight into a CI step

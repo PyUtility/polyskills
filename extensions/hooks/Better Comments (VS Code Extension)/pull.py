@@ -1,8 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Pull the Better Comments Tags of the Remote into the VS Code Settings
-
 Run the hook only when the tags are to be synced - it never runs
 automatically. It reads ``settings.json.template`` of the hook folder
 from the remote through git, compares its tags with the

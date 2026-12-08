@@ -1,8 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Clone the Remote Repository and Propose a Change as a Pull Request
-
 The hooks read the settings template through git, so the proxy,
 certificate, and credential setup of the local git client applies to
 them as it does to any other git command. :class:`Repository` clones

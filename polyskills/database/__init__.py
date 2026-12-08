@@ -2,7 +2,7 @@
 
 """
 Local Tracking Database For The Polyskills Framework
-====================================================
+----------------------------------------------------
 
 The :mod:`polyskills.database` sub-package owns the local SQLite
 tracking database that records every extension (a skill, an agent,

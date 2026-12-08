@@ -1,8 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Exit Codes, Errors, and Warnings of the Better Comments Hooks
-
 Every failure of a hook is raised as a :class:`HookError` subclass
 that carries the exit code of the failure, so :class:`hook.BaseHook`
 turns it into one message and one exit code. The codes are shared by

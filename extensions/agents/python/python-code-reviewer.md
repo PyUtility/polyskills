@@ -120,6 +120,12 @@ Findings below Low are dropped. The reviewer must aggressively prune to maximise
     against its rules: `name : type` spacing, reST docstrings (`:returns:`, double backticks), em dashes (banned), the
     70-character line limit (up to 88 only for long words and links), the multi-line signature layout, two blank lines
     between methods, and single-underscore private helpers (`_name`, never `__name__`).
+  * **Global variables** - only when the project follows `python-code-format`, against its **Avoid Global Variables**
+    rule. Report a module-level variable that the diff adds outside the `config/` sub-package unless the user confirmed
+    it, such as a lookup that only one function or property reads and that belongs inside it as a local variable. Also
+    report a lookup assigned in the class body of an `enum.Enum`, which Python turns into one more member, and a
+    property named `value` on an enum, which hides the value of every member. Module metadata that the skill asks for,
+    such as `__version__`, is not a finding.
   * **`mypy.ini` vs template** - only when the project follows `python-code-format`: compare the root `mypy.ini` with
     the skill's `resources/mypy.ini.template` and its **Mypy Configuration** rules. Report a missing file (unless
     `pyproject.toml`, `setup.cfg`, or `.mypy.ini` already configures mypy), a new `mypy.ini` that silently replaces such
@@ -166,6 +172,8 @@ The reviewer must self-suppress findings where it cannot cite evidence:
   - [ ] Did I cross-reference the project's lint and type-check configuration, and the `python-code-format` rules and
     `mypy.ini` template only when the project follows that skill?
   - [ ] When the project configures mypy, does every plugin and per-module section match a module the package imports?
+  - [ ] When the project follows `python-code-format`, did I report every global variable the diff adds outside
+    `config/` that the user did not confirm?
   - [ ] Does each finding cite a file path and a line number?
   - [ ] Did I name every secret by its kind, never by its value?
   - [ ] Did I prune every Low-confidence and taste-only finding?

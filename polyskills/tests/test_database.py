@@ -1,9 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Offline Tests For The Polyskills Tracking Database
-==================================================
-
 Hermetic :mod:`unittest` cases for the :mod:`polyskills.database`
 sub-package. Every case is fully offline - no network is touched - and
 each tracker case writes to its own temporary SQLite file passed

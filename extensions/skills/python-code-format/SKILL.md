@@ -81,8 +81,6 @@ The code documents will be generated using `sphinx` with `myst_parser` extension
 # -*- encoding: utf-8 -*-
 
 """
-<Short One-Line Summary of the Module - Use Title Case>
-
 <Multi-paragraph description: what the module does, why it exists,
 how it fits in the package architecture, and any important usage
 notes. Always use proper sentence casing.>
@@ -273,6 +271,69 @@ days = [day for day in ... if ...]
 days = {key : value for key, value in ... if ...}
 ```
 
+### Avoid Global Variables
+
+Never define a global variable: a name assigned at module level, such as `GLOBAL_VARIABLES = {...}` or a lookup table
+that a single function reads. A global is never the obvious or production grade choice. Any code can change it, it
+hides what a function depends on, and it lives as long as the process. Keep every value in the narrowest scope that
+uses it:
+
+  * A value that one function or method needs is a local variable of that function.
+  * A value that the caller decides is a parameter, with a default value when one applies.
+  * A value that an object keeps between calls is an attribute of the instance, set in `__init__`.
+
+For example, a lookup that only a property reads belongs inside that property. Never write it as below:
+
+```python
+from enum import Enum
+
+
+class Weekday(Enum):
+    MONDAY = 1
+    TUESDAY = 2
+
+
+    @property
+    def label(self) -> str:
+        return LABELS[self]
+
+
+LABELS : dict[Weekday, str] = {
+    Weekday.MONDAY : "Mon", Weekday.TUESDAY : "Tue"
+}
+```
+
+Write the lookup as a local variable of the property instead:
+
+```python
+from enum import Enum
+
+
+class Weekday(Enum):
+    MONDAY = 1
+    TUESDAY = 2
+
+
+    @property
+    def label(self) -> str:
+        labels : dict[Weekday, str] = {
+            Weekday.MONDAY : "Mon", Weekday.TUESDAY : "Tue"
+        }
+
+        return labels[self]
+```
+
+Inside an `enum.Enum`, do not move the lookup into the class body either, as Python turns that assignment into one more
+member, and do not name the property `value`, which hides the value of every member.
+
+Constants and configuration are the only exception, and they never sit at the top of the module that uses them: put
+them in the `config/` sub-package, such as `module/config/static.py` or `module/config/constant.py`. When the package
+has no `config/` yet, ask the user before creating it. Module metadata that this skill asks for, such as `__version__`
+in the top `__init__.py`, is not a global variable.
+
+**Guard rail.** When no other way remains than a module-level variable outside `config/`, ask the user for confirmation
+before writing it, and name the variable and the reason no narrower scope works. Never add one silently.
+
 ## Module Structure & Rules
 
 When working on a module, the following additional rules must be followed. A typical Python module directory structure
@@ -287,6 +348,10 @@ with important files is as follows:
 module/
     __init__.py
     api.py # public functions of the package
+    config/ # constants and configuration, never module globals
+        __init__.py
+        constant.py
+        static.py
     submodule/
         __init__.py
         ...
@@ -358,7 +423,7 @@ testing the environment in a `venv`.
 
 ### Module Level Initialization File
 
-The module level initialization file (`module/__init__.py`) must follow the below snippet:
+The module level top initialization file (`module/__init__.py`) must follow the below snippet:
 
 ```python
 # -*- encoding: utf-8 -*-
@@ -375,6 +440,22 @@ notes. Always use proper sentence casing.>
 __version__ = "v1.0.0"
 
 # init-time options registrations, use api.py for public functions
+
+```
+
+Other submodule level initialization files (`module/sub/__init__.py`) must follow the below snippet:
+
+```python
+# -*- encoding: utf-8 -*-
+
+"""
+<Short One-Line Summary of the Module - Use Title Case>
+-------------------------------------------------------
+
+<Multi-paragraph description: what the module does, why it exists,
+how it fits in the package architecture, and any important usage
+notes. Always use proper sentence casing.>
+"""
 
 ```
 
@@ -396,6 +477,8 @@ can be easily extended.
   - [ ] Is indentation consistently 4 spaces?
   - [ ] Are lines within the 70-character limit (up to a max. of 88 characters only for long words and links)?
   - [ ] Is PEP production style with DRY principle followed in writing code?
+  - [ ] Is every value in the narrowest scope that uses it, with no global variable (constants and configuration only in
+    `config/`, any other global only after the user confirmed it)?
   - [ ] Is `.flake8` in the project root and aligned with the template (missing ignore codes confirmed by the user)?
   - [ ] Does the changed code pass `flake8` with the project configuration?
   - [ ] Is `mypy.ini` in the project root (created from the template when missing), with a plugin or a per-module

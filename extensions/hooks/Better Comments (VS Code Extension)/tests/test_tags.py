@@ -1,7 +1,7 @@
 # -*- encoding: utf-8 -*-
 
 """
-Tests of the Comparison and the Merge of Tags (``tags.py``)
+Tests of the comparison and the merge of tags (``tags.py``).
 """
 
 import contextlib

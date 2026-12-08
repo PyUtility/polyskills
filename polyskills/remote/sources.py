@@ -1,9 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Control for Valid List of Supported Remote with REST API Services
------------------------------------------------------------------
-
 The application is designed to be source agnostic - meaning a remote
 source which supports ``git`` document hosting and has a REST API to
 fetch data using :mod:`requests` is supported.

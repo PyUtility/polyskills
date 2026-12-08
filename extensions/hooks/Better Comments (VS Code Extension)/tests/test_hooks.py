@@ -1,8 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-End-to-End Tests of ``pull.py`` and ``push.py``
-
 The hooks run in the process against a local bare repository (see
 :class:`tests.base.HookTestCase`), so the tests need git but never
 the network, the real VS Code settings, or a browser.

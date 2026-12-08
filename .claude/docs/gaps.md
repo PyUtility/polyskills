@@ -26,6 +26,9 @@ item waits for the owner. Remove an item once it is resolved.
       * Whether Claude Code resolves the plugin's scoped agent ids, such as `llm-essentials:python:<name>`, when a
         body names the bare agent. Check with `/agents` after installing the plugin.
       * The MySQL 8.4 behaviour of the corrected `mysql.md` DDL, and whether Cursor lists agents in subfolders.
+  * **The `tests/__init__.py` of the Better Comments hook (2026-12-08).** `python-code-format` underlines the title
+    of a top `__init__.py` with `=` and of a sub-package with `-`. The hook folder is not a package, so `tests/` is a
+    top package and keeps `=`, yet it has no `__version__`, which the top snippet asks for.
 
 ## Known Defects
 
@@ -37,5 +40,7 @@ item waits for the owner. Remove an item once it is resolved.
     test.
   * `SupportedTools` in `polyskills/apps/tools.py` lists only Claude Code and GitHub Copilot, and its docstring still
     promises a converter to prompts that does not exist. The CLI help no longer claims one.
+  * `polyskills/apps/__init__.py` and `polyskills/error/warnings.py` are empty, so they lack the docstring that
+    `python-code-format` asks of every file: a titled one for the sub-package, a plain one for the module.
 
 </div>

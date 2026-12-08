@@ -1,7 +1,7 @@
 # -*- encoding: utf-8 -*-
 
 """
-Tests of the VS Code Settings Reader and Writer (``vscode.py``)
+Tests of the VS Code settings reader and writer (``vscode.py``).
 """
 
 import codecs

@@ -1,9 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Filesystem Path Resolver For The Polyskills Tracking Database
-=============================================================
-
 Resolves the canonical on-disk location of the polyskills tracking
 database. By design the database lives at a single, predictable path
 under the user home directory so every installation of the framework -

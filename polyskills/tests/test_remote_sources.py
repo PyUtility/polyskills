@@ -1,9 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-End-to-End Tests for the GitHub Remote Source Manager
------------------------------------------------------
-
 Exercises :meth:`polyskills.remote.sources.GithubManager.get` for
 both ``mode='tags'`` and ``mode='extensions'`` against the live
 https://github.com/PyUtility/polyskills repository to assert the

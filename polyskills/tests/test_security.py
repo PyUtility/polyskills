@@ -1,9 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Hermetic Security Regression Tests for the Remote Pipeline
-----------------------------------------------------------
-
 Offline tests that exercise the security-critical behaviour of
 :mod:`polyskills.remote.sources` and :func:`polyskills.cli._resolveVerify`
 without touching the network. Every remote ``requests.get`` call is

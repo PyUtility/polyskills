@@ -1,9 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Engine And Schema Bootstrap For The Polyskills Tracking Database
-================================================================
-
 Owns the construction of the SQLAlchemy :class:`~sqlalchemy.engine.Engine`
 bound to the SQLite tracking database and the idempotent
 materialisation of the schema defined in

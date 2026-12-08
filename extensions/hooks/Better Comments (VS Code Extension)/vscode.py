@@ -1,8 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Read and Write the Better Comments Tags of a VS Code Settings File
-
 VS Code keeps its settings in a JSON with comments (JSONC) file, so
 the module never rewrites the whole file: it locates the value of the
 ``better-comments.tags`` key in the original text and splices only

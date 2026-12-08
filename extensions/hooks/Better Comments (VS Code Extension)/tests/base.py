@@ -1,8 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Shared Fixtures of the Hook Tests
-
 :class:`HookTestCase` runs every test in a temporary folder with its
 own home folder and git configuration, so a test never reads or
 writes the real VS Code settings or the git setup of the user. It

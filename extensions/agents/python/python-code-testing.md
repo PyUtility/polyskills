@@ -146,6 +146,10 @@ back to the main session - it does not modify production code to force a pass.
   * New tests follow the project's own test style. When the project follows the `python-code-format` skill, they also
     follow its rules (reST docstrings, `name : type` spacing, the 70-character line limit with up to 88 only for long
     words and links, and hyphen-minus instead of em dash).
+  * When the project follows `python-code-format`, new tests also follow its **Avoid Global Variables** rule, even in a
+    test module that already has globals: leave those as they are and add none. A value that one test needs is a local
+    variable of that test, and a value that several tests share is set in a fixture or in the setup of a base test
+    case. A module-level variable outside `config/` needs the user's confirmation first.
 
 ## Coordination With Other Agents
 
@@ -168,6 +172,8 @@ debugger.
   - [ ] Did I add a regression test for each debugger root cause that fails before the fix?
   - [ ] Did I report the suite result and the coverage delta?
   - [ ] Did I leave all production code untouched?
+  - [ ] When the project follows `python-code-format`, did my tests add no global variable that the user did not
+    confirm?
   - [ ] Did I avoid em dashes and keep code blocks within the `python-code-format` line limits (70 characters, up to 88
     only for long words and links)?
 

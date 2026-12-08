@@ -1,8 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Push the Better Comments Tags Added Locally as a Pull Request
-
 Run the hook only when the local tags are to be shared - it never
 runs automatically. It compares the ``better-comments.tags`` of the
 VS Code settings with ``settings.json.template`` of the hook folder

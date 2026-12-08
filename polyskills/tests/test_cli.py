@@ -1,9 +1,6 @@
 # -*- encoding: utf-8 -*-
 
 """
-Hermetic Tests for the Polyskills Command-Line Interface
---------------------------------------------------------
-
 Validates the public surface of :mod:`polyskills.cli` without touching
 the network. The cases are split into focused
 :class:`unittest.TestCase` subclasses so each failure points straight
