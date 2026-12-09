@@ -6,7 +6,7 @@ description: >-
   edit, update, review or modify any content of a '*.py' file, or any Python code in a project that references this
   skill. It runs alone and starts no agent. Only when the user passes --full-suite does it also run the Python agent
   suite in phase order.
-argument-hint: "[--full-suite]"
+argument-hint: "[--full-suite] [--single-file-mode [--code-linting ON|TEMPLATE|OFF]]"
 ---
 
 <div align = "center">
@@ -34,9 +34,12 @@ coding, and try to reuse already existing code (DRY principle of coding).
      as described in the **Mypy Configuration** section.
   5. Run this skill on its own. Start the Python agents only when the user asked for the full suite (see **Full Agent
      Suite**).
-  6. Apply every rule before generating output. Read the entire skill file.
+  6. When the user passed `--single-file-mode`, follow **Single File Mode**: it takes precedence over steps 3 and 4
+     and over the reading of resources.
+  7. Apply every rule before generating output. Read the entire skill file.
 
-Never skip reading the skill or its resources even for small changes.
+Never skip reading the skill or its resources even for small changes; only `--single-file-mode` limits the resources
+you read.
 
 ## Full Agent Suite
 
@@ -45,6 +48,15 @@ include `--full-suite` (`/python-code-format --full-suite` in Claude Code, `$pyt
 or the user asks for the full Python agent suite, read [rules/full-suite.md](rules/full-suite.md) in full and
 follow it. It routes the task to the Python agents of [PyUtility/polyskills](https://github.com/PyUtility/polyskills)
 and runs only the ones the task needs, in phase order, while the main session implements the change with this skill.
+
+## Single File Mode
+
+When the arguments the user gave include `--single-file-mode` (`/python-code-format --single-file-mode` in Claude
+Code, `$python-code-format --single-file-mode` in Codex), read [rules/single-file-mode.md](rules/single-file-mode.md)
+in full before anything else and follow it. The flag asks for an edit to one file other than an `__init__.py`: the
+skill edits only that file, writes no other file in the project, and gives a file without a header a default header of
+its own. Its `--code-linting ON|TEMPLATE|OFF` argument sets the linting, `OFF` by default, and only `TEMPLATE` reads a
+template. It takes precedence over the rest of this skill wherever the two differ.
 
 ## Naming Convention
 
@@ -90,6 +102,8 @@ notes. Always use proper sentence casing.>
 
 import ...
 ```
+
+With `--single-file-mode`, the header in [rules/single-file-mode.md](rules/single-file-mode.md) replaces this snippet.
 
 Rules for import statements:
 
@@ -479,12 +493,15 @@ can be easily extended.
   - [ ] Is PEP production style with DRY principle followed in writing code?
   - [ ] Is every value in the narrowest scope that uses it, with no global variable (constants and configuration only in
     `config/`, any other global only after the user confirmed it)?
-  - [ ] Is `.flake8` in the project root and aligned with the template (missing ignore codes confirmed by the user)?
+  - [ ] Is `.flake8` in the project root and aligned with the template (missing ignore codes confirmed by the user),
+    unless `--single-file-mode` was given?
   - [ ] Does the changed code pass `flake8` with the project configuration?
   - [ ] Is `mypy.ini` in the project root (created from the template when missing), with a plugin or a per-module
-    section only for a library the package imports?
+    section only for a library the package imports, unless `--single-file-mode` was given?
   - [ ] Was a requirements file created, updated, or tested in a `venv` only because the user asked for it?
   - [ ] Does every requirements file follow the templates (exact pins, `### Group ###` headers, `# !` / `# ?` notes)?
   - [ ] Did I start the Python agents only because the user asked for the full suite (`--full-suite`)?
+  - [ ] With `--single-file-mode`, did I edit only the target file and write no other file in the project, with
+    `.flake8` and `mypy.ini` left as they were?
 
 </div>

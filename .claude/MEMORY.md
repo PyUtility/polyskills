@@ -47,6 +47,10 @@ checkout path. `CLAUDE.md` imports it, so it loads on every request: keep it sho
     opt-in flag with its rules in `rules/no-verify.md`.
   * 2026-12-08: `/park-and-replay` is a command. It merges into `master` (else `main`, or a branch the user names or
     started from), `--show-commit` shows the message after the commit, and its plan lives in the git directory.
+  * 2026-12-09: `python-code-format --single-file-mode` edits only the named file (never an `__init__.py`), writes
+    nothing else, lints only as `--code-linting ON|TEMPLATE|OFF` says (`OFF` by default), validates in the scratchpad
+    under its guard rail (`max`, `ultracode`, or `--full-suite`), and keeps an existing header; its rules live in
+    `rules/single-file-mode.md`.
 
 ## Open Items
 

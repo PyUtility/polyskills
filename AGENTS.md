@@ -34,7 +34,7 @@ invoked" carries an `agents/openai.yaml` that turns off implicit invocation, so 
 | `make-adr` | Only when the user asks for an ADR - researches the decision with them, then records it in the repository's ADR directory (`docs/decisions/` by default). |
 | `markdown-format` | Creating, editing, or reviewing any `*.md` file (README, SKILL, AGENT, docs). |
 | `noadmin-auto-mode` | Only when invoked - unattended work until the user writes "I'm back". |
-| `python-code-format` | Creating, editing, or reviewing any `*.py` file or Python code; `$python-code-format --full-suite` also runs the Python agents. |
+| `python-code-format` | Creating, editing, or reviewing any `*.py` file or Python code; `$python-code-format --full-suite` also runs the Python agents, and `--single-file-mode` edits one file and writes nothing else. |
 | `sql-code-format` | Creating, editing, or reviewing any `*.sql` file for PostgreSQL, MS-SQL, or MySQL; `--full-suite` also runs the SQL agents. |
 
 </div>

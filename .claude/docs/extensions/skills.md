@@ -14,9 +14,9 @@
   * **Frontmatter.** `name` matches the folder name in kebab-case. `description` says when the skill applies and ends
     with its trigger phrases, within the 1,024 characters the Agent Skills standard allows. A Claude Code key such as
     `disable-model-invocation` or `argument-hint` appears only where a skill needs it, as in `extend-init`, the
-    `--full-suite` hint of the two code format skills, or the `--paid-tier` hint of `dbml-code-format`. Never put
-    `---` inside the frontmatter, not even in a value: a loader cut the `markdown-format` description at a `:---:` in
-    it.
+    `--full-suite` hint of the two code format skills (with `--single-file-mode` and its `--code-linting` in
+    `python-code-format`), or the `--paid-tier` hint of `dbml-code-format`. Never put `---` inside the frontmatter, not
+    even in a value: a loader cut the `markdown-format` description at a `:---:` in it.
   * **Body.** A Getting Started list, the rules, and a closing Quick Checklist, inside the `markdown-format` wrappers.
   * **Invocation.** The format skills (`python-code-format`, `sql-code-format`, `dbml-code-format`,
     `markdown-format`, `git-commiter`) apply whenever their kind of file or text is touched. `humanize-text` runs only
