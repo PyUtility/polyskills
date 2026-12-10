@@ -21,12 +21,12 @@
   * **Invocation.** The format skills (`python-code-format`, `sql-code-format`, `dbml-code-format`,
     `markdown-format`, `git-commiter`) apply whenever their kind of file or text is touched. `humanize-text` runs only
     when the user invokes it by name or asks to humanize, rewrite, or tighten a text, never over other output. The
-    explicit-invoke skills (`code-modification-rule`, `flaunt-product`, `noadmin-auto-mode`, `god-mode`,
-    `extend-init`) start only when the user invokes them by name, and their descriptions say so. The first four also
-    carry `disable-model-invocation: true` and an `agents/openai.yaml` with `allow_implicit_invocation: false`, as a
-    command does, so neither Claude Code nor Codex starts them on its own; `extend-init` works only in Claude Code and
-    has only the Claude Code key, and its `compatibility` field says so. `make-adr` starts on any request for a
-    decision record.
+    explicit-invoke skills (`code-modification-rule`, `flaunt-product`, `noadmin-auto-mode`, `sequential-agent-run`,
+    `god-mode`, `extend-init`) start only when the user invokes them by name, and their descriptions say so. The first
+    five also carry `disable-model-invocation: true` and an `agents/openai.yaml` with
+    `allow_implicit_invocation: false`, as a command does, so neither Claude Code nor Codex starts them on its own;
+    `extend-init` works only in Claude Code and has only the Claude Code key, and its `compatibility` field says so.
+    `make-adr` starts on any request for a decision record.
   * **Portability.** A skill runs in any tool that reads the Agent Skills format. A Claude Code mechanic is labeled
     "in Claude Code", such as `/name` next to `$name` for Codex. A tool feature a skill relies on, such as subagents,
     web search, or a question tool, is written as "when your tool has it; otherwise ...". A skill links its own files
@@ -82,5 +82,8 @@ each other's files:
     any change here.
   * `check.sh` of `/vendor-agnostic` warns about `disable-model-invocation` and `argument-hint` in a shared skill, as
     they belong in a Claude pointer there. The plugin ships these folders as they are, so the warning is expected.
+  * `noadmin-auto-mode` does not order runs. Since 2026-12-10, `sequential-agent-run` alone runs agents and workflows
+    one at a time, and neither skill names the other, so do not copy the ordering rules back. An unattended session
+    runs in order when the user invokes both.
 
 </div>

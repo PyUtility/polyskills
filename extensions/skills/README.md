@@ -13,6 +13,7 @@
 [![Markdown Format](https://img.shields.io/badge/Markdown-%20Format-000000?style=plastic&logo=markdown)](markdown-format/SKILL.md)
 [![Noadmin Auto Mode](https://img.shields.io/badge/Noadmin-%20Auto%20Mode-8D6E63?style=plastic)](noadmin-auto-mode/SKILL.md)
 [![Python Code Format](https://img.shields.io/badge/Python-%20Code%20Format-3776AB?style=plastic&logo=python)](python-code-format/SKILL.md)
+[![Sequential Agent Run](https://img.shields.io/badge/Sequential-%20Agent%20Run-607D8B?style=plastic)](sequential-agent-run/SKILL.md)
 [![SQL Code Format](https://img.shields.io/badge/SQL-%20Code%20Format-4169E1?style=plastic&logo=postgresql)](sql-code-format/SKILL.md)
 
 </div>
@@ -62,14 +63,18 @@ in [`.claude-plugin/marketplace.json`](https://github.com/PyUtility/polyskills/b
 
 ## Skills That Start Only When Invoked
 
-`code-modification-rule`, `flaunt-product`, `god-mode`, and `noadmin-auto-mode` start only when you invoke them by
-name. Two switches in each folder enforce it:
+`code-modification-rule`, `flaunt-product`, `god-mode`, `noadmin-auto-mode`, and `sequential-agent-run` start only
+when you invoke them by name. Two switches in each folder enforce it:
 
   * `disable-model-invocation: true` in the frontmatter of `SKILL.md`, read by Claude Code.
   * `agents/openai.yaml` with `allow_implicit_invocation: false`, read by Codex.
 
 A tool that reads neither switch may still start such a skill on its own. Tell it in your instruction file
 (`AGENTS.md`, `GEMINI.md`, or `.github/copilot-instructions.md`) to start these skills only when you name them.
+
+`noadmin-auto-mode` leaves the order of agents and workflows to you. To have an unattended session run them one at a
+time, invoke `sequential-agent-run` first and `noadmin-auto-mode` after it, in two messages, as Claude Code starts one
+skill per message.
 
 `humanize-text` and `make-adr` have no switch: they start when you ask for what they do, such as "humanize this" or
 "write an ADR", and never apply to other work on their own.

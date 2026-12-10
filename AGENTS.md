@@ -35,6 +35,7 @@ invoked" carries an `agents/openai.yaml` that turns off implicit invocation, so 
 | `markdown-format` | Creating, editing, or reviewing any `*.md` file (README, SKILL, AGENT, docs). |
 | `noadmin-auto-mode` | Only when invoked - unattended work until the user writes "I'm back". |
 | `python-code-format` | Creating, editing, or reviewing any `*.py` file or Python code; `$python-code-format --full-suite` also runs the Python agents, and `--single-file-mode` edits one file and writes nothing else. |
+| `sequential-agent-run` | Only when invoked - queues subagents and workflows and runs them one at a time, with a tracker in the temp folder to resume from. |
 | `sql-code-format` | Creating, editing, or reviewing any `*.sql` file for PostgreSQL, MS-SQL, or MySQL; `--full-suite` also runs the SQL agents. |
 
 </div>

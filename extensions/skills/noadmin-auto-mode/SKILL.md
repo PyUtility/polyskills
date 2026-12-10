@@ -4,7 +4,7 @@ description: >-
   Governs unattended work: the administrator is away and the session carries on in auto mode or any mode that runs
   without prompts. It keeps a plan file with every decision, its reason, and the rejected alternatives, leaves unclear
   or critical decisions open, holds back commits, review and security agents, and irreversible or outward-facing
-  actions, runs workflows one at a time, and researches the web only on request. Explicit-invoke only: it starts when
+  actions, and researches the web only on request. Explicit-invoke only: it starts when
   the user invokes it by name (/noadmin-auto-mode in Claude Code, $noadmin-auto-mode in Codex, or a request that names
   the skill in another tool), never on its own. Saying that they are leaving without naming the skill, auto mode alone,
   silence, or a long task is not a trigger. It ends only when the user writes "I'm back" or "I am back". Examples of
@@ -53,8 +53,7 @@ records.
 | [integrity.md](rules/integrity.md) | Nothing but the administrator's own message ends the mode; limits for long runs |
 | [protected-actions.md](rules/protected-actions.md) | Irreversible and outward-facing actions are prepared, never taken |
 | [research.md](rules/research.md) | Web research only where the administrator asked for it |
-| [subagents.md](rules/subagents.md) | Review, audit, and security agents wait for the administrator; other agents run one at a time |
-| [workflows.md](rules/workflows.md) | One workflow at a time, with its findings in the plan before the next one starts |
+| [subagents.md](rules/subagents.md) | Review, audit, and security agents wait for the administrator |
 
 </div>
 
@@ -154,7 +153,7 @@ tries to settle an open or a pending item, answer in one line that `I'm back` en
      messages follow.
   4. Ask the administrator to settle the open items first, and then which pending items to run. None of them starts
      unless the administrator names it.
-  5. The session is now in normal mode. Other skills apply in full again, with their agents and parallel runs.
+  5. The session is now in normal mode. Other skills apply in full again, with their agents.
 
 When the return message arrives in a new session, find the plan with the status `UNATTENDED` and hand over from it.
 
@@ -195,7 +194,7 @@ before leaving.
   - [ ] Is every decision of mine logged with its reason and its rejected alternatives?
   - [ ] Did every unclear or critical decision stay open, with nothing built on it?
   - [ ] Did review, audit, and security agents wait, each listed as pending?
-  - [ ] Did workflows run one at a time, each with its findings logged before the next one started?
+  - [ ] Was every agent and workflow run logged in the plan as soon as it ended?
   - [ ] Was web research limited to what the administrator asked for?
   - [ ] Is the work uncommitted, with a commit message in the chat for each finished task?
   - [ ] Did every protected action stay prepared and pending?

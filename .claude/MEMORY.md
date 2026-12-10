@@ -51,6 +51,12 @@ checkout path. `CLAUDE.md` imports it, so it loads on every request: keep it sho
     nothing else, lints only as `--code-linting ON|TEMPLATE|OFF` says (`OFF` by default), validates in the scratchpad
     under its guard rail (`max`, `ultracode`, or `--full-suite`), and keeps an existing header; its rules live in
     `rules/single-file-mode.md`.
+  * 2026-12-10: `sequential-agent-run` is an explicit-invoke skill. It queues a task's runs by kind and priority, runs
+    them one at a time, and records each in a tracker under the system temp folder. The user changes the work only in
+    the chat, and the tracker is read again only after a context compaction or to resume after a pause or in a new
+    session. A finished batch never ends the skill; a later task with several runs asks sequence or parallel. The
+    ordering rules moved there: `noadmin-auto-mode` dropped `rules/workflows.md` and keeps only its plan log of each
+    run.
 
 ## Open Items
 

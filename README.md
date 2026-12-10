@@ -18,7 +18,7 @@
 ![GIT Commits](https://img.shields.io/badge/-GIT%20Commits-F03C2E?logo=git&logoColor=white)
 
 [![HOOKS](https://img.shields.io/badge/🗜%20HOOKS-2-purple?style=plastic)](./extensions/hooks)
-[![SKILLS](https://img.shields.io/badge/💡%20SKILLS-12-orange?style=plastic)](./extensions/skills)
+[![SKILLS](https://img.shields.io/badge/💡%20SKILLS-13-orange?style=plastic)](./extensions/skills)
 [![AGENTS](https://img.shields.io/badge/🤖%20AGENTS-12-red?style=plastic)](./extensions/agents)
 [![COMMANDS](https://img.shields.io/badge/💻%20COMMANDS-2-blue?style=plastic)](./extensions/commands)
 

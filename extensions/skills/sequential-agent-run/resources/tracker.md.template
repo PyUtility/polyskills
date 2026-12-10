@@ -1,0 +1,57 @@
+<div align = "center">
+
+# Sequential Run: {Task Title}
+
+</div>
+
+<div align = "justify">
+
+## Batch
+
+<div align = "center">
+
+| Field | Value |
+| :---: | --- |
+| Status | `open`; `on hold` while the user pauses the work; `complete` with the time when the last job has ended |
+| Task | "{the task in the user's words}" |
+| Repository | {absolute path of the repository or working folder}, `{branch}` at `{commit}`, or not a git repository |
+| Started | {YYYY-MM-DD HH:MM and time zone, from the system clock} |
+| Read Again | After a context compaction, or to resume: `SKILL.md` of `sequential-agent-run` first, then this file in full; go on from the first unfinished job |
+
+</div>
+
+## Topics by Kind
+
+  * Subagent: {the topics, each with its job ID}, or None.
+  * Agent suite phase: {the topics, each with its job ID}, or None.
+  * Scripted multi-step run: {the topics, each with its job ID}, or None.
+  * Skill protocol: {the topics, each with its job ID}, or None.
+  * Background job: {the topics, each with its job ID}, or None.
+
+## Queue
+
+<div align = "center">
+
+| ID | Kind | Topic | Needs | Why Here | Status |
+| :---: | :---: | --- | :---: | --- | :---: |
+| `J-1` | {kind} | {the question the run answers} | {job IDs, or None} | {requirement, process flow, criticality, or the user's order} | {pending, running, done, failed, blocked, or dropped} |
+
+</div>
+
+## Queue Changes
+
+  * {YYYY-MM-DD HH:MM}: {the job added, dropped, or moved}, because {the finding, or the user's message in the chat}.
+
+## Findings
+
+### J-1: {The Agent or Workflow}
+
+  * Status: {done, failed, blocked, or dropped}
+  * Time: {start} to {end}
+  * Summary: {two or three lines: what it found, and what that means for the task}
+  * Purpose: {the topic it covers and the question it answers}
+  * Input: {the files, the diff, or the prompt it received}
+  * Findings: {each finding with its evidence: file and line, command output, or link}
+  * Next: {the job that starts next, and what the findings changed in the queue}
+
+</div>
