@@ -19,8 +19,8 @@ lists. This page ships with no extension.
 | Path | Used By | How It Is Found |
 | :---: | :---: | --- |
 | Decisions directory | `make-adr`, `/vendor-agnostic` (with `check.sh`), `extend-init` | The **Decisions Directory** sentence below |
-| `docs/tasks/{tasks,gaps,risks,deferred,README}.md` | `/vendor-agnostic` | Fixed by its target layout |
-| `docs/tasks/tasks.md` | Tasks Checker | Its default; `$TASKS_CHECKER_FILE` overrides it |
+| `docs/tasks/{pending,gaps,risks,deferred,README}.md` | `/vendor-agnostic` | Fixed by its target layout |
+| `docs/tasks/pending.md` | Tasks Checker | Its default; `$TASKS_CHECKER_FILE` overrides it |
 | `<docs>/gaps.md` | `extend-init` | Its own docs root (`docs=`), a layout that rivals `/vendor-agnostic` |
 | Router file | `make-adr`, `/vendor-agnostic`, `extend-init` | The **Recording A Setting** sentence below; `extend-init` routes from `CLAUDE.md` by design |
 | Coding assistant folders | `python-code-format` (`.flake8`, `mypy.ini`), `noadmin-auto-mode` (deny rules) | The **Coding Assistant Folders** list below |

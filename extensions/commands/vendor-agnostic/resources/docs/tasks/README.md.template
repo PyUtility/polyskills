@@ -8,7 +8,7 @@
 
 The open work of the project, kept in checklists. Read only the page the task needs:
 
-  * Read the pending tasks in [tasks.md](tasks.md), each with the conditions that prove it done.
+  * Read the pending tasks in [pending.md](pending.md), each with the conditions that prove it done.
   * Analyze the current risks in [risks.md](risks.md): what could break, leak, or go wrong, and what limits it today.
   * Check the pending gaps in [gaps.md](gaps.md): what is missing, out of date, or waiting for the owner's decision.
   * See the deferred work in [deferred.md](deferred.md): who deferred an item, why, and what waits for it.

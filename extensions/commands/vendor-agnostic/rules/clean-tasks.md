@@ -6,7 +6,7 @@
 
 <div align = "justify">
 
-`/vendor-agnostic --clean-tasks` tidies the checklists under `docs/tasks/`: `tasks.md`, `gaps.md`, `risks.md`, and
+`/vendor-agnostic --clean-tasks` tidies the checklists under `docs/tasks/`: `pending.md`, `gaps.md`, `risks.md`, and
 `deferred.md`. It runs only when the user gives the flag, never as part of a migration or a refresh. It changes no file
 outside `docs/tasks/`, except the routing row of `AGENTS.md` when no checklist is left.
 
@@ -20,8 +20,8 @@ outside `docs/tasks/`, except the routing row of `AGENTS.md` when no checklist i
 
 ## Step 1: Delete Old Closed Items
 
-A closed item is ticked and carries its closing date: `(done YYYY-MM-DD)` in `tasks.md`, `(resolved YYYY-MM-DD)` in
-`gaps.md` and `risks.md`, and `(resumed YYYY-MM-DD)` in `deferred.md`.
+A closed item is ticked and carries its closing date: `(done YYYY-MM-DD)` in `pending.md`, `(resolved YYYY-MM-DD)`
+in `gaps.md` and `risks.md`, and `(resumed YYYY-MM-DD)` in `deferred.md`.
 
   * Delete a closed item whose closing date is more than one month before today. On 2026-12-07, for example, the
     cleanup deletes what was closed before 2026-11-07.

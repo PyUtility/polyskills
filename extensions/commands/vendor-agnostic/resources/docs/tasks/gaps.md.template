@@ -9,7 +9,7 @@
 What the repository promises but does not contain, what is out of date, the questions that wait for the owner, and the
 comments and docstrings that the code contradicts, which stay unchanged until the owner decides. It is one checklist,
 grouped under the date each gap was found, newest date first. Nothing here was invented to close a gap. A risk is in
-[risks.md](risks.md), and work that is ready to start is a task in [tasks.md](tasks.md).
+[risks.md](risks.md), and work that is ready to start is a task in [pending.md](pending.md).
 
 Each gap opens with its criticality, and within a date the gaps run `[RED]` → `[YELLOW]` → `[GREEN]`:
 

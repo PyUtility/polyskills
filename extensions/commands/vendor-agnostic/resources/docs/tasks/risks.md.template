@@ -9,7 +9,7 @@
 What could break, leak, or go wrong in the repository as it stands, with what limits each risk today and what would
 close it. It is one checklist, grouped under the date each risk was found, newest date first. A risk names where a
 secret is, never its value. A gap that waits for the owner's decision is in [gaps.md](gaps.md), and the work that
-closes a risk is a task in [tasks.md](tasks.md).
+closes a risk is a task in [pending.md](pending.md).
 
 Each risk opens with its criticality, and within a date the risks run `[RED]` → `[YELLOW]` → `[GREEN]`:
 

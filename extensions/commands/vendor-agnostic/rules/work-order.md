@@ -12,7 +12,7 @@ stale at the first tick, and the checklists stay the only record of the work.
 
 ## Read The Checklists
 
-  1. Read `tasks.md`, `gaps.md`, `risks.md`, and `deferred.md` under `docs/tasks/`, those that exist. When none
+  1. Read `pending.md`, `gaps.md`, `risks.md`, and `deferred.md` under `docs/tasks/`, those that exist. When none
      exists, say so and stop.
   2. Collect every open item, `- [ ]`. A closed item takes no part.
   3. Note which items wait for another: each item named in the `Blocks` list of an open entry of `deferred.md`, and

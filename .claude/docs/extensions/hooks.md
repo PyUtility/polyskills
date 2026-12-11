@@ -40,15 +40,16 @@ before changing either or adding a hook.
 
 ## Tasks Checker
 
-  * `tasks-checker.sh` reads the checklist from `$TASKS_CHECKER_FILE`, or else `docs/tasks/tasks.md`, and counts the
+  * `tasks-checker.sh` reads the checklist from `$TASKS_CHECKER_FILE`, or else `docs/tasks/pending.md`, and counts the
     lines that start with `- [ ]`, minus those that match the extended regular expression `$TASKS_CHECKER_SKIP`. It
     never edits the checklist: Claude judges what is done and ticks it.
   * The untracked files are listed with `git ls-files -z` and hashed in one `git hash-object --stdin-paths` call, so a
     non-ASCII name counts too. Run from a terminal, it reads no event from stdin.
   * The command of `settings.json.template` runs the script only when it exists, so a clone without it never blocks a
     stop.
-  * The old defaults, `docs/tasks.md` and a root `tasks.md`, were dropped on 2026-12-07: every project of the owner
-    keeps its checklist in `docs/tasks/tasks.md`. A test proves that neither is read.
+  * The old defaults, `docs/tasks.md` and a root `tasks.md`, were dropped on 2026-12-07, and `docs/tasks/tasks.md` on
+    2026-12-11, when the owner renamed the checklist: every project of the owner keeps it in `docs/tasks/pending.md`.
+    A test proves that none of the three is read.
   * It asks only when the work outside the checklist changed since the last check and the checklist did not. The
     fingerprint lives in `<git dir>/tasks-checker`, and `stop_hook_active` keeps it from looping.
   * It needs only git and a POSIX shell, and exits `0` on every error. The plugin does not register it: a project copies
@@ -66,8 +67,8 @@ $ sh tests/test.sh
 ```
 
 On 2026-12-08 the Better Comments suite passed 59 tests in about a minute on Windows, with one skipped there (the
-file mode test needs POSIX), and the Tasks Checker suite passed 27 of 27 in Git Bash. The Tasks Checker last ran in WSL
-with dash on 2026-11-30, before the default path changed.
+file mode test needs POSIX). On 2026-12-11 the Tasks Checker suite passed 28 of 28 in Git Bash. The Tasks Checker last
+ran in WSL with dash on 2026-11-30, before the default path changed.
 
 ## Pitfalls And Limits
 

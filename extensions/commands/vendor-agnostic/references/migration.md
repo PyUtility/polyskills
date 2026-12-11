@@ -80,7 +80,7 @@ that git ignores and that therefore stay untouched. Then wait.
 | A decision with its reason | `XXXXX-imperative-title.md` in the decisions directory, `docs/decisions/` by default (see **Decisions**) |
 | A known gap, an open question, or a wrong code comment | `docs/tasks/gaps.md` (see **Tasks, Gaps, And Risks**) |
 | A risk, such as a security weakness | `docs/tasks/risks.md` |
-| A task with its done criteria | `docs/tasks/tasks.md` |
+| A task with its done criteria | `docs/tasks/pending.md` |
 | Work marked as deferred, postponed, or on hold | Its own page, and an entry in `docs/tasks/deferred.md` |
 | A repeatable workflow | `.agents/skills/<name>/SKILL.md` |
 | A role with a mandate | `.agents/agents/<role>.md` |
@@ -129,7 +129,7 @@ Open work never shares a page. Each kind has its own checklist under `docs/tasks
 
 | Page | Holds |
 | :---: | --- |
-| `tasks.md` | Work to do, each task with the conditions that prove it done |
+| `pending.md` | Work to do, each task with the conditions that prove it done |
 | `gaps.md` | What is missing or out of date, open questions such as a conflict between sources, and wrong comments and docstrings |
 | `risks.md` | What could break, leak, or go wrong, what limits it today, and what would close it |
 | `deferred.md` | The items the user deferred, each with who deferred it, why, and what waits for it, while the item stays on its page |
@@ -151,11 +151,12 @@ Open work never shares a page. Each kind has its own checklist under `docs/tasks
     with the criticality of the item. The entry names the author of the commit that added the note
     (`git log -S "<phrase>"`) and the reason the note gives; when it gives none, ask in the map. An item that only
     looks stale is a gap, never a deferral.
-  * **Pages from an earlier run.** Earlier versions of this command wrote `docs/tasks.md` and `docs/gaps-and-risks.md`.
-    `docs/tasks.md` moves to `docs/tasks/tasks.md` with `git mv`. `docs/gaps-and-risks.md` splits: Missing Or Stale,
-    Open Questions, and Wrong Comments And Docstrings go to `gaps.md`, Security goes to `risks.md`, and the old page is
-    removed. Their items take the format above. Each move is a row of the map, in Refresh mode too, and every link and
-    routing row that named an old page is updated.
+  * **Pages from an earlier run.** Earlier versions of this command wrote `docs/tasks.md`, `docs/tasks/tasks.md`, and
+    `docs/gaps-and-risks.md`. `docs/tasks.md` or `docs/tasks/tasks.md`, whichever the run left, moves to
+    `docs/tasks/pending.md` with `git mv`. `docs/gaps-and-risks.md` splits: Missing Or Stale, Open Questions, and Wrong
+    Comments And Docstrings go to `gaps.md`, Security goes to `risks.md`, and the old page is removed. Their items take
+    the format above. Each move is a row of the map, in Refresh mode too, and every link and routing row that named an
+    old page is updated.
 
 ## Splitting An Always-Loaded File
 

@@ -391,7 +391,7 @@ check_pages() {
 # a date run from [RED] to [YELLOW] to [GREEN]. Template text is left
 # to check_placeholders, which fails it.
 check_checklists() {
-    printf '%s\n' "$FILES" | grep -E '^docs/tasks/(tasks|gaps|risks|deferred)\.md$' | while IFS= read -r page; do
+    printf '%s\n' "$FILES" | grep -E '^docs/tasks/(pending|gaps|risks|deferred)\.md$' | while IFS= read -r page; do
         [ -f "$page" ] || continue
         awk -v page="$page" '
             BEGIN { name[1] = "[RED]"; name[2] = "[YELLOW]"; name[3] = "[GREEN]" }
@@ -855,7 +855,7 @@ check_repository() {
     # docs/adr or docs/adrs is no old location when it is the decisions
     # directory the repository records or already uses
     for path in .claude/docs .cursorrules .windsurfrules .clinerules AGENT.md docs/adr docs/adrs docs/PRD.md \
-        docs/tasks.md docs/gaps-and-risks.md; do
+        docs/tasks.md docs/tasks/tasks.md docs/gaps-and-risks.md; do
         [ "$path" = "$DECISIONS" ] && continue
         printf '%s\n' "$FILES" | grep -qE "^$(printf '%s' "$path" | sed 's/\./\\./g')(/|$)" &&
             warn "$path is an old location; its content belongs in the layout"

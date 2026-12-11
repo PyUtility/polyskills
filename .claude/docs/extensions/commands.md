@@ -39,12 +39,14 @@
   * Its component page template, `resources/docs/components/page.md.template`, serves only a repository whose code is
     mostly JavaScript or TypeScript. Every other repository keeps component detail in `docs/ARCHITECTURE.md`, so a
     change to what a component page holds also touches `ARCHITECTURE.md.template`.
-  * `resources/docs/tasks/` holds four checklist templates, `tasks`, `gaps`, `risks`, and `deferred`, and the `README`
+  * `resources/docs/tasks/` holds four checklist templates, `pending`, `gaps`, `risks`, and `deferred`, and the `README`
     that points at them. They share one item format: dated `##` groups, newest first, and items that open with `[RED]`,
     `[YELLOW]`, or `[GREEN]`, in that order within a date. A change to it touches all four templates, the Tasks, Gaps,
     And Risks section of `migration.md`, `check_checklists` in `check.sh`, and the two files of `rules/`.
-  * The single-page `resources/docs/tasks.md.template` was removed on 2026-12-07. The old `docs/tasks.md` page is still
-    named in the refresh steps of `SKILL.md`, `migration.md`, and `check.sh`, which move it when an earlier run left it.
+  * The single-page `resources/docs/tasks.md.template` was removed on 2026-12-07, and on 2026-12-11 the owner renamed
+    `resources/docs/tasks/tasks.md.template` to `pending.md.template`. The old pages, `docs/tasks.md` and
+    `docs/tasks/tasks.md`, are still named in the refresh steps of `SKILL.md`, `migration.md`, and `check.sh`, which
+    move either one to `docs/tasks/pending.md` when an earlier run left it.
   * `rules/` holds the jobs of the two flags: `clean-tasks.md` for `--clean-tasks` and `work-order.md` for
     `--work-order`. Each runs only when the user gives its flag, never inside a migration or a refresh. Keeping a
     flag's rules in `rules/` is the shared convention; see `extensions.md`.

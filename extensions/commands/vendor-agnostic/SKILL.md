@@ -99,7 +99,7 @@ docs/
     <topic>.md                   a part split out of a page past 200 lines
     tasks/                       dated checklists, each only when it holds an item
         README.md                points at the checklists that exist
-        tasks.md                 tasks, each with its done criteria
+        pending.md               tasks, each with its done criteria
         gaps.md                  gaps, open questions, wrong comments and docstrings
         risks.md                 risks, with what limits them and what would close them
         deferred.md              work the user deferred: who, why, and what it blocks
@@ -167,7 +167,7 @@ The mode follows from the repository. State it before the map, and say whether t
 | :---: | --- | --- |
 | Create | No instruction file exists | Survey the code and the READMEs, and write the layout |
 | Migrate | Instruction files or scattered documents exist, and `AGENTS.md` does not route | The full workflow |
-| Refresh | `AGENTS.md` already routes into `docs/` | Run the check, show what would change, and after approval fix what drifted and wire the vendors that were named. Nothing is restructured, except what an earlier run left where the layout no longer puts it: component pages, `docs/tasks.md`, and `docs/gaps-and-risks.md` (see [migration](references/migration.md)). |
+| Refresh | `AGENTS.md` already routes into `docs/` | Run the check, show what would change, and after approval fix what drifted and wire the vendors that were named. Nothing is restructured, except what an earlier run left where the layout no longer puts it: component pages, `docs/tasks.md`, `docs/tasks/tasks.md`, and `docs/gaps-and-risks.md` (see [migration](references/migration.md)). |
 
 </div>
 
@@ -216,10 +216,11 @@ Work one destination file at a time, and tick its rows off in the map.
      and say so in the record. A decision that only adds to an existing record joins it as a dated additional change
      (see [migration](references/migration.md)).
   3. Open work goes to `docs/tasks/` (see [migration](references/migration.md)), never to one shared page: each task to
-     `tasks.md`, each gap, open question, and wrong comment to `gaps.md`, and each risk to `risks.md`, with `README.md`
-     pointing at the pages that exist. An item the user deferred stays on its page, and its entry in `deferred.md` says
-     who deferred it, why, and what it blocks. Every item is a checklist line under the date it was opened, or deferred,
-     newest date first, and opens with its criticality: within a date the items run `[RED]` → `[YELLOW]` → `[GREEN]`.
+     `pending.md`, each gap, open question, and wrong comment to `gaps.md`, and each risk to `risks.md`, with
+     `README.md` pointing at the pages that exist. An item the user deferred stays on its page, and its entry in
+     `deferred.md` says who deferred it, why, and what it blocks. Every item is a checklist line under the date it was
+     opened, or deferred, newest date first, and opens with its criticality: within a date the items run `[RED]` →
+     `[YELLOW]` → `[GREEN]`.
   4. Reusable workflows become `.agents/skills/<name>/SKILL.md`, and personas `.agents/agents/<role>.md`, with the
      shared frontmatter of [vendors](references/vendors.md). Keys of one vendor go to its pointer.
   5. Write only what you checked against the code. Keep the owner's wording where it is accurate.
