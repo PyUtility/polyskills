@@ -57,6 +57,9 @@ checkout path. `CLAUDE.md` imports it, so it loads on every request: keep it sho
     session. A finished batch never ends the skill; a later task with several runs asks sequence or parallel. The
     ordering rules moved there: `noadmin-auto-mode` dropped `rules/workflows.md` and keeps only its plan log of each
     run.
+  * 2026-12-20: in `make-adr`, writing into a decision that is still `PROPOSED` adds no new date to the file: it is
+    edited in place, with no dated entry, no `(added ...)`, and the same `Created On`. Only
+    additions made after acceptance are dated.
 
 ## Open Items
 

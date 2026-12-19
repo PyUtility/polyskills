@@ -213,8 +213,8 @@ Work one destination file at a time, and tick its rows off in the map.
      `docs/ARCHITECTURE.md` when it does not.
   2. Historical decisions become records in the format of the `make-adr` skill, `XXXXX-imperative-title.md`, numbered
      in the order they were accepted, with that date in `Created On`; when the text has none, take it from `git log`
-     and say so in the record. A decision that only adds to an existing record joins it as a dated additional change
-     (see [migration](references/migration.md)).
+     and say so in the record. A decision that only adds to an existing record joins it as a dated additional change,
+     or without a new date while that record is still proposed (see [migration](references/migration.md)).
   3. Open work goes to `docs/tasks/` (see [migration](references/migration.md)), never to one shared page: each task to
      `pending.md`, each gap, open question, and wrong comment to `gaps.md`, and each risk to `risks.md`, with
      `README.md` pointing at the pages that exist. An item the user deferred stays on its page, and its entry in

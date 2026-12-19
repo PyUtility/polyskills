@@ -5,10 +5,10 @@ description: >-
   repository and the web, and works through their trade-offs with the user, round by round, until the user confirms the
   decision. Only then does it write the architecture decision record (ADR), `XXXXX-imperative-title.md`, in the
   repository's decisions directory (`docs/decisions/` unless one exists), and indexes it in `README.md`. It also adds
-  dated changes to a record, and supersedes, accepts, and deprecates records. Starts only when the user asks. Trigger
-  phrases: /make-adr in Claude Code ($make-adr in Codex), "create an ADR", "write an architecture decision record",
-  "record this decision", "help me decide between X and Y and record it", "add this to ADR 00004", "supersede ADR
-  00004", "deprecate ADR 00004".
+  dated changes to an accepted record, edits a proposed one in place, and supersedes, accepts, and deprecates records.
+  Starts only when the user asks. Trigger phrases: /make-adr in Claude Code ($make-adr in Codex), "create an ADR",
+  "write an architecture decision record", "record this decision", "help me decide between X and Y and record it", "add
+  this to ADR 00004", "supersede ADR 00004", "deprecate ADR 00004".
 ---
 
 <div align = "center">
@@ -23,9 +23,9 @@ An architecture decision record (ADR) captures one important decision: the force
 choice, and what follows from it. It is written for the engineer, or the coding assistant, who meets the code years
 later without the conversation that produced it. This skill decides before it writes. It researches the problem, puts
 the alternatives in front of the user, and keeps the conversation going until the user is satisfied with the decision.
-A new topic gets a numbered record, a decision that adds to an existing record joins it as a dated change, and a major
-change gets a new record that supersedes the old one. An index lets a coding assistant find every record of an area by
-its tags.
+A new topic gets a numbered record, a decision that adds to an accepted record joins it as a dated change, and a major
+change gets a new record that supersedes the old one. A record that is still proposed is edited in place, with no new
+date. An index lets a coding assistant find every record of an area by its tags.
 
 ## Getting Started
 
@@ -120,7 +120,7 @@ is gone. Then confirm and record again.
 | Task | Asked As | Decision Loop | What Changes |
 | :---: | --- | :---: | --- |
 | Create | "write an ADR on how users log in" | Full | A new record and its index row |
-| Add | "we also picked Clerk as the login provider" | Full | A dated additional change in the existing record, its tags and links, and its index row |
+| Add | "we also picked Clerk as the login provider" | Full | A dated additional change in an accepted record, or an undated edit of a proposed one; its tags and links, and its index row |
 | Supersede | "we are retiring Clerk for a self-hosted auth service" | Full | A new record; the old record's status, links, and remark; the index |
 | Accept | "accept ADR 00006" | No | The record's status and its index flag, and the supersede that waited for it, if any |
 | Deprecate | "deprecate ADR 00006" | No | The record's status, a dated remark with the reason, and its index flag |
@@ -146,7 +146,7 @@ where it is written. One test sorts them: **does anything the existing record de
 
 | The New Decision | Example | Where It Goes |
 | --- | --- | --- |
-| **Adds** to the record: settles a detail it left open, picks within a choice it made, or adds a driver, a scope area, or a check, while everything it decided stays true | The login record chose an external identity provider, and the new decision picks Clerk as that provider | Into the existing record, as a dated entry under **ADR Additional Changes** |
+| **Adds** to the record: settles a detail it left open, picks within a choice it made, or adds a driver, a scope area, or a check, while everything it decided stays true | The login record chose an external identity provider, and the new decision picks Clerk as that provider | Into the existing record: a dated entry under **ADR Additional Changes** when it is accepted, or an undated edit while it is still proposed |
 | **Replaces** part of the record: reverses, retires, or swaps a choice it made or added, changes the architecture, or makes one of its consequences or scope lines untrue | Clerk is retired for a self-hosted authentication service | A new record, and the old one is marked superseded |
 
 </div>
@@ -156,12 +156,13 @@ where it is written. One test sorts them: **does anything the existing record de
     inside an old file.
   * Which of the two it is gets settled at the **Confirm** step and never earlier, even when the request names one:
     until the outcome is final, nobody knows whether the decision adds or replaces.
-  * Only an accepted or a proposed record takes additions. A superseded or deprecated one takes none: add to the
-    newest record of its chain, or start a new one.
+  * Only an accepted or a proposed record takes additions, and only an accepted one dates them (see **Proposed
+    Records**). A superseded or deprecated one takes none: add to the newest record of its chain, or start a new one.
   * When the additions outweigh the original decision, recommend a new record that brings them together and
     supersedes the old one.
 
-[references/record.md](references/record.md) shows how an addition is written into a record.
+[references/record.md](references/record.md) shows how an addition is written into an accepted record, and how a
+proposed record is edited.
 
 ## Proposed Records
 
@@ -177,6 +178,12 @@ the first round: name the record, its date, and what it proposes. Then do what t
 The same alert comes at the **Confirm** step when a new `PROPOSED` record would supersede an accepted one, because the
 old record would then send readers to a decision nobody has accepted yet. Supersede it at once only when the user says
 so. Otherwise the old record stays `ACCEPTED`, and the supersede completes when the new record is accepted.
+
+**Writing into a decision that is still proposed never adds a new date to the file.** A correction or a further decision
+goes straight into the sections it belongs to, with no entry under **ADR Additional Changes** and no
+`(added YYYY-MM-DD)`, and `Created On` stays as it is. Dated changes start once the record is accepted. A proposed
+addition in an accepted record works the same way: until it is accepted, it is edited in place and keeps the one date of
+its entry.
 
 ## Decision Loop
 
@@ -265,6 +272,7 @@ with the text it asks for, and delete the notes and every example.
   * Do not present your recommendation as the decision before the user chose it.
   * Do not reword or remove what an accepted record says: add a dated change, or supersede it.
   * Do not write a reversal or a replacement as an additional change.
+  * Do not write a new date into a proposed record, or a second date into a proposed addition.
   * Do not delete a record, and do not renumber or rename one unless the user chose it for a missing record.
   * Do not put an internal name, code, or any other private detail into a web search or a fetched URL.
   * Do not invent a driver, a figure, an option, a source, a metric, or a check. What the loop did not establish is
@@ -286,9 +294,11 @@ with the text it asks for, and delete the notes and every example.
     was the directory confirmed with the user and recorded the first time?
   - [ ] Is a new record's number the next free one, in five digits, with a slug that starts with the verb and matches
     the title?
-  - [ ] Does an addition have its dated entry, with every inserted line dated and nothing earlier reworded or removed?
-  - [ ] Are the optional sections present only with content: additional changes after an addition, and consequences
-    and enforcement only when the user discussed them?
+  - [ ] Does an addition to an accepted record have its dated entry, with every inserted line dated and nothing earlier
+    reworded or removed?
+  - [ ] Did writing into a proposed record, or a proposed addition, leave no new date in the file?
+  - [ ] Are the optional sections present only with content: additional changes after an addition to an accepted record,
+    and consequences and enforcement only when the user discussed them?
   - [ ] For a supersede, does the new record carry forward what still holds, and does the old one have its status,
     remark, link, flag, and replacement row?
   - [ ] Do the checks in [references/record.md](references/record.md) pass?

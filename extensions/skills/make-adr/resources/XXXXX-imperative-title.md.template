@@ -28,7 +28,7 @@ Related Link(s): [ADR-XXXXX, Issue or Source URLs, or None]
 
 ## ADR Additional Changes
 
-*(Optional: delete this section from a new record, and add it back here with the first additional decision)*
+*(Optional: delete this section from a new record, and add it back with the first decision added after acceptance)*
 
   * [YYYY-MM-DD]: [Short paragraph on the new decision - what was decided, the options it beat and why, and what it
     added to the record]

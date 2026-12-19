@@ -10,8 +10,8 @@ Write the record only when everything is finalized (see **Decision Loop** in [SK
 it comes from the decision loop: the repository, the research and its sources, or the user. Copy
 [resources/XXXXX-imperative-title.md.template](../resources/XXXXX-imperative-title.md.template) to
 `<directory>/<number>-<slug>.md`, fill it as described below, and update the index (see **The Index** in
-[naming](naming.md)). A decision that adds to an existing record goes into that record instead (see **Writing an
-Additional Change**).
+[naming](naming.md)). A decision that adds to an existing record goes into that record instead: see **Writing an
+Additional Change** when it is accepted, and **Editing a Proposed Record** while it is still proposed.
 
 ## Frontmatter
 
@@ -21,7 +21,7 @@ Additional Change**).
 | :---: | --- |
 | `File Title` | The imperative title, the same text as the `#` heading |
 | `ADR Status` | `PROPOSED` or `ACCEPTED`, as set at the confirmation |
-| `Created On` | `YYYY-MM-DD (Author Name)`: the date the record was first created, from the system clock, and the name from `git config user.name`. Ask for the name when git has none, and never write an email address. It never changes, because every addition carries its own date |
+| `Created On` | `YYYY-MM-DD (Author Name)`: the date the record was first created, from the system clock, and the name from `git config user.name`. Ask for the name when git has none, and never write an email address. It never changes: an addition to an accepted record carries its own date, and an edit of a proposed one adds none |
 | `Document Tag(s)` | Two to five lowercase kebab-case tags, comma-separated, for the areas, technologies, and qualities the decision touches. Reuse the tags in the index before adding a new one: a coding assistant finds records by them |
 | `Related Link(s)` | Related records as `ADR-00004`, issue and pull request URLs, and the main sources of the research. One value stays on the line; several go in a YAML list, one per line. `None` when there are none |
 
@@ -48,7 +48,7 @@ Related Link(s):
 | Section | What to Write |
 | :---: | --- |
 | Summary (replaces the `{ ... }` block, no heading) | Two or three paragraphs on the technical and business forces behind the decision, for an engineer who joins in two years and knows nothing of today's discussion. Then a list: the current bottleneck, risk, or missing capability, and what happens if nothing is done |
-| ADR Additional Changes | Optional, and absent from a new record: delete the section. It returns with the first addition (see **Writing an Additional Change**) |
+| ADR Additional Changes | Optional, and absent from a new record: delete the section. It returns with the first addition after the record is accepted (see **Writing an Additional Change**) |
 | Decision Drivers & Constraints | The drivers confirmed in the loop, each as a bold label and a measurable requirement. The four labels in the template are examples: keep those that apply, add others, and delete the rest |
 | Considered Options | Every option the user weighed, with a one-sentence summary each, and doing nothing when it was a real choice. Use the same option names throughout the record |
 | Detailed Comparison | ✅ and ❌ bullets for each option, every bullet tied to a named driver, with its source linked where the research backs it, or `(unverified)` where no source could be reached. Give each option its real weaknesses: an option without one usually means the comparison is unfinished |
@@ -64,8 +64,9 @@ Related Link(s):
     reason.
   * A required point that stays unknown reads `Not assessed`, with the reason, only when the user agreed to that at the
     **Confirm** step. Never fill it with a guess.
-  * Write an optional section only when the loop gave it content: **ADR Additional Changes** after an addition, and
-    the other two when the user discussed their topic. Otherwise leave it out, with no guess and no `Not assessed`.
+  * Write an optional section only when the loop gave it content: **ADR Additional Changes** after an addition to an
+    accepted record, and the other two when the user discussed their topic. Otherwise leave it out, with no guess and no
+    `Not assessed`.
   * Remove all template text: every `[...]` placeholder, the `{ ... }` block, the italic notes, and every example.
   * Write plain, specific sentences, and name the versions, numbers, and owners the loop established.
   * When the web was unavailable, the summary says so in one line, so that a reader knows why some points are marked
@@ -73,8 +74,9 @@ Related Link(s):
 
 ## Writing an Additional Change
 
-An additional decision joins the record it adds to, after the loop and the user's confirmation. Everything already in
-the record stays word for word: the addition only adds lines.
+An additional decision joins the accepted record it adds to, after the loop and the user's confirmation. Everything
+already in the record stays word for word: the addition only adds lines. A record that is still proposed takes no dated
+entry (see **Editing a Proposed Record**).
 
   1. **List it.** Add an entry to **ADR Additional Changes**, below the summary. When the section is missing, add it
      there, where the template places it. Entries run in date order, oldest first, and each is one short paragraph:
@@ -96,10 +98,24 @@ the record stays word for word: the addition only adds lines.
      `Related Link(s)`. `File Title`, `ADR Status`, and `Created On` stay as they are.
   4. **Update the index row** when the tags changed.
 
-An addition that still needs the approval of others starts `YYYY-MM-DD (Proposed):`; drop the marker once it is
-accepted. The `git diff` shows that change, and its commit message says that the addition moved from proposed to
-accepted. An addition to a proposed record is dated the same way: `Created On` keeps the date the record was first
-created, and the entries carry the dates of everything added since.
+An addition that still needs the approval of others starts `YYYY-MM-DD (Proposed):`. Until it is accepted, edit its
+entry and the lines it added in place, and keep the date they already carry: a line it adds later ends with that same
+date. Drop the marker once it is accepted. The `git diff` shows that change, and its commit message says that the
+addition moved from proposed to accepted.
+
+## Editing a Proposed Record
+
+A record whose `ADR Status` is `PROPOSED` is still being decided, so writing into it never adds a new date. After the
+loop and the user's confirmation, edit it so that it reads as one decision:
+
+  1. **Write where it belongs.** Add, reword, or remove lines in the sections themselves, including Considered Options,
+     Detailed Comparison, and Decision Outcome. Add no entry under **ADR Additional Changes** and no
+     `(added YYYY-MM-DD)`, even when the edit brings a further decision.
+  2. **Keep the dates it has.** `Created On` stays as it is, and so does any dated entry the record already holds. The
+     git history shows when each edit was made.
+  3. **Update the tags, the links, and the index row** when the edit changed them.
+
+Accepting the record writes no date either. The first decision added after that gets the first dated entry.
 
 ## Records in Another Layout
 
@@ -109,7 +125,7 @@ layout and is never reformatted unasked.
   * Its status changes where it states it, such as under its `## Status` heading, and a remark goes on the first line
     below its title.
   * An addition goes into an **ADR Additional Changes** section placed after its first section, with no frontmatter to
-    update.
+    update. While its own status is still proposed, the record is edited in place instead, with no new date.
   * Its index row takes the status from its text and shows `-` for the tags.
 
 ## Checks Before Saving
@@ -122,11 +138,13 @@ layout and is never reformatted unasked.
   - [ ] Every number, version, and claim traces back to the repository, a source, or the user, or is marked
     `(unverified)`.
   - [ ] A new record has no **ADR Additional Changes** section.
+  - [ ] `git diff` of a record that is still proposed shows no new date: no dated entry, no `(added YYYY-MM-DD)`, and
+    the same `Created On`.
   - [ ] **Consequences & Trade-Offs** and **Compliance, Enforcement & Validation** appear only when the user discussed
     them, and **Migration & Rollout Impact** is there either way.
-  - [ ] An addition has its dated entry, every line it inserted ends with `(added YYYY-MM-DD)`, and `git diff` of the
-    record shows only added lines, apart from the tags and links in the frontmatter and a `(Proposed)` marker dropped
-    on acceptance.
+  - [ ] An addition to an accepted record has its dated entry, every line it inserted ends with `(added YYYY-MM-DD)`,
+    and `git diff` of the record shows only added lines, apart from the tags and links in the frontmatter, the text of
+    an addition that is still proposed, and a `(Proposed)` marker dropped on acceptance.
   - [ ] A superseded or deprecated record has its remark as the first line of its body.
   - [ ] The index has the new row, and its flag and tags match the record.
   - [ ] When the project uses a Markdown format skill, the record follows its rules; otherwise it keeps the layout of

@@ -222,7 +222,7 @@ govern every record this command writes or moves. What follows is the part a mig
     reference inside the repository.
   * **Additions.** A decision that only adds to an existing record, and leaves everything it decided true, goes into
     that record: a dated entry under **ADR Additional Changes**, and `(added YYYY-MM-DD)` after each line it adds to
-    another section.
+    another section. A record that is still `PROPOSED` is edited in place instead, with no entry and no new date.
   * **Replacements.** A decision that reverses or replaces part of a record gets a record of its own. The old record
     is superseded as a whole: it keeps its text, and only its status, its links, and its remark change.
   * **Renames.** A record named another way, such as `YYYY-MM-DD-<slug>.md` or a four-digit `XXXX-<slug>.md`, two
