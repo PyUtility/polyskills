@@ -1,0 +1,71 @@
+<div align = "center">
+
+# {Project Name} Database
+
+</div>
+
+<div align = "justify">
+
+{One paragraph: the engine and its version, what the database holds, and where its code lives (`{code dir}`). Read this
+page before any change to a table, a migration, or a seed, then the page of the schema the change touches.}
+
+## Schemas
+
+<div align = "center">
+
+| Schema | Holds | Code | Page |
+| :---: | --- | :---: | :---: |
+| {Schema} | {What it holds, and who reads it} | `{code dir}` | [{name}.md](schemas/{name}.md) |
+
+</div>
+
+{{ OPTIONAL: when the repository builds several databases, in place of the table above
+<div align = "center">
+
+| Database | Schema | Holds | Code | Page |
+| :---: | :---: | --- | :---: | :---: |
+| {Database} | {Schema} | {What it holds, and who reads it} | `{code dir}` | [{name}.md](schemas/{group}/{name}.md) |
+
+</div>
+}}
+
+## Build Order
+
+{How a new database is built: the files that run, in which order and in which transaction, and what must exist first,
+such as a role, an extension, or another database.}
+
+```shell
+$ {build command}
+```
+
+## Changing The Schema
+
+  * {How a change reaches a database that was built earlier: where the migrations live, how they are named and run, and
+    the rule that keeps a second run harmless}.
+
+{{ OPTIONAL: when the repository holds seed data
+## Seeds
+
+  * {What is seeded and from where, and how a corrected value reaches a database that holds the old one}.
+}}
+
+{{ OPTIONAL: when the database follows naming rules of its own
+## Naming
+
+<div align = "center">
+
+| Object | Pattern | Example |
+| :---: | :---: | :---: |
+| {Table, key, index, constraint, or function} | {Pattern} | {Example} |
+
+</div>
+}}
+
+{{ OPTIONAL: when the database uses extensions or the repository defines roles and rights, one line per page
+## Also Read
+
+  * [extensions.md](extensions.md): the extensions, who needs each one, and how to install and upgrade them.
+  * [security.md](security.md): the roles and the users, their rights, and the policies on rows.
+}}
+
+</div>

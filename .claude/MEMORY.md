@@ -60,6 +60,11 @@ checkout path. `CLAUDE.md` imports it, so it loads on every request: keep it sho
   * 2026-12-20: in `make-adr`, writing into a decision that is still `PROPOSED` adds no new date to the file: it is
     edited in place, with no dated entry, no `(added ...)`, and the same `Created On`. Only
     additions made after acceptance are dated.
+  * 2026-12-23: `/vendor-agnostic` writes pages for routes, middleware, a back end and a front end, the database,
+    and the applications, services, and packages, only where the code has that part. One application, service, or
+    package gets `docs/<kind>.md`, several a folder; the pages of each application of several nest in
+    `docs/applications/<app>/`. Those pages are never folded, and the components verdict is made per application.
+    See `extensions/commands.md`.
 
 ## Open Items
 

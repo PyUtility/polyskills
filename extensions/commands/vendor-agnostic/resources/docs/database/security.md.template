@@ -1,0 +1,61 @@
+<div align = "center">
+
+# {Project Name} Database Security
+
+</div>
+
+<div align = "justify">
+
+{What this page covers: the roles and the users of the database, their rights, and the policies on rows, where they are
+defined (`{code dir}`), and how they are applied. Read it before adding a role or a user, granting or revoking a right,
+or adding a function that runs with the rights of its owner.} The page names where a password, a key, or a certificate
+lives, and never holds one. It records the rights as they are, and never a weakness in them.
+
+## Roles And Users
+
+<div align = "center">
+
+| Role | Kind | May | May Not | Defined In |
+| :---: | :---: | --- | --- | :---: |
+| {Role} | {Owner, group role, or login user} | {What it may read, write, or run} | {What it is refused, and why} | `{code path}` |
+
+</div>
+
+## Default Rights
+
+{What a new table, function, or schema grants to everyone by default, and the script that takes it back.}
+
+## Applying The Rights
+
+{When the scripts run (with the build, or by hand after it), in which order, and what must run again after a change,
+such as a new function.}
+
+```shell
+$ {command}
+```
+
+{{ OPTIONAL: when tables carry row-level security
+## Row Policies
+
+<div align = "center">
+
+| Table | Policy | Lets |
+| :---: | :---: | --- |
+| {Table} | {Policy} | {The rows each role may see or change} |
+
+</div>
+}}
+
+{{ OPTIONAL: when functions run with the rights of their owner
+## Functions With Owner Rights
+
+  * {Function}: {why it needs the rights of its owner, the search path it pins, and who may call it}.
+}}
+
+{{ OPTIONAL: when connections need encryption or certificates
+## Connections
+
+  * {What a client must present, where the certificate of the server comes from, and what stays out of git}.
+}}
+
+</div>

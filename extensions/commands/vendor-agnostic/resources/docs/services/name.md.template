@@ -1,0 +1,40 @@
+<div align = "center">
+
+# {Service Name}
+
+</div>
+
+<div align = "justify">
+
+{One or two sentences: what the service does, who calls it, where its code lives (`{code dir}`), and where it runs.
+Read this page before changing the service, or a contract it keeps with another part.}
+
+## Running It
+
+```shell
+$ {command}
+```
+
+{What starts it (a container, a scheduler, or a host), and the settings it reads, by name and never by a secret value.}
+
+## Contract
+
+<div align = "center">
+
+| Caller | Calls | Answers |
+| :---: | :---: | --- |
+| {Application, service, or schedule} | {Endpoint, function, queue, or table} | {What it returns or writes, and each error} |
+
+</div>
+
+{{ OPTIONAL: when the service is built from layers or modules that a change must respect
+## How It Is Built
+
+  * {A layer or a module, what it owns, and the rule that keeps it apart from the others}.
+}}
+
+## Pitfalls
+
+  * {A trap or a limit, why it exists, and what to do about it}.
+
+</div>

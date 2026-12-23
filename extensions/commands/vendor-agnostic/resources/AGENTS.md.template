@@ -1,6 +1,6 @@
 # {Project Name}
 
-{One or two sentences: what the repository is, its main parts, and the one rule every change must keep.}
+{One or two sentences: what the repository is, and its main parts.}
 
 DO NOT read all files in `docs/` or `.agents/` upfront. Match the user's request against the routing table below and
 read ONLY the specific target file(s) required for the active task.
@@ -49,6 +49,15 @@ Read the row that matches the task, never a whole directory.
 | :---: | --- |
 | `{code path}` | `docs/components/{component}.md` |
 | `{code dir}/<name>/` for {name}, {name}, {name} | `docs/components/{group}/<name>.md` |
+| The routes in `{code dir}/<name>` for {name}, {name} | `docs/routes/<name>.md` |
+| The middleware in `{code dir}/<name>` for {name}, {name} | `docs/middleware/<name>.md` |
+| The back end in `{code dir}/<name>/` for {name}, {name} | `docs/backend/<name>.md` |
+| The front end in `{code dir}/<name>/` for {name}, {name} | `docs/frontend/<name>.md` |
+| `{code dir}/`: a table, a migration, a seed, an extension, a role | `docs/database/README.md`, then the page it names |
+| The application in `{code dir}/` | `docs/applications.md` |
+| The applications in `{code dir}/<name>/` for {name}, {name} | `docs/applications/README.md`, then `docs/applications/<name>/README.md` |
+| The services in `{code dir}/` | `docs/services/README.md`, then the `README.md` beside the code of the service, or its page |
+| The packages in `{code dir}/` | `docs/packages/README.md`, then the `README.md` beside the code of the package, or its page |
 | Setup, local development, environment, the agent files themselves | `docs/README.md` |
 | System design, tech stack, components, data flow, boundaries, build and deploy | `docs/ARCHITECTURE.md` |
 | Product scope, domain rules, user flows | `docs/PRODUCT.md` |

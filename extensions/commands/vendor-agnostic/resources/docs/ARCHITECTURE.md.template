@@ -17,6 +17,8 @@ product does is in [PRODUCT.md](PRODUCT.md). When this page and the code disagre
 | :---: | --- | --- |
 | {An area} | [{Section}](#{anchor}) | `{code path}` |
 | {A component with its own page} | [{page}.md](components/{page}.md) | `{code path}` |
+| {A group of routes, a middleware, or a module of the back end or the front end} | [{page}.md]({group}/{page}.md) | `{code path}` |
+| {The database, the applications, the services, or the packages} | [{page}]({link}) | `{code dir}` |
 
 </div>
 

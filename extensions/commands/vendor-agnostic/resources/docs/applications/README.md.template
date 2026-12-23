@@ -1,0 +1,75 @@
+<div align = "center">
+
+# {Application Name, Or Applications In The Index}
+
+</div>
+
+<div align = "justify">
+
+{One or two sentences. For one application: what it does, who uses it, and where its code lives (`{code dir}`). For
+the index of several: what the applications have in common and where they live. Say when to read the page: before
+changing the application, or a table, an endpoint, or a package it depends on.}
+
+{{ OPTIONAL: in `docs/applications/README.md`, the index of several applications, in place of every section below
+## Applications
+
+<div align = "center">
+
+| Application | Code | Who Uses It | Page |
+| :---: | :---: | --- | :---: |
+| {Application} | `{code dir}` | {Who uses it, and what for} | [README.md]({name}/README.md) |
+
+</div>
+
+## What Every Application Shares
+
+  * {A rule every application follows, or a package, a service, or a database they all use, and why}.
+
+## Adding An Application
+
+  1. {A step, with the files it touches}.
+}}
+
+{{ OPTIONAL: when a `README.md` sits beside the code of the application
+Its own [README.md]({link}), beside its code, says what it does and how to start it. This page holds what a change
+elsewhere in the repository needs to know about it.
+}}
+
+{{ OPTIONAL: for what the `README.md` beside its code does not say about running it
+## Running It
+
+```shell
+$ {command}
+```
+
+{Where it runs (a workstation, a server, or a browser), and the settings it reads, by name and never by a secret
+value.}
+}}
+
+## What It Depends On
+
+<div align = "center">
+
+| Depends On | What It Uses | Breaks When |
+| :---: | --- | --- |
+| [{Schema, service, or package}]({page}) | {The tables, endpoints, or functions it reads, writes, or calls} | {The change elsewhere that breaks it} |
+
+</div>
+
+{{ OPTIONAL: in the page of one application of several, `docs/applications/<app>/README.md`, when it has pages
+## Pages
+
+<div align = "center">
+
+| If You Are Changing | Read | Code |
+| :---: | --- | :---: |
+| {Its routes, a middleware, a module of its back end or front end, a component, or a schema} | [{page}.md]({group}/{page}.md) | `{code path}` |
+
+</div>
+}}
+
+## Pitfalls
+
+  * {A trap or a limit, why it exists, and what to do about it}.
+
+</div>

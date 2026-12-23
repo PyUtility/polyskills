@@ -1,0 +1,56 @@
+<div align = "center">
+
+# {Middleware Name}
+
+</div>
+
+<div align = "justify">
+
+{One or two sentences: what the middleware does to a request or a response, where it lives (`{code path}`), and which
+routes it wraps. Read this page before {the kinds of change that need it}.}
+
+## Where It Runs
+
+<div align = "center">
+
+| Registered In | Runs After | Runs Before | Applies To |
+| :---: | :---: | :---: | --- |
+| `{code path}` | {The middleware before it, or none} | {The middleware or the handler after it} | {Every route, or the prefixes and methods it covers} |
+
+</div>
+
+## What It Does
+
+  1. {What it reads from the request, and from where}.
+  2. {What it checks, sets, or changes, and what every later handler can rely on}.
+
+{{ OPTIONAL: when the middleware can stop a request
+## When It Stops A Request
+
+<div align = "center">
+
+| Condition | Answer |
+| --- | :---: |
+| {The condition} | {The status and body it returns} |
+
+</div>
+}}
+
+{{ OPTIONAL: when the middleware reads settings
+## Settings
+
+<div align = "center">
+
+| Setting | Default | Effect |
+| :---: | :---: | --- |
+| {Setting, by name and never by a secret value} | {Default Value} | {What it changes} |
+
+</div>
+}}
+
+## Pitfalls
+
+  * {A trap or a limit, such as an order it depends on, a route it must skip, or a header it trusts, and what to do
+    about it}.
+
+</div>

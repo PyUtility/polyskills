@@ -1,0 +1,31 @@
+<div align = "center">
+
+# {Package Name}
+
+</div>
+
+<div align = "justify">
+
+{One or two sentences: what the package provides, who imports it, and where its code lives (`{code dir}`). Read this
+page before changing what it exports, how it builds, or its version.}
+
+## Exports
+
+<div align = "center">
+
+| Export | What It Does | Used By |
+| :---: | --- | --- |
+| {Export} | {What it does, and the contract a caller relies on} | {The applications, services, and packages that use it} |
+
+</div>
+
+## Building And Releasing
+
+{How the package is built or consumed (published, linked through the workspace, or transpiled by its users), where its
+version lives, and what a change must update with it.}
+
+## Pitfalls
+
+  * {A trap or a limit, why it exists, and what to do about it}.
+
+</div>

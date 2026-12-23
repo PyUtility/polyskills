@@ -1,0 +1,46 @@
+<div align = "center">
+
+# {Project Name} Database Extensions
+
+</div>
+
+<div align = "justify">
+
+{Where the extensions come from (the build creates them, an administrator creates them by hand, or the host provides
+them), and where their versions are pinned. Read this page before adding, removing, or upgrading an extension, and
+before a major upgrade of the engine.}
+
+## Who Needs Each Extension
+
+<div align = "center">
+
+| Extension | Version | Needed By | Created By |
+| :---: | :---: | --- | :---: |
+| {Extension} | {version} | {The objects that use it, and whether the build fails without it} | {The build, by hand, or the host} |
+
+</div>
+
+## Installing
+
+{What the server needs before an extension can be created, such as a package, a preloaded library, or a setting, and
+which role may create it.}
+
+```shell
+$ {command}
+```
+
+{{ OPTIONAL: when scripts outside the build depend on an extension
+## Scripts
+
+  * `{code path}`: {what it does with the extension, when it runs, and what a second run does}.
+}}
+
+## Upgrades
+
+  * {How an extension is upgraded, what to test after it, and what a major upgrade of the engine needs}.
+
+## Before Adding An Extension
+
+  * {What the project checks first, such as compatibility, support, and objects that would share a name}.
+
+</div>

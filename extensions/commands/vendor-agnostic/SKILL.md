@@ -96,6 +96,11 @@ docs/
     PRODUCT.md                   domain logic, user flows, product requirements
     decisions/                   README.md and one XXXXX-imperative-title.md per decision
     components/                  JavaScript or TypeScript only: one page per component, mirroring the code
+    routes/, middleware/         one <name>.md per group of routes, per middleware
+    backend/, frontend/          one <name>.md per module of each side
+    database/                    README.md, extensions.md, security.md, and schemas/<name>.md
+    applications.md              one application among other parts; several: applications/README.md, applications/<app>/
+    services.md, packages.md     one of each; several: services/README.md, packages/README.md, and <name>.md pages
     <topic>.md                   a part split out of a page past 200 lines
     tasks/                       dated checklists, each only when it holds an item
         README.md                points at the checklists that exist
@@ -106,7 +111,9 @@ docs/
 ```
 
 Create a folder only when it holds a file. `.agents/agents/` and `.agents/skills/` always exist, with a `.gitkeep` while
-they are empty, and hold no other loose file.
+they are empty, and hold no other loose file. The pages from `components/` to `packages.md` exist only where the code
+has that part. With several applications, the pages of one application sit in its folder, `docs/applications/<app>/`
+(see [migration](references/migration.md)).
 
 ## Rules
 
@@ -153,13 +160,15 @@ Copilot CLI, which defeats the rule.
   * Ignored, personal, and secret files are never read into a tracked one. A secret found in a tracked file is reported
     by file and line, without its value.
   * Hooks, settings, permissions, and workflows keep doing what they did. A path they name is updated in the same
-    change.
-  * Source code is not touched. A wrong comment or docstring is recorded in `docs/tasks/gaps.md`, not fixed.
+    change, and nothing else in them changes.
+  * Source code is not touched. The one exception is a path that a hook, script, or workflow names, which is
+    re-pointed as the bullet above says. A wrong comment or docstring is recorded in `docs/tasks/gaps.md`, not fixed.
 
 ## Modes
 
-The mode follows from the repository. State it before the map, and say whether the repository gets `docs/components/`
-(see [migration](references/migration.md)).
+The mode follows from the repository. State it before the map, and say which pages that mirror the code the repository
+gets, such as `docs/components/` or `docs/database/`, with the evidence for each (see
+[migration](references/migration.md)).
 
 <div align = "center">
 
@@ -167,7 +176,7 @@ The mode follows from the repository. State it before the map, and say whether t
 | :---: | --- | --- |
 | Create | No instruction file exists | Survey the code and the READMEs, and write the layout |
 | Migrate | Instruction files or scattered documents exist, and `AGENTS.md` does not route | The full workflow |
-| Refresh | `AGENTS.md` already routes into `docs/` | Run the check, show what would change, and after approval fix what drifted and wire the vendors that were named. Nothing is restructured, except what an earlier run left where the layout no longer puts it: component pages, `docs/tasks.md`, `docs/tasks/tasks.md`, and `docs/gaps-and-risks.md` (see [migration](references/migration.md)). |
+| Refresh | `AGENTS.md` already routes into `docs/` | Run the check, show what would change, and after approval fix what drifted and wire the vendors that were named. Nothing is restructured, except what an earlier run left where the layout no longer puts it: component pages, a topic page whose part now has a folder of its own, a single page whose kind now has several parts or the other way round, the pages of the first application once a second one appears, `docs/tasks.md`, `docs/tasks/tasks.md`, and `docs/gaps-and-risks.md` (see [migration](references/migration.md)). |
 
 </div>
 
@@ -181,8 +190,10 @@ The mode follows from the repository. State it before the map, and say whether t
      branch such as `chore/vendor-agnostic`, and create it only when they agree.
   3. Run `scripts/check.sh` with the vendors for the baseline (see [validation](references/validation.md)).
   4. Find out whether `docs/` is published: `mkdocs.yml`, `docusaurus.config.*`, `docs/conf.py`, `.readthedocs.y*ml`,
-     `_config.yml`, or a Pages workflow. Decisions, gaps, risks, and agent notes would go public with it. Ask whether
-     to exclude the new pages from the site or to use another root.
+     `_config.yml`, a Pages workflow, a repository named `<owner>.github.io`, or GitHub Pages served from a branch,
+     which only the settings show (`gh api repos/<owner>/<repo>/pages`, where `gh` is signed in). Decisions, gaps,
+     risks, and agent notes would go public with it. Ask whether to exclude the new pages from the site or to use
+     another root.
   5. `git check-ignore -v` names no path of the target layout. Where one is ignored, put a narrower ignore rule into the
      map, because an ignored `AGENTS.md` looks fine and is never committed.
   6. Read the hooks and permissions that fire on edits, so that none of them surprises you halfway.
@@ -210,7 +221,8 @@ Work one destination file at a time, and tick its rows off in the map.
   1. Architecture, tech stack, and boundaries go to `docs/ARCHITECTURE.md`; product rules and domain logic to
      `docs/PRODUCT.md`; onboarding, environment, and local commands to `docs/README.md`. Component detail goes to its
      page under `docs/components/` when the repository has that folder, and to the Components section of
-     `docs/ARCHITECTURE.md` when it does not.
+     `docs/ARCHITECTURE.md` when it does not. Routes, middleware, the modules of a back end and a front end, the
+     database, and the applications, services, and packages go to their pages wherever the code has that part.
   2. Historical decisions become records in the format of the `make-adr` skill, `XXXXX-imperative-title.md`, numbered
      in the order they were accepted, with that date in `Created On`; when the text has none, take it from `git log`
      and say so in the record. A decision that only adds to an existing record joins it as a dated additional change,
@@ -230,7 +242,9 @@ Work one destination file at a time, and tick its rows off in the map.
 
 Write `AGENTS.md` first, then the entry points of the vendors, from the templates and [vendors](references/vendors.md).
 Replace every placeholder, and keep an optional block without its markers or delete it whole. Delete a row or a
-guardrail that names a page the repository does not have.
+guardrail that names a page the repository does not have. The template routes one application and several in rows of
+their own, so one of the two goes. Where the repository has one service or package, a row that names
+`docs/<kind>/README.md` names `docs/<kind>.md` instead.
 
 ### Step 6: Re-Point
 
@@ -282,7 +296,10 @@ Keep it short, in this order:
 | [`resources/pointer-skill.md.template`](resources/pointer-skill.md.template), [`pointer-agent.md.template`](resources/pointer-agent.md.template) | The Claude Code pointers |
 | [`resources/docs/`](resources/docs/) | The pages: `README`, `ARCHITECTURE`, `PRODUCT`, and decisions (copies of the `make-adr` templates) |
 | [`resources/docs/tasks/`](resources/docs/tasks/) | The checklists of tasks, gaps, risks, and deferred work, and the `README` that points at them |
-| [`resources/docs/components/page.md.template`](resources/docs/components/page.md.template) | One page per component, only in a repository whose code is mostly JavaScript or TypeScript |
+| [`resources/docs/components/name.md.template`](resources/docs/components/name.md.template) | One page per component, only where the code of the repository, or of the application, is mostly JavaScript or TypeScript |
+| [`resources/docs/routes/`](resources/docs/routes/), [`middleware/`](resources/docs/middleware/), [`backend/`](resources/docs/backend/), [`frontend/`](resources/docs/frontend/) | One page per group of routes, middleware, or module of each side, only where the code has that part |
+| [`resources/docs/database/`](resources/docs/database/) | The database: its `README`, `extensions`, `security`, and one page per schema in `schemas/` |
+| [`resources/docs/applications/`](resources/docs/applications/), [`services/`](resources/docs/services/), [`packages/`](resources/docs/packages/) | The page of one application, service, or package, or the index of several, the page of each application of several, and the page of a service or package with no `README.md` beside its code |
 | [`references/migration.md`](references/migration.md) | Inventory, the map, where content goes, re-pointing, deleting |
 | [`references/vendors.md`](references/vendors.md) | What each vendor reads, shared frontmatter, native agent files |
 | [`references/links.md`](references/links.md) | Pointer files, symlinks, and why junctions are banned |
@@ -292,9 +309,10 @@ Keep it short, in this order:
 </div>
 
 Templates mark a placeholder as `{name}`, an optional block as `{{ OPTIONAL: <when> ... }}`, and the criticality of a
-checklist item as `[RED/YELLOW/GREEN]`, which keeps one of its three words. The two decision templates are copies of the
-`make-adr` skill's and use its markers instead: `[...]` for a value, `{ ... }` for an instruction block, and a note in
-italics under each optional section.
+checklist item as `[RED/YELLOW/GREEN]`, which keeps one of its three words. A template named `name.md.template` gives
+one page per part, named after it in lowercase kebab-case, and a `README.md.template` the index of its folder, or the
+single page `docs/<kind>.md`. The two decision templates are copies of the `make-adr` skill's and use its markers
+instead: `[...]` for a value, `{ ... }` for an instruction block, and a note in italics under each optional section.
 
 ## Working With Other Skills
 
@@ -313,8 +331,8 @@ italics under each optional section.
   * Do not put a `README.md`, an index, or notes into `.agents/agents/` or `.agents/skills/`: tools load them.
   * Do not add tool names, models, or colors to a shared agent, or vendor keys to a shared skill.
   * Do not move the root `README.md`, the license, or any file another system looks up by name.
-  * Do not invent facts, commands, or pages to fill a template. Leave the slot out and record the gap in
-    `docs/tasks/gaps.md`.
+  * Do not invent facts, commands, or pages to fill a template. Leave the slot out, or write `Not recorded` in a table
+    cell, and record the gap in `docs/tasks/gaps.md`.
   * Do not defer work on your own. Only the user defers an item, and you record it in `docs/tasks/deferred.md`.
   * Do not delete a closed item outside `--clean-tasks`, and not before the user approved its cleanup list.
   * Do not edit user-level files such as `~/.claude/`, and do not commit or push unasked.
@@ -331,7 +349,11 @@ italics under each optional section.
   - [ ] Does every deferred item stay open on its page, with an entry in `docs/tasks/deferred.md` that names who
     deferred it, why, and what it blocks?
   - [ ] Did `--clean-tasks` or `--work-order` run only because the user gave its flag, and run nothing else?
-  - [ ] Does `docs/components/` exist only where the code is mostly JavaScript or TypeScript?
+  - [ ] Does each folder of component pages exist only where the code of its repository or application is mostly
+    JavaScript or TypeScript?
+  - [ ] Does every other folder of pages that mirror the code exist only where the code has that part, with one page
+    for a single service or package, `docs/applications.md` only for one application among other parts, a folder for
+    several, and one folder per application of several?
   - [ ] Do shared skills and agents carry only shared frontmatter, with every old limit kept in a vendor file?
   - [ ] Do the vendor folders point at `.agents/` in a way that works on every machine the repository is cloned to?
   - [ ] Did every hook, workflow, ignore file, and manifest that named an old path get the new one?

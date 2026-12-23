@@ -1,0 +1,45 @@
+<div align = "center">
+
+# {Schema Name} Schema
+
+</div>
+
+<div align = "justify">
+
+{One or two sentences: what the schema holds, where its code lives (`{code dir}`), what builds it, and who reads it.}
+Read this page before changing one of its tables, types, functions, or seeds, with the rules of [Changing The
+Schema]({link}#changing-the-schema).
+
+## Tables
+
+<div align = "center">
+
+| Table | Key | Notes |
+| :---: | :---: | --- |
+| {Table} | {Primary Key} | {What a row is, the constraints and defaults a reader cannot see quickly, and whether it is seeded} |
+
+</div>
+
+{{ OPTIONAL: when the schema defines types, enumerations, or domains
+## Types
+
+  * {Type}: {what it allows, and what may change in it, such as a value that can be added and never removed}.
+}}
+
+{{ OPTIONAL: when the schema defines functions, procedures, triggers, or views
+## Functions And Triggers
+
+<div align = "center">
+
+| Object | What It Does |
+| :---: | --- |
+| {Function, trigger, or view} | {What it does, what it refuses, and what calls it} |
+
+</div>
+}}
+
+## Pitfalls
+
+  * {A trap or a limit, why it exists, and what to do about it}.
+
+</div>

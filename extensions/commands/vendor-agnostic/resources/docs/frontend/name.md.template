@@ -1,0 +1,46 @@
+<div align = "center">
+
+# {Feature Name}
+
+</div>
+
+<div align = "justify">
+
+{One or two sentences: what the user does with this part of the front end, where its code lives (`{code path}`), and
+the screens it covers. Read this page before {the kinds of change that need it}.}
+
+{{ OPTIONAL: when this part of the front end shows screens of its own, with each address in a code span
+## Screens
+
+<div align = "center">
+
+| Screen | Address | States The User Sees |
+| :---: | :---: | --- |
+| {Screen} | `{path}` | {Loading, empty, error, and every other state, and what each one shows} |
+
+</div>
+}}
+
+## Data And State
+
+{Where the data comes from (the endpoints or the services it calls, with a link to their pages), where the state lives,
+what is cached and for how long, and what the user can change.}
+
+{{ OPTIONAL: when the repository has component pages
+## Components It Uses
+
+  * [{component}.md]({link}): {what this part of the front end uses it for}.
+}}
+
+{{ OPTIONAL: without component pages, when this part of the front end has user-interface components of its own
+## Components
+
+  * {Component} (`{code path}`): {what it renders, the properties it takes, and what a change to it affects}.
+}}
+
+## Pitfalls
+
+  * {A trap or a limit, such as a browser, a screen size, or the order in which things load, why it exists, and what to
+    do about it}.
+
+</div>

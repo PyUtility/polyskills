@@ -29,6 +29,8 @@
     and no interval expressions, so dash, busybox, BSD awk, and mawk all run it. On Windows, run it with the `sh` of
     Git for Windows.
   * `.gitattributes` keeps every `*.sh` file at LF line endings, also in a Windows checkout.
+  * Git for Windows ships GNU grep 3.0, which aborts with a core dump on `-i` together with `-F`. `check.sh` lowers
+    the names with `tr` and then matches them with `-F`, so a case-insensitive fixed match never needs both flags.
   * Its two decision templates in `resources/docs/decisions/` are exact copies of the `make-adr` templates. Change them
     in `extensions/skills/make-adr/resources/` first, then copy them over. `check.sh` knows the `make-adr` placeholders
     and flags a half-filled record in the decisions directory.
@@ -36,9 +38,28 @@
     `extensions/layout.md`: a line in the instruction files, then `.adr-dir`, then a folder that holds numbered
     records, then `docs/decisions/`. It prints which one it used. `migration.md` holds the same sentence.
   * `CLAUDE.md.template` imports the memory file through `@{memory path}`, so a project keeps its own path.
-  * Its component page template, `resources/docs/components/page.md.template`, serves only a repository whose code is
+  * Its component page template, `resources/docs/components/name.md.template`, serves only a repository whose code is
     mostly JavaScript or TypeScript. Every other repository keeps component detail in `docs/ARCHITECTURE.md`, so a
     change to what a component page holds also touches `ARCHITECTURE.md.template`.
+  * The other page templates that mirror the code serve only a repository whose code has that part: `routes/`,
+    `middleware/`, `backend/`, and `frontend/` hold a `name.md.template`, one page per part; `database/` holds a
+    `README`, `extensions`, `security`, and `schemas/name.md.template`; `applications/`, `services/`, and `packages/`
+    hold a `README.md.template`, which gives `docs/<kind>.md` for one and the index of `docs/<kind>/` for several.
+    `services/` and `packages/` also hold a `name.md.template` for one whose code has no `README.md` beside it.
+    The evidence for each kind, which kind claims a part that two could, and when a count change moves pages are in
+    the **Pages That Mirror The Code** section of `migration.md`. A change to a kind touches its templates, that
+    section, the routing rows of `AGENTS.md.template`, the two tables of `ARCHITECTURE.md.template` and
+    `docs/README.md.template`, and `check_pages` in `check.sh`.
+  * The owner decided on 2026-12-23: with several applications, the pages of one application nest in
+    `docs/applications/<app>/`; the index of services and of packages links the `README.md` beside the code of each;
+    `backend/` and `frontend/` take the modules of each side in any language, beside `components/`; and a service is
+    anything that runs on its own and that other parts call, a separate database included. Nesting the components of
+    one application in its folder follows from the first decision.
+  * After the validation of 2026-12-23 the owner approved, the same day: a page that mirrors the code is never folded
+    however short, since the fold rule covers only topic pages; the components verdict is made per application, and a
+    mixed repository defaults to no; parts that ship together are one application; a service or package without a
+    `README.md` gets its own page; a table cell the sources do not state reads `Not recorded`; and a page past 200
+    lines warns, outside `docs/archive/`, `docs/tasks/`, and the decisions directory.
   * `resources/docs/tasks/` holds four checklist templates, `pending`, `gaps`, `risks`, and `deferred`, and the `README`
     that points at them. They share one item format: dated `##` groups, newest first, and items that open with `[RED]`,
     `[YELLOW]`, or `[GREEN]`, in that order within a date. A change to it touches all four templates, the Tasks, Gaps,
@@ -81,8 +102,13 @@ branch into the target after the user confirms.
     `[RED/YELLOW/GREEN]` outside a code span for template text, so a template that names it keeps it in a code span.
   * `check.sh` finds a one-word lower-case placeholder only by its word. A new one in a template, such as `{owner}`,
     needs its word in the lists of `check_placeholders`, or a page that keeps it passes.
-  * `check.sh` takes a page with the heading `## Pitfalls And Limits` outside `docs/components/` for a component page
-    left by an earlier run. Keep that heading out of every other template.
+  * `check.sh` takes no `{word}` right after a `/` or a `$` for a placeholder, so a route such as `/users/{name}` and
+    a variable such as `${HOME}` pass. A template placeholder right after a `/`, as in `schemas/{name}.md`, is caught
+    only through another placeholder on its line, such as the link text `[{name}.md]`, so keep one there.
+  * `check_placeholders` also scans the pointer files under `.claude/skills/` and `.claude/agents/`, and the limit of
+    a page, `PAGE_LINES`, is the 200 lines that `SKILL.md` and `migration.md` name. Change them together.
+  * `check.sh` takes a page with the heading `## Pitfalls And Limits` outside a components folder for a component page
+    left by an earlier run. Keep that heading out of every other template: the other page templates use `## Pitfalls`.
   * `check.sh` skips a `{{ OPTIONAL` marker inside a code span, so a skill can document it, since 2026-12-07. A root
     file such as `AGENTS.md` counts it even there, as it counts every other placeholder.
   * In this repository, where skills and agents are Markdown, the documentation share of the `/park-and-replay`

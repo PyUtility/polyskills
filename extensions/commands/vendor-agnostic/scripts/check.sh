@@ -35,6 +35,7 @@ GUARDRAILS=10
 REGISTRY_ROWS=15     # past this, the registry moves to SKILLS.md
 POINTER_LINES=25
 DUPLICATE_CHARS=140
+PAGE_LINES=200       # a page past this is split along its parts
 
 root=$(git rev-parse --show-toplevel 2> /dev/null) || {
     echo "check.sh: run it inside a git repository" >&2
@@ -181,10 +182,15 @@ recorded_decisions() {
                 if (keep(path)) exit
             }
             if (line !~ /decision|(^|[^a-z0-9])adrs?([^a-z0-9]|$)|why something is the way it is/) next
+            # another row may mention a decision, such as the pricing
+            # decisions of an application, and route to its own index: a
+            # path counts when it names decisions, or when the row asks why
+            why = (line ~ /why something is the way it is/)
             text = $0
             while (match(text, /`[^`]+`/)) {
                 path = substr(text, RSTART + 1, RLENGTH - 2)
                 text = substr(text, RSTART + RLENGTH)
+                if (!why && tolower(path) !~ /decision|(^|[^a-z0-9])adrs?([^a-z0-9]|$)/) continue
                 if (path ~ /\/README\.md$/) {
                     sub(/\/README\.md$/, "", path)
                     if (keep(path)) exit
@@ -291,7 +297,19 @@ check_agents_md() {
                 docs/*'<'* | .agents/*'<'* | docs/*'{'* | .agents/*'{'* | docs/*'*'* | .agents/*'*'*)
                     parent=${target%%[<\{\*]*}
                     parent=${parent%/*}
-                    [ -d "$parent" ] || fail "$file routes to \`$token\`, but $parent/ does not exist"
+                    if [ ! -d "$parent" ]; then
+                        fail "$file routes to \`$token\`, but $parent/ does not exist"
+                        continue
+                    fi
+                    # a placeholder left in the route fails as template text
+                    case "$target" in *'{'*) continue ;; esac
+                    # the whole pattern, not only its first folder, names a file
+                    pattern=$(printf '%s' "$target" | sed 's/<[^>]*>/*/g')
+                    case "$pattern" in */) pattern="$pattern*" ;; esac
+                    matched=$(printf '%s\n' "$FILES" | while IFS= read -r candidate; do
+                        case "$candidate" in $pattern) echo x; break ;; esac
+                    done)
+                    [ -n "$matched" ] || fail "$file routes to \`$token\`, but no file matches it"
                     ;;
                 docs/* | .agents/*)
                     [ -e "$target" ] || fail "$file routes to \`$token\`, which does not exist"
@@ -308,16 +326,28 @@ check_pages() {
         printf '%s\n' "$FILES" | grep -qxF "$page" || warn "$page does not exist (or differs in case, or is ignored by git)"
     done
 
-    # an archived page is kept for people to look up, so no route leads to it
+    # an archived page is kept for people to look up, so no route leads to
+    # it. A route of AGENTS.md with a <name> or a * reaches the pages its
+    # whole pattern matches; an index reaches a page it names by its path
+    # relative to the index, as a whole name, with %20 for a space.
+    routes=$(spans AGENTS.md 2> /dev/null | sed 's/#.*//; s/<[^>]*>/*/g' | grep '^docs/.*\*')
     printf '%s\n' "$FILES" | grep -E '^docs/.*\.md$' | grep -v '^docs/archive/' | while IFS= read -r page; do
         [ -f "$page" ] || continue
-        grep -qF "$page" AGENTS.md 2> /dev/null && continue
+        grep -qF -e "$page" AGENTS.md 2> /dev/null && continue
+        printf '%s\n' "$routes" | {
+            while IFS= read -r route; do
+                [ -n "$route" ] || continue
+                case "$page" in $route) exit 0 ;; esac
+            done
+            exit 1
+        } && continue
         folder=${page%/*}
-        grep -qF "$folder/<" AGENTS.md 2> /dev/null && continue
         reached=
         while :; do
             index="$folder/README.md"
-            if [ "$index" != "$page" ] && [ -f "$index" ] && grep -qF "${page#"$folder/"}" "$index"; then
+            relative=$(printf '%s' "${page#"$folder/"}" | sed 's/[][\\.*^$+?(){}|]/\\&/g; s/ /( |%20)/g')
+            if [ "$index" != "$page" ] && printf '%s\n' "$FILES" | grep -qxF -e "$index" &&
+                grep -qE -e "(^|[^A-Za-z0-9_.-])$relative" "$index"; then
                 reached=1
                 break
             fi
@@ -327,28 +357,93 @@ check_pages() {
         [ -n "$reached" ] || warn "$page is reachable neither from AGENTS.md nor from a docs index"
     done
 
-    # component pages belong to a repository whose code is mostly
-    # JavaScript or TypeScript; vendored and built code does not count
-    if printf '%s\n' "$FILES" | grep -q '^docs/components/'; then
-        sources=$(printf '%s\n' "$FILES" | grep -vE '(^|/)(vendor|dist|build|node_modules)/|\.min\.js$')
+    # a page past PAGE_LINES is split along its parts; the checklists of
+    # docs/tasks/ and the decision records grow by design
+    printf '%s\n' "$FILES" | grep -E '^docs/.*\.md$' | grep -vE '^docs/(archive|tasks)/' | while IFS= read -r page; do
+        [ -f "$page" ] || continue
+        case "$page" in "$DECISIONS"/*) continue ;; esac
+        count=$(lines "$page")
+        [ "$count" -gt "$PAGE_LINES" ] && warn "$page has $count lines; past $PAGE_LINES, split it along its parts"
+    done
+
+    # component pages belong to code that is mostly JavaScript or
+    # TypeScript: the code of their application when they sit in its
+    # folder, else the whole repository. Vendored and built code does not
+    # count. A user who answered yes for a mixed repository keeps the WARN,
+    # and the report gives that answer as its reason.
+    printf '%s\n' "$FILES" | awk -F / '
+        $1 == "docs" && $2 == "components" { print "." }
+        $1 == "docs" && $2 == "applications" && $4 == "components" && NF > 4 { print $3 }
+    ' | sort -u | while IFS= read -r app; do
+        sources=$(printf '%s\n' "$FILES" | grep -vE '(^|/)(vendor|dist|build|node_modules)/|\.min\.js$|^docs/')
+        if [ "$app" = . ]; then
+            where=docs/components/
+            fold=docs/ARCHITECTURE.md
+        else
+            where="docs/applications/$app/components/"
+            fold="docs/applications/$app/README.md"
+            own=$(printf '%s\n' "$sources" | awk -v app="$app" 'index("/" $0, "/" app "/") > 0')
+            [ -n "$own" ] && sources=$own
+        fi
         script=$(printf '%s\n' "$sources" | grep -cE '\.(js|jsx|mjs|cjs|ts|tsx)$')
         other=$(printf '%s\n' "$sources" |
             grep -cE '\.(py|go|rs|java|kt|kts|scala|rb|php|cs|fs|c|cc|cpp|cxx|h|hpp|m|mm|swift|dart|ex|exs|erl|hs|lua|pl|r|jl)$')
         if ! printf '%s\n' "$sources" | grep -qE '(^|/)package\.json$'; then
-            warn "docs/components/ exists, but git tracks no package.json; component pages are for a JavaScript or TypeScript repository"
+            warn "$where exists, but its code has no package.json; component pages are for JavaScript or TypeScript code"
         elif [ "$script" -le "$other" ]; then
-            warn "docs/components/ exists, but only $script of $((script + other)) source files are JavaScript or TypeScript; fold the pages into docs/ARCHITECTURE.md"
+            warn "$where exists, but only $script of $((script + other)) of its source files are JavaScript or TypeScript; fold the pages into $fold"
         fi
+    done
+
+    # one application, service, or package has docs/<kind>.md, several
+    # have docs/<kind>/, whose README.md routes to each; the database always
+    # has its folder. Names are compared without case, as on Windows, by
+    # lowering them: the grep of Git for Windows aborts on -i with -F.
+    lowered=$(printf '%s\n' "$FILES" | tr 'A-Z' 'a-z')
+    for kind in applications services packages database; do
+        if printf '%s\n' "$lowered" | grep -qxF -e "docs/$kind.md"; then
+            if printf '%s\n' "$lowered" | grep -q "^docs/$kind/"; then
+                warn "docs/$kind.md and docs/$kind/ both exist; one of a kind has docs/$kind.md, several have docs/$kind/README.md"
+            elif [ "$kind" = database ]; then
+                warn "docs/database.md exists; the pages of a database live in docs/database/, with its README.md"
+            fi
+        fi
+        printf '%s\n' "$FILES" | grep -q "^docs/$kind/" || continue
+        printf '%s\n' "$FILES" | grep -qxF -e "docs/$kind/README.md" ||
+            warn "docs/$kind/ has no README.md to route to its pages"
+    done
+
+    # each application of several has its own folder and README.md, and so
+    # has a database inside it; one application has docs/applications.md
+    apps=$(printf '%s\n' "$FILES" | awk -F / '$1 == "docs" && $2 == "applications" && NF > 3 { print $3 }' | sort -u)
+    if [ -n "$apps" ]; then
+        [ "$(printf '%s\n' "$apps" | grep -c .)" -eq 1 ] &&
+            warn "docs/applications/ holds one application; one application has docs/applications.md, and its pages sit at the root of docs/"
+        printf '%s\n' "$apps" | while IFS= read -r app; do
+            for folder in "docs/applications/$app" "docs/applications/$app/database"; do
+                printf '%s\n' "$FILES" | grep -qF -e "$folder/" || continue
+                printf '%s\n' "$FILES" | grep -qxF -e "$folder/README.md" ||
+                    warn "$folder/ has no README.md to route to its pages"
+            done
+        done
     fi
 
     # earlier versions of the command wrote component pages straight into
     # docs/; the component template is the only one with this heading
-    printf '%s\n' "$FILES" | grep -E '^docs/.*\.md$' | grep -vE '^docs/(components|archive|decisions)/' |
+    printf '%s\n' "$FILES" | grep -E '^docs/.*\.md$' |
+        grep -vE '^docs/(archive|decisions)/|^docs/(applications/[^/]+/)?components/' |
         while IFS= read -r page; do
             [ -f "$page" ] || continue
             case "$page" in "$DECISIONS"/*) continue ;; esac
-            grep -q '^## Pitfalls And Limits' "$page" &&
-                warn "$page looks like a component page; move it into docs/components/, or fold it into docs/ARCHITECTURE.md"
+            prose "$page" | grep -qE "^[0-9]+$(printf '\t')## Pitfalls And Limits" || continue
+            case "$page" in
+                docs/applications/*/*)
+                    app=${page#docs/applications/}
+                    app=${app%%/*}
+                    warn "$page looks like a component page; move it into docs/applications/$app/components/, or fold it into docs/applications/$app/README.md"
+                    ;;
+                *) warn "$page looks like a component page; move it into docs/components/, or fold it into docs/ARCHITECTURE.md" ;;
+            esac
         done
 
     # a record is XXXXX-imperative-title.md; renaming one needs the user's
@@ -716,9 +811,17 @@ check_links() {
                     if (fence) continue
                     gsub(/``[^`]*``/, "", text)
                     gsub(/`[^`]*`/, "", text)
-                    while (match(text, /\]\([^)]*\)/)) {
-                        look(scope[n], line, substr(text, RSTART + 2, RLENGTH - 3))
-                        text = substr(text, RSTART + RLENGTH)
+                    # a target in angle brackets, [v2](<web (v2)/README.md>),
+                    # may hold a parenthesis; the earlier link is read first
+                    while (1) {
+                        angled = match(text, /\]\(<[^>]*>[^)]*\)/)
+                        at = RSTART
+                        size = RLENGTH
+                        plain = match(text, /\]\([^)]*\)/)
+                        if (!angled && !plain) break
+                        if (!angled || (plain && RSTART < at)) { at = RSTART; size = RLENGTH }
+                        look(scope[n], line, substr(text, at + 2, size - 3))
+                        text = substr(text, at + size)
                     }
                 }
                 close(scope[n])
@@ -785,7 +888,7 @@ check_duplicates() {
 check_placeholders() {
     {
         printf '%s\n' "$FILES" |
-            grep -E '^(AGENTS|SKILLS|CLAUDE|GEMINI)\.md$|^\.github/copilot-instructions\.md$|^docs/.*\.md$|(^|/)\.agents/(skills/[^/]+/SKILL|agents/[^/]+)\.md$'
+            grep -E '^(AGENTS|SKILLS|CLAUDE|GEMINI)\.md$|^\.github/copilot-instructions\.md$|^docs/.*\.md$|(^|/)\.(agents|claude)/(skills/[^/]+/SKILL|agents/[^/]+)\.md$'
         records
     } | sort -u |
         while IFS= read -r file; do
@@ -803,8 +906,12 @@ check_placeholders() {
                 { sub(/\r$/, "") }
                 /^[ \t]*(```|~~~)/ { fence = !fence; pending = 0; next }
                 fence {
-                    # a fenced line that holds nothing but a placeholder
-                    if (/^[ \t]*\$ \{[^{}]+\}[ \t]*$/ || /^[ \t]*\{[A-Z][^{}]*\}:?[ \t]*$/ || /\{what lives there\}/) flag(FNR)
+                    # a fenced line that holds nothing but a placeholder; on
+                    # a page, a lone {Word} is code, such as JSX, so a page
+                    # placeholder needs a space, and an agent file may hold
+                    # one as a list item
+                    if (/^[ \t]*\$ \{[^{}]+\}[ \t]*$/ || /\{what lives there\}/ ||
+                        (page ? /^[ \t]*\{[A-Z][^{}]* [^{}]*\}:?[ \t]*$/ : /^[ \t]*([*+-] )?\{[A-Za-z][^{}]*\}:?[ \t]*$/)) flag(FNR)
                     next
                 }
                 /^\}\}$/ { flag(FNR); next }
@@ -831,8 +938,10 @@ check_placeholders() {
                     # a placeholder wrapped over lines closes on a later one
                     if (pending && /\}/) { flag(pending); pending = 0 }
                     if (/^[ \t]*$/) pending = 0
-                    if (/\{[A-Z][A-Za-z-]*( [^{}]*)?\}/ || /\{[a-z]+ [^{}]*\}/ ||
-                        /\{(command|skill|role|component|group|name|page|path|source|link|version|anchor|file|line|number|phrase)\}/) flag(FNR)
+                    # a {word} right after / or $ is a route parameter or an
+                    # interpolation, such as /users/{name}, never a placeholder
+                    if (/(^|[^\/$])\{[A-Z][A-Za-z-]*([ ,:;][^{}]*)?\}/ || /\{[a-z]+ [^{}]*\}/ ||
+                        /(^|[^\/$])\{(command|skill|role|component|group|name|page|path|source|link|version|anchor|file|line|number|phrase|key|value|model|color)\}/) flag(FNR)
                     # a checklist item keeps one word of its criticality
                     if (page && /\[RED\/YELLOW\/GREEN\]/) flag(FNR)
                     if (/\{[A-Z][^{}]*$/ || /\{[a-z]+ [^{}]*$/) pending = FNR

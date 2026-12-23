@@ -1,0 +1,42 @@
+<div align = "center">
+
+# {Project Name} Services
+
+</div>
+
+<div align = "justify">
+
+{One paragraph: what runs as a service in this repository, where the services live (`{code dir}`), and where each one
+documents itself: the `README.md` beside its code, or its page in this folder when it has none. Read this page before
+adding a service, changing how two services talk, or moving one to another host.} This page holds only what crosses
+services.
+
+## Services
+
+<div align = "center">
+
+| Service | Code | Role | Runs On | Calls |
+| :---: | :---: | --- | :---: | --- |
+| [{Service}]({link}) | `{code dir}` | {What it does, and who calls it} | {A container, a scheduler, a database server, or a host} | {The services, databases, and queues it calls} |
+
+</div>
+
+{{ OPTIONAL: when there are several services
+## How They Connect
+
+{The calls, the messages, and the shared data between the services, and the contract each side keeps.}
+
+```text
+{A diagram of the services and what moves between them}
+```
+}}
+
+## What Every Service Keeps
+
+  * {A rule every service follows, such as where its certificates or its version live, and why}.
+
+## Adding A Service
+
+  1. {A step, with the files it touches, such as a template, a manifest, or a deployment workflow}.
+
+</div>

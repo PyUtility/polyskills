@@ -1,0 +1,47 @@
+<div align = "center">
+
+# {Module Name}
+
+</div>
+
+<div align = "justify">
+
+{One or two sentences: what this module of the back end does, where it lives (`{code path}`), and what depends on it.
+Read this page before {the kinds of change that need it}.}
+
+## Responsibilities
+
+  * {What the module owns, and what it leaves to another module, with a link to the page of that module}.
+
+## How It Works
+
+{The flow through the module: what calls it, what it calls, the order in which things run, and the invariants other
+modules rely on. Write what a reader cannot get quickly from the code.}
+
+## What It Reads And Writes
+
+<div align = "center">
+
+| Uses | How | Why |
+| :---: | :---: | --- |
+| [{Table, service, queue, or file}]({page}) | {Reads, writes, or calls} | {What for, and what breaks here when it changes} |
+
+</div>
+
+{{ OPTIONAL: when the module reads settings of its own
+## Settings
+
+<div align = "center">
+
+| Setting | Default | Effect |
+| :---: | :---: | --- |
+| {Setting, by name and never by a secret value} | {Default Value} | {What it changes} |
+
+</div>
+}}
+
+## Pitfalls
+
+  * {A trap or a limit, why it exists, and what to do about it}.
+
+</div>
