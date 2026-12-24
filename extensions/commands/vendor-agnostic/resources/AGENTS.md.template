@@ -49,7 +49,7 @@ Read the row that matches the task, never a whole directory.
 | :---: | --- |
 | `{code path}` | `docs/components/{component}.md` |
 | `{code dir}/<name>/` for {name}, {name}, {name} | `docs/components/{group}/<name>.md` |
-| The routes in `{code dir}/<name>` for {name}, {name} | `docs/routes/<name>.md` |
+| The routes in `{code dir}/<name>` for {name}, {name} | `docs/backend/routes/<name>.md` |
 | The middleware in `{code dir}/<name>` for {name}, {name} | `docs/middleware/<name>.md` |
 | The back end in `{code dir}/<name>/` for {name}, {name} | `docs/backend/<name>.md` |
 | The front end in `{code dir}/<name>/` for {name}, {name} | `docs/frontend/<name>.md` |

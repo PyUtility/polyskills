@@ -1,0 +1,39 @@
+<div align = "center">
+
+# {Route Group} Routes
+
+</div>
+
+<div align = "justify">
+
+{One or two sentences: what these routes serve, the prefix they share, where they are defined (`{code path}`), and who
+calls them. Read this page before {the kinds of change that need it}.}
+
+## Endpoints
+
+<div align = "center">
+
+| Method | Path | Access | Answers |
+| :---: | :---: | --- | --- |
+| {Method} | `{path}` | {Who may call it, and the middleware that checks it} | {The status and body of a success, then each error status and when it is sent} |
+
+</div>
+
+{{ OPTIONAL: once for each endpoint that its row cannot explain, with its method and path in a code span
+## {Method And Path}
+
+{What the request carries (path, query, body, headers), what checks it and where, what it writes, and what it returns.
+Name the model or the schema that defines a body instead of restating it.}
+}}
+
+{{ OPTIONAL: when the routes share a contract, such as paging, versioning, or one error format
+## Conventions
+
+  * {The contract, and the code that enforces it}.
+}}
+
+## Pitfalls
+
+  * {A trap or a limit, why it exists, and what to do about it}.
+
+</div>

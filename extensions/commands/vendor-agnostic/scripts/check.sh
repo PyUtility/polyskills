@@ -307,6 +307,9 @@ check_agents_md() {
                     pattern=$(printf '%s' "$target" | sed 's/<[^>]*>/*/g')
                     case "$pattern" in */) pattern="$pattern*" ;; esac
                     matched=$(printf '%s\n' "$FILES" | while IFS= read -r candidate; do
+                        # a * also matches a /, but the row of the back-end
+                        # modules is not the row of the routes below them
+                        case "$pattern:$candidate" in */backend/\*.md:*/backend/routes/*) continue ;; esac
                         case "$candidate" in $pattern) echo x; break ;; esac
                     done)
                     [ -n "$matched" ] || fail "$file routes to \`$token\`, but no file matches it"
@@ -337,6 +340,8 @@ check_pages() {
         printf '%s\n' "$routes" | {
             while IFS= read -r route; do
                 [ -n "$route" ] || continue
+                # the row of the back-end modules does not reach the routes
+                case "$route:$page" in */backend/\*.md:*/backend/routes/*) continue ;; esac
                 case "$page" in $route) exit 0 ;; esac
             done
             exit 1
@@ -411,6 +416,15 @@ check_pages() {
         printf '%s\n' "$FILES" | grep -q "^docs/$kind/" || continue
         printf '%s\n' "$FILES" | grep -qxF -e "docs/$kind/README.md" ||
             warn "docs/$kind/ has no README.md to route to its pages"
+    done
+
+    # the pages of routes sit in backend/routes/; earlier versions of the
+    # command wrote them to a routes/ folder beside backend/
+    printf '%s\n' "$FILES" | awk -F / '
+        $1 == "docs" && $2 == "routes" && NF > 2 { print "docs" }
+        $1 == "docs" && $2 == "applications" && $4 == "routes" && NF > 4 { print "docs/applications/" $3 }
+    ' | sort -u | while IFS= read -r base; do
+        warn "$base/routes/ exists; the pages of routes live in $base/backend/routes/"
     done
 
     # each application of several has its own folder and README.md, and so

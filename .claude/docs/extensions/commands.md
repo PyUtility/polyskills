@@ -41,8 +41,8 @@
   * Its component page template, `resources/docs/components/name.md.template`, serves only a repository whose code is
     mostly JavaScript or TypeScript. Every other repository keeps component detail in `docs/ARCHITECTURE.md`, so a
     change to what a component page holds also touches `ARCHITECTURE.md.template`.
-  * The other page templates that mirror the code serve only a repository whose code has that part: `routes/`,
-    `middleware/`, `backend/`, and `frontend/` hold a `name.md.template`, one page per part; `database/` holds a
+  * The other page templates that mirror the code serve only a repository whose code has that part: `backend/`,
+    `backend/routes/`, `frontend/`, and `middleware/` hold a `name.md.template`, one page per part; `database/` holds a
     `README`, `extensions`, `security`, and `schemas/name.md.template`; `applications/`, `services/`, and `packages/`
     hold a `README.md.template`, which gives `docs/<kind>.md` for one and the index of `docs/<kind>/` for several.
     `services/` and `packages/` also hold a `name.md.template` for one whose code has no `README.md` beside it.
@@ -55,6 +55,10 @@
     `backend/` and `frontend/` take the modules of each side in any language, beside `components/`; and a service is
     anything that runs on its own and that other parts call, a separate database included. Nesting the components of
     one application in its folder follows from the first decision.
+  * On 2026-12-24 the owner moved the pages of routes from `docs/routes/` into `docs/backend/routes/`, also in the
+    folder of an application. They sit there even when no other back-end page exists. `check.sh` warns about the old
+    folder, and it does not let the row `docs/backend/<name>.md` stand in for the row of the routes, although a `*` in
+    a shell pattern also matches a `/`.
   * After the validation of 2026-12-23 the owner approved, the same day: a page that mirrors the code is never folded
     however short, since the fold rule covers only topic pages; the components verdict is made per application, and a
     mixed repository defaults to no; parts that ship together are one application; a service or package without a

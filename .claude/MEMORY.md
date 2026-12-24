@@ -65,6 +65,8 @@ checkout path. `CLAUDE.md` imports it, so it loads on every request: keep it sho
     package gets `docs/<kind>.md`, several a folder; the pages of each application of several nest in
     `docs/applications/<app>/`. Those pages are never folded, and the components verdict is made per application.
     See `extensions/commands.md`.
+  * 2026-12-24: `/vendor-agnostic` keeps the pages of routes in `docs/backend/routes/`, no longer in `docs/routes/`,
+    also inside the folder of an application. `middleware/` stays beside `backend/`.
 
 ## Open Items
 

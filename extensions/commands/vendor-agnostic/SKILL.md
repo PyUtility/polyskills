@@ -96,8 +96,9 @@ docs/
     PRODUCT.md                   domain logic, user flows, product requirements
     decisions/                   README.md and one XXXXX-imperative-title.md per decision
     components/                  JavaScript or TypeScript only: one page per component, mirroring the code
-    routes/, middleware/         one <name>.md per group of routes, per middleware
+    middleware/                  one <name>.md per middleware
     backend/, frontend/          one <name>.md per module of each side
+    backend/routes/              one <name>.md per group of routes
     database/                    README.md, extensions.md, security.md, and schemas/<name>.md
     applications.md              one application among other parts; several: applications/README.md, applications/<app>/
     services.md, packages.md     one of each; several: services/README.md, packages/README.md, and <name>.md pages
@@ -176,7 +177,7 @@ gets, such as `docs/components/` or `docs/database/`, with the evidence for each
 | :---: | --- | --- |
 | Create | No instruction file exists | Survey the code and the READMEs, and write the layout |
 | Migrate | Instruction files or scattered documents exist, and `AGENTS.md` does not route | The full workflow |
-| Refresh | `AGENTS.md` already routes into `docs/` | Run the check, show what would change, and after approval fix what drifted and wire the vendors that were named. Nothing is restructured, except what an earlier run left where the layout no longer puts it: component pages, a topic page whose part now has a folder of its own, a single page whose kind now has several parts or the other way round, the pages of the first application once a second one appears, `docs/tasks.md`, `docs/tasks/tasks.md`, and `docs/gaps-and-risks.md` (see [migration](references/migration.md)). |
+| Refresh | `AGENTS.md` already routes into `docs/` | Run the check, show what would change, and after approval fix what drifted and wire the vendors that were named. Nothing is restructured, except what an earlier run left where the layout no longer puts it: component pages, the pages of routes in a `routes/` folder outside `backend/`, a topic page whose part now has a folder of its own, a single page whose kind now has several parts or the other way round, the pages of the first application once a second one appears, `docs/tasks.md`, `docs/tasks/tasks.md`, and `docs/gaps-and-risks.md` (see [migration](references/migration.md)). |
 
 </div>
 
@@ -297,7 +298,7 @@ Keep it short, in this order:
 | [`resources/docs/`](resources/docs/) | The pages: `README`, `ARCHITECTURE`, `PRODUCT`, and decisions (copies of the `make-adr` templates) |
 | [`resources/docs/tasks/`](resources/docs/tasks/) | The checklists of tasks, gaps, risks, and deferred work, and the `README` that points at them |
 | [`resources/docs/components/name.md.template`](resources/docs/components/name.md.template) | One page per component, only where the code of the repository, or of the application, is mostly JavaScript or TypeScript |
-| [`resources/docs/routes/`](resources/docs/routes/), [`middleware/`](resources/docs/middleware/), [`backend/`](resources/docs/backend/), [`frontend/`](resources/docs/frontend/) | One page per group of routes, middleware, or module of each side, only where the code has that part |
+| [`resources/docs/backend/`](resources/docs/backend/), [`backend/routes/`](resources/docs/backend/routes/), [`frontend/`](resources/docs/frontend/), [`middleware/`](resources/docs/middleware/) | One page per module of each side, group of routes, or middleware, only where the code has that part |
 | [`resources/docs/database/`](resources/docs/database/) | The database: its `README`, `extensions`, `security`, and one page per schema in `schemas/` |
 | [`resources/docs/applications/`](resources/docs/applications/), [`services/`](resources/docs/services/), [`packages/`](resources/docs/packages/) | The page of one application, service, or package, or the index of several, the page of each application of several, and the page of a service or package with no `README.md` beside its code |
 | [`references/migration.md`](references/migration.md) | Inventory, the map, where content goes, re-pointing, deleting |

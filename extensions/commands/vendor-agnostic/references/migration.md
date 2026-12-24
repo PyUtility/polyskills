@@ -77,7 +77,7 @@ that git ignores and that therefore stay untouched. Then wait.
 | Design, tech stack, data flow, boundaries, build, deploy, CI, versioning | `docs/ARCHITECTURE.md` |
 | Prerequisites, setup, environment variables, local commands, platform notes, the agent files | `docs/README.md` |
 | Detail about one component | `docs/components/<component>.md` (see **Component Pages**), or else `docs/ARCHITECTURE.md`, Components |
-| A group of routes, a middleware, a module of the back end or the front end | `docs/routes/<name>.md`, `docs/middleware/<name>.md`, `docs/backend/<name>.md`, `docs/frontend/<name>.md` (see **Pages That Mirror The Code**) |
+| A group of routes, a middleware, a module of the back end or the front end | `docs/backend/routes/<name>.md`, `docs/middleware/<name>.md`, `docs/backend/<name>.md`, `docs/frontend/<name>.md` (see **Pages That Mirror The Code**) |
 | The engine, build order, schema changes, seeds, and naming of a database | `docs/database/README.md` |
 | One schema, the extensions, the roles and rights of a database | `docs/database/schemas/<name>.md`, `docs/database/extensions.md`, `docs/database/security.md` |
 | An application, a service, a package | `docs/applications.md`, `docs/services.md`, `docs/packages.md`, or with several, the folder of its kind (see **Pages That Mirror The Code**) |
@@ -121,7 +121,7 @@ A kind that the code does not have gets no folder, no routing row, and no link.
 | Pages | The Code Has | One Page Per |
 | :---: | --- | :---: |
 | `docs/components/` | Mostly JavaScript or TypeScript (see **Component Pages**) | Component |
-| `docs/routes/` | Endpoints it serves: a `routes/` folder, a router, controllers or views mapped to paths, or API route files such as Next.js `app/api/`. The page routes of a front end are screens, never routes. | Group of routes under one prefix, or one route file |
+| `docs/backend/routes/` | Endpoints it serves: a `routes/` folder, a router, controllers or views mapped to paths, or API route files such as Next.js `app/api/`. The page routes of a front end are screens, never routes. | Group of routes under one prefix, or one route file |
 | `docs/middleware/` | Code that wraps requests: a `middleware/` folder, Express `app.use`, a Next.js `middleware.ts`, Django `MIDDLEWARE`, ASGI middleware, or a guard that every route of a group depends on, such as a FastAPI dependency | Middleware |
 | `docs/backend/`, `docs/frontend/` | A back end or a front end in a folder of its own, in any language: beside the other side, such as `backend/` and `frontend/` or `server/` and `client/`, or beside other parts, such as an API package next to the database it serves | Module or feature of that side |
 | `docs/database/` | A database it defines: DDL scripts, migrations, ORM models, or a schema file such as `schema.prisma` | Schema, in `schemas/` |
@@ -137,6 +137,9 @@ A kind that the code does not have gets no folder, no routing row, and no link.
     front-end framework, such as the folders of Next.js `app/` outside `app/api/`, are screens on a front-end page or
     on the page of the application, never route pages. A repository that is only a back end, with its code at the
     root, keeps its module detail in `docs/ARCHITECTURE.md`, as it keeps its components.
+  * **Routes.** The pages of routes always sit in `docs/backend/routes/`, also when nothing else of the back end gets a
+    page, as in a repository that is only a back end or a Next.js application with an `app/api/`. `docs/backend/` then
+    holds only `routes/`, and `AGENTS.md` has the row of the routes without the row of the back-end modules.
   * **One or several.** One application, service, or package gets one page, `docs/<kind>.md`, from the
     `README.md.template` of its kind. Several get a folder, whose `README.md`, from the same template, routes to each.
     When the count changes, the page and the index move into each other with `git mv`. When a second application
@@ -150,9 +153,9 @@ A kind that the code does not have gets no folder, no routing row, and no link.
     of `docs/`. With several applications, as in a monorepo, a multi-project, or a multi-tenant repository,
     `docs/applications/README.md` routes to one folder per application, `docs/applications/<app>/`. Its `README.md`,
     from the same template, links every other page of the folder, and the folder holds the pages of the parts inside
-    that application: its `routes/`, `middleware/`, `backend/`, `frontend/`, `components/`, or `database/`. What
-    several applications share stays at the root of `docs/`. A `README.md` beside the code of an application stays,
-    and the page of the application links it instead of repeating it.
+    that application: its `middleware/`, `backend/` with the `routes/` in it, `frontend/`, `components/`, or
+    `database/`. What several applications share stays at the root of `docs/`. A `README.md` beside the code of an
+    application stays, and the page of the application links it instead of repeating it.
   * **Services and packages.** A service or a package keeps the `README.md` beside its code (see **What Stays Where It
     Is**), and its row in the index links that file. One without such a README gets a page of its own, from the
     `name.md.template` of its kind: `docs/<kind>/<name>.md` when there are several, or the sections of that template
@@ -171,7 +174,9 @@ A kind that the code does not have gets no folder, no routing row, and no link.
     folded: the fold rule applies only to topic pages. A kind with one short part still gets its folder.
   * **Pages from an earlier run.** A topic page that an earlier run split out, such as `docs/schemas.md`,
     `docs/extensions.md`, or `docs/rest-api.md`, moves into the folder of its kind when the code has that kind: with
-    `git mv` when it becomes one page, split along its parts when it becomes several. Each move is a row of the map, in
+    `git mv` when it becomes one page, split along its parts when it becomes several. The pages of routes that an
+    earlier run wrote to `docs/routes/`, or to `docs/applications/<app>/routes/`, move into `backend/routes/` beside
+    it with `git mv`, one folder deeper, so the relative links on them change too. Each move is a row of the map, in
     Refresh mode too, and every link and routing row that named the page is updated.
 
 ## Component Pages
