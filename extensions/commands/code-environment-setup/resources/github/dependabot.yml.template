@@ -1,0 +1,104 @@
+# Created by code-environment-setup for <<project>>
+#
+# Dependabot opens a pull request each week for newer versions. A release has
+# to be a week old first, so that one withdrawn soon after never arrives.
+<<explained>>
+#
+# GitHub adds a label only when the repository has it.
+# docs: https://docs.github.com/en/code-security/dependabot
+version: 2
+
+updates:
+#? docker
+  - package-ecosystem: "docker"
+<<docker-directory>>
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "bot/dependabot"
+      - "dependencies/docker"
+#? python-image
+    ignore:
+      - dependency-name: "python"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+#? end
+#? end
+
+#? compose
+  - package-ecosystem: "docker-compose"
+<<compose-directory>>
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "bot/dependabot"
+      - "dependencies/docker"
+#? database
+    ignore:
+      # A new major version cannot read the data of the old one
+      - dependency-name: "<<database-image>>"
+        update-types:
+          - "version-update:semver-major"
+#? end
+#? end
+
+#? actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "bot/dependabot"
+      - "dependencies/ghactions"
+#? end
+
+#? pip
+  - package-ecosystem: "<<pip-ecosystem>>"
+<<pip-directory>>
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "bot/dependabot"
+      - "dependencies/pip"
+    groups:
+      python-libraries:
+        patterns:
+          - "*"
+#? end
+
+#? npm
+  - package-ecosystem: "npm"
+<<npm-directory>>
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "bot/dependabot"
+      - "dependencies/npm"
+    groups:
+      npm-libraries:
+        patterns:
+          - "*"
+#? end
+
+#? pre-commit
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "bot/dependabot"
+      - "dependencies/pre-commit"
+#? end

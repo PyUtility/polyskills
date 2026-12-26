@@ -1,0 +1,38 @@
+# Created by code-environment-setup. A database for local work, reachable only
+# from this machine. The password comes from .env, which git ignores
+services:
+  database:
+#? postgres
+    image: postgres:<<version>>
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - database:<<postgres-data>>
+#? end
+#? mysql
+    image: mysql:<<version>>
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set it in .env}
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - database:/var/lib/mysql
+#? end
+#? sqlserver
+    image: mcr.microsoft.com/mssql/server:<<version>>
+    # The image exists for x86-64 only
+    platform: linux/amd64
+    environment:
+      # Read the licence first: https://go.microsoft.com/fwlink/?linkid=857698
+      ACCEPT_EULA: ${ACCEPT_EULA:?read the licence, then set it to Y in .env}
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?set it in .env}
+    ports:
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - database:/var/opt/mssql
+#? end
+
+volumes:
+  database:

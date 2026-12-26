@@ -1,0 +1,25 @@
+{
+  "title": "Markdown",
+  "order": 10,
+  "extensions": [
+    "md",
+    "markdown"
+  ],
+  "names": [],
+  "any_case": false,
+  "attributes": "text=auto diff=markdown",
+  "also": [],
+  "end_of_line": "lf",
+  "indent": 2,
+  "tabs": "spaces",
+  "trim": true,
+  "properties": {},
+  "reader": "markdown",
+  "content": [],
+  "tokens": "",
+  "gitignore": [],
+  "vscode": [],
+  "editor": [
+    "markdown"
+  ]
+}

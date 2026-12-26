@@ -1,0 +1,23 @@
+{
+  "title": "Plain Text",
+  "order": 140,
+  "extensions": [
+    "txt",
+    "rst"
+  ],
+  "names": [],
+  "any_case": false,
+  "attributes": "text=auto",
+  "also": [],
+  "end_of_line": "lf",
+  "indent": null,
+  "tabs": "keep",
+  "trim": true,
+  "properties": {},
+  "reader": "lines",
+  "content": [],
+  "tokens": "",
+  "gitignore": [],
+  "vscode": [],
+  "editor": []
+}

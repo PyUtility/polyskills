@@ -1,0 +1,13 @@
+# Created by code-environment-setup
+# Only rules that fit leading commas, aligned types, and aliases without AS
+[sqlfluff]
+dialect = <<dialect>>
+rules = CP01, CP04, CV05, AL04, AL08, AM01
+# Some valid scripts cannot be parsed, such as those with sqlcmd commands
+warnings = PRS
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = upper
+
+[sqlfluff:rules:capitalisation.literals]
+capitalisation_policy = upper

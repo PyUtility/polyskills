@@ -7,7 +7,8 @@
 <div align = "justify">
 
 The package tests live in `polyskills/tests/` and run with `unittest`. Each hook has a suite of its own, covered in
-`extensions/hooks.md`. Read this before adding a test, changing a workflow, or running the live tests.
+`extensions/hooks.md`, and so has `/code-environment-setup`, covered below. Read this before adding a test, changing a
+workflow, or running the live tests.
 
 ## Commands
 
@@ -50,6 +51,26 @@ $ POLYSKILLS_RUN_LIVE=1 python -m unittest discover -v -s polyskills/tests -t .
 
 On 2026-11-26 the default run took about 7 seconds: 75 tests, 10 of them skipped as live.
 
+## The Suite Of The Code-Environment-Setup Command
+
+```shell
+$ cd extensions/commands/code-environment-setup
+$ python -m unittest discover -s tests -t .
+
+# with the real hook programs and linters, which are downloaded
+$ CODE_ENVIRONMENT_RUN_LIVE=1 python -m unittest tests.test_live
+```
+
+  * Each test builds a git repository of its own in a temporary folder, cut off from the git settings of the machine
+    by `HOME` and `GIT_CONFIG_GLOBAL`. The default run needs no connection and no package.
+  * The live tests need `pre-commit`, `prek`, `gitleaks`, `pip-audit`, `uv`, `mypy`, and `npm`, and skip what is
+    missing. They also run the scripts inside the generated workflows in a shell. Set `PRE_COMMIT_HOME` and `PREK_HOME`
+    to keep the downloads.
+  * The modules do not depend on each other, so several can run at the same time.
+
+On 2026-12-26 it passed on macOS with Python 3.9 and 3.13: 111 tests in about 25 seconds when its modules run side by
+side, and 14 live ones. It has not run on Windows or Linux yet.
+
 ## Continuous Integration
 
 <div align = "center">
@@ -57,6 +78,7 @@ On 2026-11-26 the default run took about 7 seconds: 75 tests, 10 of them skipped
 | Workflow | Runs On | Does |
 | :---: | :---: | --- |
 | `tests.yml` | Push and pull request to `master` | `unittest` on Python 3.12, 3.13, and 3.14 |
+| `tests.yml`, job `code-environment` | Push and pull request to `master` | The suite of `/code-environment-setup` on Ubuntu, macOS, and Windows, and once on Python 3.9, with flake8 on its scripts |
 | `linting.yml` | Push and pull request to `master` | Two flake8 passes on Python 3.12 to 3.14 |
 | `security.yml` | Push and pull request to `master` | `bandit` on `polyskills/` without the tests, then `pip-audit` |
 | `publish.yml` | A published GitHub release | Builds the distributions and publishes them to PyPI (see `release.md`) |
@@ -71,7 +93,8 @@ On 2026-11-26 the default run took about 7 seconds: 75 tests, 10 of them skipped
 
   * Only `E9`, `F63`, `F7`, and `F82` fail the lint build. The second pass reports at 127 columns and never fails,
     although `.flake8` sets 88.
-  * `.flake8` excludes `extensions/`, `docs/`, and `.claude/`, so CI lints only the package.
+  * `.flake8` excludes `extensions/`, `docs/`, and `.claude/`, so `linting.yml` lints only the package. The job
+    `code-environment` names the scripts of its command and replaces that list.
   * `bandit` skips the tests, because their dummy tokens trip false positives.
 
 </div>

@@ -8,7 +8,7 @@
 
 Inherit the original skill and the general rules, and extend them with the rules below for Microsoft SQL Server (T-SQL)
 and Azure SQL. The rules target SQL Server 2016 SP1 and later, which adds `CREATE OR ALTER`, and call out the features
-that need a newer release. Every file keeps the block comment header of `SKILL.md`, and the 4-space indentation and the
+that need a newer release. Every file keeps the block comment header of `SKILL.md`, and the indentation and the
 leading-comma style of `general.md`.
 
 ## Getting Started

@@ -19,8 +19,14 @@ checkout path. `CLAUDE.md` imports it, so it loads on every request: keep it sho
   * Tasks, gaps, and risks each get their own checklist, grouped under dated headings, newest first, with every item
     marked `[RED]`, `[YELLOW]`, or `[GREEN]` and sorted in that order within a date. Asked on 2026-12-07 for
     `/vendor-agnostic`.
-  * Never normalize line endings or flag CRLF and LF as a problem: git handles them, and the owner works on both
-    Windows and Linux. Leave each file's endings as they are. Asked on 2026-12-07.
+  * Line endings, indentation, and trailing whitespace follow `.gitattributes` and `.editorconfig`: LF everywhere, CRLF
+    for Windows-native files. Convert files only through `/code-environment-setup`, after a yes. Until this repository
+    has had that run, leave each file's endings as they are. Decided on 2026-12-26; it replaces the rule of 2026-12-07
+    never to normalize them.
+  * A template is named after the file it becomes, with `.template` at the end and a leading dot kept, such as
+    `.gitignore.template`. Asked on 2026-12-26.
+  * The owner writes `LICENSE`, `CODEOWNERS`, and pull request templates by hand: no extension creates them. Asked on
+    2026-12-26.
   * The rules of a flag or parameter that changes what a skill, a command, or a hook script does (such as
     `--full-suite`, `--clean-tasks`, or `--no-verify`) live in `rules/`, not in `references/`, which only extends the
     skill's own guidance. Asked on 2026-12-07 for the two code format skills, and on 2026-12-08 for the Better Comments
@@ -67,6 +73,16 @@ checkout path. `CLAUDE.md` imports it, so it loads on every request: keep it sho
     See `extensions/commands.md`.
   * 2026-12-24: `/vendor-agnostic` keeps the pages of routes in `docs/backend/routes/`, no longer in `docs/routes/`,
     also inside the folder of an application. `middleware/` stays beside `backend/`.
+
+  * 2026-12-26: `/code-environment-setup` is a command for any user, so no text in it names a person, a machine, or a
+    private project. It creates the files first and repairs second, and never changes code: where code would have to
+    change, it asks. It writes only the blocks of languages in use, and asks in a new project. It always asks which hook
+    to write: `.pre-commit-config.yaml` by default, `prek.toml` only on request and after its gaps were named. It never
+    runs `git config` and never writes an editor setting; it prints the command and the user runs it.
+  * 2026-12-26: its Dependabot template uses the label `bot/dependabot` with one of `dependencies/docker`,
+    `dependencies/ghactions`, `dependencies/pip`, or `dependencies/pre-commit`, a weekly schedule, and a `cooldown` of
+    7 days. In `.gitignore`, the templates of Toptal come first, and a rule for a secret is added only where they do not
+    cover it.
 
 ## Open Items
 

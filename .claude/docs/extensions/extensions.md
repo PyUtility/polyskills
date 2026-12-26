@@ -36,6 +36,10 @@ here is built. The files are Markdown, templates, and a few scripts, read by Cla
     `reference/` in older skills, and is read only when a step needs it. The rules of a flag or parameter that changes
     what an extension does, such as `--full-suite` or `--clean-tasks`, live in `rules/` and are read only when the user
     gives it.
+  * A template is named after the file it becomes, with `.template` at the end and a leading dot kept, such as
+    `.gitignore.template`. The owner asked for this on 2026-12-26.
+  * An extension with a script may hold its tests in `tests/`, as the hooks and `/code-environment-setup` do. The tests
+    build their fixtures at run time.
   * Each kind has a `README.md` index with one Shields.io badge per extension, and the root `README.md` has a count
     badge per kind: `HOOKS`, `SKILLS`, `AGENTS`, and `COMMANDS`. Adding, renaming, or removing an extension updates
     both in the same change.

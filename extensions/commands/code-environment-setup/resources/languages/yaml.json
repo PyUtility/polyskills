@@ -1,0 +1,27 @@
+{
+  "title": "YAML",
+  "order": 120,
+  "extensions": [
+    "yaml",
+    "yml"
+  ],
+  "names": [],
+  "any_case": false,
+  "attributes": "text=auto",
+  "also": [],
+  "end_of_line": "lf",
+  "indent": 2,
+  "tabs": "spaces",
+  "trim": true,
+  "properties": {},
+  "reader": "lines",
+  "content": [
+    "(^|[\\s:-])[|>][-+0-9]*[ \\t]*(#.*)?$"
+  ],
+  "tokens": "(?<!\\S)#[^\\n]*|(?P<text>'[^']*'|\\\"(?:\\\\[\\s\\S]|[^\\\"\\\\])*\\\")",
+  "gitignore": [],
+  "vscode": [],
+  "editor": [
+    "yaml"
+  ]
+}

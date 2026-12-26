@@ -73,6 +73,16 @@ MIRRORED_TEMPLATES : tuple[tuple[str, str], ...] = (
         "commands/vendor-agnostic/resources/docs/decisions/"
         "XXXXX-imperative-title.md.template"
     ),
+    (
+        "skills/python-code-format/resources/.flake8.template",
+        "commands/code-environment-setup/resources/linters/"
+        ".flake8.template"
+    ),
+    (
+        "skills/python-code-format/resources/mypy.ini.template",
+        "commands/code-environment-setup/resources/linters/"
+        "mypy.ini.template"
+    ),
 )
 
 
@@ -357,7 +367,9 @@ class TestMirrors(unittest.TestCase):
     def test_mirrored_templates_are_identical(self) -> None:
         """
         The decision templates of ``/vendor-agnostic`` are byte-for-byte
-        copies of the ``make-adr`` templates.
+        copies of the ``make-adr`` templates, and the two Python
+        templates of ``/code-environment-setup`` of those of
+        ``python-code-format``.
         """
 
         for owner, copy in MIRRORED_TEMPLATES:

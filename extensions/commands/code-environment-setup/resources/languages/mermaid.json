@@ -1,0 +1,25 @@
+{
+  "title": "Mermaid",
+  "order": 15,
+  "extensions": [
+    "mmd",
+    "mermaid"
+  ],
+  "names": [],
+  "any_case": false,
+  "attributes": "text=auto",
+  "also": [],
+  "end_of_line": "lf",
+  "indent": 2,
+  "tabs": "spaces",
+  "trim": true,
+  "properties": {},
+  "reader": "lines",
+  "content": [],
+  "tokens": "",
+  "gitignore": [],
+  "vscode": [],
+  "editor": [
+    "mermaid"
+  ]
+}

@@ -6,9 +6,9 @@
 
 <div align = "justify">
 
-`extensions/commands/<name>/` holds commands: skills that only the user starts by name. There are two,
-`/vendor-agnostic` and `/park-and-replay`. Read this before changing one or adding a command. The guide for users is
-`extensions/commands/README.md`.
+`extensions/commands/<name>/` holds commands: skills that only the user starts by name. There are three,
+`/code-environment-setup`, `/park-and-replay`, and `/vendor-agnostic`. Read this before changing one or adding a
+command. The guide for users is `extensions/commands/README.md`.
 
 ## How A Command Is Built
 
@@ -97,7 +97,43 @@ branch into the target after the user confirms.
   * `references/replay.md` holds the git commands of every step, tested on Git 2.56 on 2026-12-08.
     `git stash show --include-untracked` needs Git 2.32 or later, and the reference names the fallback.
 
+## The Code-Environment-Setup Command
+
+`/code-environment-setup` sets a repository up once, so that git, editors, one commit hook, and CI keep line endings,
+indentation, and trailing whitespace the same without an assistant. It is written for any user: no text in the folder
+names a person, a machine, or a private project.
+
+  * **The guard rail comes first.** In an existing file it changes only line endings, tabs at the start of a line,
+    trailing whitespace, and the final newline, after a yes. It never changes code, and asks where code would have to
+    change. `whitespace.py` proves that before a file is written.
+  * **Files first, then the repair**, each in a commit of its own, and the hook last. The owner set the order on
+    2026-12-26.
+  * **One record per language** in `resources/languages/<key>.json` feeds `.gitattributes`, `.editorconfig`, both hook
+    setups, the check of the VS Code settings, and the repair. Only the blocks of languages in use are written. A new
+    language needs one record and no code; `tests/test_languages.py` checks that the results agree.
+  * **The hook is always a question.** `.pre-commit-config.yaml` is the default. `prek.toml` needs a second yes after
+    its gaps were named. The two never exist together.
+  * **Templates** use `<<name>>` for a value and `#? name`, `#? not name`, and `#? end` around a part; `templates.py`
+    fills them. The part `#? note` of `.gitignore.template` is never written. `.gitignore` itself is fetched from Toptal
+    after a yes, and a rule for a secret is added only when git finds that nothing covers it.
+  * `linters/.flake8.template` and `linters/mypy.ini.template` are exact copies from `python-code-format`; change them
+    there first. `test_extensions.py` compares them.
+  * **Versions are pinned** in the templates of `resources/hooks/` and `resources/github/`, by commit hash where
+    possible. Raise them there, and the versions of `pre-commit`, `prek`, `pip-audit`, and `uv` in `github.py` and in
+    the audit template. The checksum of gitleaks belongs to its version.
+  * The script asks through a list: `look` prints open questions, `--set key=value` answers them, and the state lives in
+    the git folder. It opens `.env` and the VS Code settings only with their flags, and prints no line of a file.
+  * It writes no `LICENSE`, `CODEOWNERS`, or pull request template: the owner writes those by hand (2026-12-26).
+  * It uses only the standard library and has to run on Python 3.9. Its suite is described in `testing.md`.
+
 ## Pitfalls And Limits
+
+  * In `/code-environment-setup`, `git check-ignore` refuses to run with `GIT_LITERAL_PATHSPECS`, which `repository.py`
+    sets for every other call. A failing git call has to stop the run: read as "nothing found", it once switched a
+    safety check off.
+  * File names of an untrusted repository reach generated files. Pass them through `plain` in `templates.py`, `_literal`
+    in `hooks.py`, or `escape` in `attributes.py`; a line break in a folder name could otherwise add a step to a
+    workflow.
 
   * `check.sh` checks the repository it runs in (`git rev-parse --show-toplevel`). Test a change in a scratch git
     repository, not in this one.

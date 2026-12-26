@@ -1,0 +1,27 @@
+{
+  "title": "Windows",
+  "order": 100,
+  "extensions": [
+    "reg",
+    "vbs",
+    "wsf",
+    "inf",
+    "sln",
+    "vcxproj"
+  ],
+  "names": [],
+  "any_case": true,
+  "attributes": "text=auto eol=crlf",
+  "also": [],
+  "end_of_line": "crlf",
+  "indent": null,
+  "tabs": "keep",
+  "trim": false,
+  "properties": {},
+  "reader": "lines",
+  "content": [],
+  "tokens": "",
+  "gitignore": [],
+  "vscode": [],
+  "editor": []
+}

@@ -1,0 +1,4 @@
+# Created by code-environment-setup
+@{
+    Severity = @('Error', 'Warning')
+}

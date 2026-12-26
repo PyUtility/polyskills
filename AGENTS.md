@@ -75,10 +75,10 @@ Pick whichever path matches your Codex build:
      [`extensions/skills/`](./extensions/skills/) into `~/.codex/skills/` (user-level) or
      `.agents/skills/` (project-level); Codex discovers `SKILL.md` files there at startup.
 
-The plugin ships the skills only. The two commands, `/vendor-agnostic` and `/park-and-replay`, live in
-[`extensions/commands/`](./extensions/commands/), and each is a skill folder too: install one with the CLI
-(`--source ./extensions/commands --name <command>`) or copy it as above, then start it with `$vendor-agnostic` or
-`$park-and-replay`. Each `agents/openai.yaml` keeps Codex from starting its command on its own.
+The plugin ships the skills only. The three commands, `/code-environment-setup`, `/park-and-replay`, and
+`/vendor-agnostic`, live in [`extensions/commands/`](./extensions/commands/), and each is a skill folder too: install
+one with the CLI (`--source ./extensions/commands --name <command>`) or copy it as above, then start it by its name with
+a `$`, such as `$code-environment-setup`. Each `agents/openai.yaml` keeps Codex from starting its command on its own.
 
 ## 🔗 References
 

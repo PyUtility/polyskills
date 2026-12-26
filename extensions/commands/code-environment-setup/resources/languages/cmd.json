@@ -1,0 +1,28 @@
+{
+  "title": "CMD",
+  "order": 80,
+  "extensions": [
+    "bat",
+    "cmd"
+  ],
+  "names": [],
+  "any_case": true,
+  "attributes": "text=auto eol=crlf",
+  "also": [],
+  "end_of_line": "crlf",
+  "indent": 4,
+  "tabs": "spaces",
+  "trim": true,
+  "properties": {},
+  "reader": "lines",
+  "content": [
+    "(?i)^\\s*@?(set|echo)\\b.*[ \\t]+$",
+    "\\^[ \\t]+$"
+  ],
+  "tokens": "",
+  "gitignore": [],
+  "vscode": [],
+  "editor": [
+    "bat"
+  ]
+}

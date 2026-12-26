@@ -1,0 +1,28 @@
+{
+  "title": "CSS",
+  "order": 50,
+  "extensions": [
+    "css",
+    "scss"
+  ],
+  "names": [],
+  "any_case": false,
+  "attributes": "text=auto diff=css",
+  "also": [],
+  "end_of_line": "lf",
+  "indent": 2,
+  "tabs": "spaces",
+  "trim": true,
+  "properties": {},
+  "reader": "lines",
+  "content": [
+    "\\\\\\n"
+  ],
+  "tokens": "",
+  "gitignore": [],
+  "vscode": [],
+  "editor": [
+    "css",
+    "scss"
+  ]
+}

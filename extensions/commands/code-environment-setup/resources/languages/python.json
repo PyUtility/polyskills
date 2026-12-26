@@ -1,0 +1,33 @@
+{
+  "title": "Python",
+  "order": 20,
+  "extensions": [
+    "py",
+    "pyi",
+    "pyw"
+  ],
+  "names": [],
+  "any_case": false,
+  "attributes": "text=auto diff=python",
+  "also": [
+    "*.pkl binary",
+    "*.pickle binary"
+  ],
+  "end_of_line": "lf",
+  "indent": 4,
+  "tabs": "spaces",
+  "trim": true,
+  "properties": {},
+  "reader": "python",
+  "content": [],
+  "tokens": "",
+  "gitignore": [
+    "python"
+  ],
+  "vscode": [
+    "ms-python.python"
+  ],
+  "editor": [
+    "python"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "JS",
+  "order": 60,
+  "extensions": [
+    "js",
+    "mjs",
+    "cjs",
+    "jsx",
+    "ts",
+    "mts",
+    "cts",
+    "tsx"
+  ],
+  "names": [],
+  "any_case": false,
+  "attributes": "text=auto",
+  "also": [
+    "*.map text=auto linguist-generated=true"
+  ],
+  "end_of_line": "lf",
+  "indent": 2,
+  "tabs": "spaces",
+  "trim": true,
+  "properties": {},
+  "reader": "lines",
+  "content": [
+    "`[^`]*\\n[^`]*`",
+    "\\\\\\n"
+  ],
+  "tokens": "",
+  "gitignore": [
+    "node"
+  ],
+  "vscode": [],
+  "editor": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ]
+}

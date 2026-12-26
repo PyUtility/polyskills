@@ -1,0 +1,7 @@
+# Created by code-environment-setup
+# Prettier would rewrite the list style and the tables of Markdown
+*.md
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+<<folders>>

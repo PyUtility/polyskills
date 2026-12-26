@@ -62,8 +62,8 @@ both stay in the target file:
 ## Changes Inside The File
 
 Apply the house style to the code the request changes, and leave the rest of the file as it is unless the user asks.
-When the file is indented with tabs, ask before re-indenting it: tabs and spaces mixed in one block can raise
-`TabError`.
+When the file is indented in another way than `.editorconfig` sets for it (4 spaces without one), ask before
+re-indenting it: tabs and spaces mixed in one block can raise `TabError`.
 
 ## Scripts
 

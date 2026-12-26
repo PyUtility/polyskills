@@ -1,0 +1,26 @@
+{
+  "title": "DBML",
+  "order": 35,
+  "extensions": [
+    "dbml"
+  ],
+  "names": [],
+  "any_case": false,
+  "attributes": "text=auto",
+  "also": [],
+  "end_of_line": "lf",
+  "indent": 2,
+  "tabs": "spaces",
+  "trim": true,
+  "properties": {},
+  "reader": "lines",
+  "content": [
+    "'''"
+  ],
+  "tokens": "",
+  "gitignore": [],
+  "vscode": [],
+  "editor": [
+    "dbml"
+  ]
+}

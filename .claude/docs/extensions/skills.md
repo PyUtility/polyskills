@@ -54,6 +54,10 @@ each other's files:
     the rows it uses word for word.
   * `make-adr` owns decision records, and `/vendor-agnostic` keeps exact copies of its two templates. Change them in
     `make-adr` first, then copy them over; see `extensions/commands.md`.
+  * `python-code-format` owns `.flake8.template` and `mypy.ini.template`, and `/code-environment-setup` keeps exact
+    copies of both. Change them in the skill first, then copy them over.
+  * The three code format skills follow the indentation of `.editorconfig` with the same sentence, word for word, from
+    `extensions/layout.md`, and keep their own default for a repository without that file.
   * `make-adr` and `extend-init` find the decisions directory with the same sentence, word for word, from
     `extensions/layout.md`.
   * `python-code-format` and `sql-code-format` run their agent suites (`extensions/agents/python/`,

@@ -1,0 +1,27 @@
+{
+  "title": "JSON",
+  "order": 110,
+  "extensions": [
+    "json",
+    "jsonc",
+    "json5"
+  ],
+  "names": [],
+  "any_case": false,
+  "attributes": "text=auto",
+  "also": [],
+  "end_of_line": "lf",
+  "indent": 2,
+  "tabs": "spaces",
+  "trim": true,
+  "properties": {},
+  "reader": "json",
+  "content": [],
+  "tokens": "",
+  "gitignore": [],
+  "vscode": [],
+  "editor": [
+    "json",
+    "jsonc"
+  ]
+}

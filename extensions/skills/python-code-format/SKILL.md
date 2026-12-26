@@ -22,8 +22,9 @@ files. The skill is to be used when you are working with a `*.py` file extension
 
 ## Getting Started
 
-Before making any change to a `*.py` file, always use 4 spaces indentation (mandatory). Always use production style
-coding, and try to reuse already existing code (DRY principle of coding).
+The default indentation is 4 spaces. Indent with what `.editorconfig` sets for the file, or with the default of this
+skill without one, and never write a tab unless `.editorconfig` asks for it. Always use production style coding, and try
+to reuse already existing code (DRY principle of coding).
 
   1. Read the **entire** target file first - understand context, imports, and existing style.
   2. Always follow the PEP 8 standard to write production grade code. Where this skill or the project `.flake8` differs
@@ -488,7 +489,7 @@ can be easily extended.
   - [ ] Does every public method/class/function have a reST-style docstring?
   - [ ] Is there no em dash (`—`) in code, comments, or docstrings?
   - [ ] Are private methods prefixed with a single underscore (`_method`), never wrapped as `__method__`?
-  - [ ] Is indentation consistently 4 spaces?
+  - [ ] Is indentation consistently what `.editorconfig` sets for the file, or 4 spaces without one?
   - [ ] Are lines within the 70-character limit (up to a max. of 88 characters only for long words and links)?
   - [ ] Is PEP production style with DRY principle followed in writing code?
   - [ ] Is every value in the narrowest scope that uses it, with no global variable (constants and configuration only in

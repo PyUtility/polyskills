@@ -1,0 +1,13 @@
+# Created by code-environment-setup
+extends: default
+rules:
+  braces: { max-spaces-inside: 1 }
+  comments: { min-spaces-from-content: 1 }
+  document-start: disable
+  indentation: { spaces: <<width>> }
+  line-length: disable
+  truthy: { check-keys: false }
+#? ignored
+ignore:
+<<ignores>>
+#? end

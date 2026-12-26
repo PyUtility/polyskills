@@ -1,0 +1,179 @@
+# Created by code-environment-setup. Works with both pre-commit and prek
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-illegal-windows-names
+      - id: detect-private-key
+#? yaml
+      - id: check-yaml
+        # Checks the syntax only and never prints a value
+        args: [--unsafe]
+#? end
+#? toml
+      - id: check-toml
+#? end
+
+#? secrets
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
+    hooks:
+      - id: gitleaks
+        always_run: true
+#? end
+
+#? repairs
+  - repo: local
+    hooks:
+      - id: utf-16
+        name: UTF-16 file, save it as UTF-8 or exclude it
+        language: pygrep
+        entry: '\A(?!\xff\xfe|\xfe\xff)(?!.*\x00)'
+        args: [--negate, --multiline]
+        files: '<<repaired>>'
+<<exclude>>
+        fail_fast: true
+#? sql
+      - id: copy-data
+        name: SQL file with COPY data, exclude it from the repairs
+        language: pygrep
+        entry: '(?i)^\s*COPY\b.*\bFROM\s+stdin'
+        files: '<<sql-files>>'
+<<exclude>>
+        fail_fast: true
+#? end
+#? stop-tabs
+      - id: shell-tabs
+        name: tab at the start of a line in a shell script, decide by hand
+        language: pygrep
+        entry: '\A(?!.*^ *\t)'
+        args: [--negate, --multiline]
+        files: '<<stop-tabs-files>>'
+<<exclude>>
+#? end
+#? python
+      - id: python-text
+        name: Python text that a repair would change, clean it by hand or exclude it
+        language: python
+        entry: |
+          python -I -X utf8 -W ignore -c "
+<<python-text>>"
+        files: '<<python-files>>'
+<<exclude>>
+        fail_fast: true
+#? end
+#? tabs
+      - id: leading-tabs
+        name: tabs at the start of a line to spaces
+        language: python
+        entry: |
+          python -I -X utf8 -c "
+<<leading-tabs>>"
+        files: '<<tabs-files>>'
+<<exclude>>
+#? end
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        files: '<<repaired>>'
+<<exclude>>
+      - id: end-of-file-fixer
+        files: '<<repaired>>'
+<<exclude>>
+#? crlf
+      - id: mixed-line-ending
+        args: [--fix=crlf]
+        files: '<<crlf-files>>'
+<<exclude>>
+#? end
+#? end
+
+#? notebooks
+  - repo: https://github.com/kynan/nbstripout
+    rev: 512fa4ac6e4674f3a748e7dd5a546c037ec39edf # frozen: 0.9.2
+    hooks:
+      - id: nbstripout
+<<notebook-exclude>>
+#? end
+
+#? sqlfluff
+  - repo: https://github.com/sqlfluff/sqlfluff
+    rev: 5e6c6e8b3ad21f038c1b5c6233f09b55a990140b # frozen: 4.6.1
+    hooks:
+      - id: sqlfluff-lint
+<<exclude>>
+#? end
+
+#? shellcheck
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: 8dc88d495a00d8777322d609d3bbeb32fe16bfda # frozen: v0.12.0.1
+    hooks:
+      - id: shellcheck
+<<exclude>>
+#? end
+
+#? markdownlint
+  - repo: https://github.com/DavidAnson/markdownlint-cli2
+    rev: f9ea9a3fc0aa417e7aa0eef0d2477acbc75278c3 # frozen: v0.25.0
+    hooks:
+      - id: markdownlint-cli2
+<<exclude>>
+#? end
+
+#? yamllint
+  - repo: https://github.com/adrienverge/yamllint
+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530 # frozen: v1.38.0
+    hooks:
+      - id: yamllint
+<<exclude>>
+#? end
+
+#? zizmor
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8 # frozen: v1.33.1
+    hooks:
+      - id: zizmor
+#? end
+
+#? oxlint
+  - repo: https://github.com/oxc-project/mirrors-oxlint
+    rev: 20e965ccab2bf65a0c540744b97a5ce79eae36a3 # frozen: v1.99.0
+    hooks:
+      - id: oxlint
+<<exclude>>
+#? end
+
+#? flake8
+  - repo: https://github.com/PyCQA/flake8
+    rev: 1c7fec1973ed3a7c192dbe1e96906fbbd1dbe49e # frozen: 7.5.0
+    hooks:
+      - id: flake8
+<<exclude>>
+#? end
+
+#? own-programs
+  - repo: local
+    hooks:
+#? prettier
+      - id: prettier
+        name: prettier, the version of the project
+        language: system
+        entry: npx --no-install prettier --check --ignore-unknown
+        files: '<<prettier-files>>'
+<<exclude>>
+#? end
+#? mypy
+      - id: mypy
+        name: mypy, in the environment of the project
+        language: system
+        entry: mypy
+        pass_filenames: false
+        types_or: [python, pyi]
+#? end
+#? end

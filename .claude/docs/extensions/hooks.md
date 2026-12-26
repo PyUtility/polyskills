@@ -74,7 +74,7 @@ ran in WSL with dash on 2026-11-30, before the default path changed.
 
   * The folder names hold spaces and parentheses, so quote them in every command.
   * CI runs neither suite, nor flake8 on these folders, because `.flake8` excludes `extensions/`. Run them by hand.
-  * `.gitattributes` keeps `*.sh` on LF line endings. A script checked out with CRLF fails in `sh`.
+  * Line endings follow `.gitattributes`, which keeps `*.sh` on LF. A script checked out with CRLF fails in `sh`.
   * A new hook needs a folder named after its tool, a `README.md` that says when it runs and how to call it, a badge and
     a row in `extensions/hooks/README.md`, and the `HOOKS` count badge of the root `README.md`.
 

@@ -22,13 +22,24 @@ item waits for the owner. Remove an item once it is resolved.
       * Whether Codex limits a skill description to 500 characters. Every description is under 1,024, but 11 of the
         13 are over 500, all but `dbml-code-format` and `python-code-format`.
       * Whether the `skills` key of the Codex plugin manifest takes a list. If it does, `./commands/` can ship
-        both commands; `AGENTS.md` documents a manual install until then.
+        the three commands; `AGENTS.md` documents a manual install until then.
       * Whether Claude Code resolves the plugin's scoped agent ids, such as `llm-essentials:python:<name>`, when a
         body names the bare agent. Check with `/agents` after installing the plugin.
       * The MySQL 8.4 behaviour of the corrected `mysql.md` DDL, and whether Cursor lists agents in subfolders.
   * **The `tests/__init__.py` of the Better Comments hook (2026-12-08).** `python-code-format` underlines the title
     of a top `__init__.py` with `=` and of a sub-package with `-`. The hook folder is not a package, so `tests/` is a
     top package and keeps `=`, yet it has no `__version__`, which the top snippet asks for.
+
+  * **`/code-environment-setup` on Windows (2026-12-26).** The suite ran on macOS only. Before the command is announced
+    as ready for Windows, run `machine` and `check` there, make one edit each in VS Code, Notepad++, SQL Server
+    Management Studio, pgAdmin, and Jupyter, and commit from the VS Code button. `git diff --stat` has to show only the
+    edited lines.
+  * **The generated workflows on GitHub (2026-12-26).** Their scripts ran in a local shell, and zizmor accepts the
+    files, but neither workflow has run on GitHub yet.
+  * **Adaptive formatting in SQL Server Management Studio (2026-12-26).** Visual Studio has the option under Text Editor
+    > Advanced. Its place in Management Studio is not confirmed.
+  * **This repository has not been repaired (2026-12-26).** Git stores 163 of its files with CRLF. The first use of
+    `/code-environment-setup` here waits until the command is committed.
 
 ## Known Defects
 

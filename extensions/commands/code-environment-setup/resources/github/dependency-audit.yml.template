@@ -1,0 +1,66 @@
+# Created by code-environment-setup. Looks for known security holes in the
+# libraries and changes no version. The weekly run fails when it finds one
+name: Dependency Audit
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  push:
+    paths:
+<<paths>>
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+#? python
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "<<python-version>>"
+      - name: Python libraries
+        shell: bash
+        env:
+          # After a changed dependency file it only reports
+          REPORT_ONLY: ${{ github.event_name == 'push' }}
+        run: |
+          python -m pip install pip-audit==2.10.1<<python-tools>>
+          code=0
+<<python-commands>>
+          if [ "$REPORT_ONLY" = true ] && [ "$code" != 0 ]; then
+            echo "::warning::A library has a known security hole, see the log"
+            exit 0
+          fi
+          exit "$code"
+#? end
+
+#? npm
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "<<node-version>>"
+      - name: npm libraries
+        shell: bash
+        env:
+          # After a changed dependency file it only reports
+          REPORT_ONLY: ${{ github.event_name == 'push' }}
+        run: |
+          code=0
+<<npm-commands>>
+          if [ "$REPORT_ONLY" = true ] && [ "$code" != 0 ]; then
+            echo "::warning::A library has a known security hole, see the log"
+            exit 0
+          fi
+          exit "$code"
+#? end

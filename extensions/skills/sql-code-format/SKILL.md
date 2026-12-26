@@ -294,7 +294,8 @@ database flavors.
   - [ ] Is the file in the right schema directory and loaded from `initialize.sql` in the right order?
   - [ ] Is every DDL statement guarded, every seed an upsert, and every table change a dated migration?
   - [ ] Are column names and types on separate indented lines in `CREATE` statements?
-  - [ ] Does the file use 4 spaces indentation and keep lines within 70 characters (never past 80)?
+  - [ ] Does the file use the indentation `.editorconfig` sets for it, or 4 spaces without one, and keep lines within 70
+    characters (never past 80)?
   - [ ] Do all foreign keys have explicit `ON UPDATE` and `ON DELETE` action specified?
   - [ ] Are all object names singular, ≤30 characters (recommended ≤25), with the suffixes and prefixes of this skill?
   - [ ] Did I avoid every index the user did not explicitly ask for?

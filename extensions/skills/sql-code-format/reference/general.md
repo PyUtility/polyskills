@@ -126,7 +126,8 @@ modification does not follow the rules, modify the content along with the reques
   * Name an error by a human-readable condition (a PostgreSQL condition name, a MySQL declared condition, or a named
     MS-SQL variable). Write a raw error code (a five-character SQLSTATE or an error number) only when the flavor offers
     nothing else, and then add a short comment that says what it is.
-  * All SQL file must have a consistent 4 spaces indentation style.
+  * The default indentation is 4 spaces, the same in the whole file. Indent with what `.editorconfig` sets for the file,
+    or with the default of this skill without one, and never write a tab unless `.editorconfig` asks for it.
   * Never commit a password, a key, or a connection secret in any SQL file - pass it in from the secret store of the
     pipeline at run time.
   * Do not add inline comments unless there is a new field added or removed or functionality is changed.

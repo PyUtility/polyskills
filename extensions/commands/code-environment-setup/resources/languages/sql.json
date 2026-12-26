@@ -1,0 +1,33 @@
+{
+  "title": "SQL",
+  "order": 30,
+  "extensions": [
+    "sql"
+  ],
+  "names": [],
+  "any_case": false,
+  "attributes": "text=auto",
+  "also": [],
+  "end_of_line": "lf",
+  "indent": 4,
+  "tabs": "spaces",
+  "trim": true,
+  "properties": {
+    "indentation_mode": "Spaces",
+    "indentation_size": "{indent}",
+    "format_on_save": "false"
+  },
+  "reader": "lines",
+  "content": [
+    "\\$\\w*\\$",
+    "(?i)^\\s*COPY\\b.*\\bFROM\\s+stdin"
+  ],
+  "tokens": "--[^\\n]*|/\\*[\\s\\S]*?\\*/|(?P<text>'(?:[^']|'')*'|\\\"[^\\\"]*\\\"|`[^`]*`)",
+  "gitignore": [],
+  "vscode": [
+    "ms-mssql.mssql"
+  ],
+  "editor": [
+    "sql"
+  ]
+}

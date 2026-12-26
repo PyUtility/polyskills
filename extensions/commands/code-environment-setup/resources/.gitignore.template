@@ -1,0 +1,27 @@
+#? note
+This part is a note and never reaches a project.
+
+The main part of .gitignore is not kept here. The command fetches it live, after
+a yes, from the generator of Toptal, with one name for each operating system,
+language, and editor in use, for example:
+
+    https://www.toptal.com/developers/gitignore/api/windows,macos,linux,dotenv,python
+
+Below are only rules for secrets. The command asks git which of them the answer
+of Toptal and the present file cover already, and writes the others. A rule that
+starts with an exclamation mark is written only when the file it names would be
+hidden otherwise.
+#? end
+### Secrets ###
+# Added by code-environment-setup: not covered by the templates of Toptal
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*

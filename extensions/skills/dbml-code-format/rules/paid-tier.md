@@ -12,7 +12,7 @@ Code, `$dbml-code-format --paid-tier` in Codex). Without the flag the skill writ
 It holds the syntax for the DBML constructs that this skill treats as paid-tier on
 [dbdiagram.io](https://dbml.dbdiagram.io/home) (see section 11 of [`general.md`](../reference/general.md)): enums,
 colors and sticky notes. Everything in `general.md` and every house rule of `SKILL.md` still applies: lowercase syntax,
-2-space indentation, constraint names in `//` comments, inline refs, and the table note template.
+the indentation, constraint names in `//` comments, inline refs, and the table note template.
 
 The `@dbml/core` parser reads table group notes and colors only in its `dbmlv2` mode:
 `new Parser().parse(source, 'dbmlv2')`. Every example below parses there.

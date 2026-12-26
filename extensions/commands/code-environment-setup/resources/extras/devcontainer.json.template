@@ -1,0 +1,14 @@
+{
+  "name": "<<project>>",
+#? image
+  "image": "<<image>>"
+#? end
+#? dockerfile
+  "build": { "dockerfile": "<<dockerfile>>", "context": ".." }
+#? end
+#? service
+  "dockerComposeFile": "../compose.yaml",
+  "service": "<<service>>",
+  "workspaceFolder": "/workspaces/<<project>>"
+#? end
+}

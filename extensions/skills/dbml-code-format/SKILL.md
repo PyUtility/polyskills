@@ -83,10 +83,11 @@ master list of external data providers that populate transactional tables.
 '''
 ```
 
-## Indentation - 2 Spaces (Mandatory)
+## Indentation - 2 Spaces By Default
 
-Use **2 spaces** for every level of indentation throughout the `.dbml` file.
-Never use tabs. This applies to:
+The default is **2 spaces** for every level of indentation throughout the `.dbml` file. Indent with what `.editorconfig`
+sets for the file, or with the default of this skill without one, and never write a tab unless `.editorconfig` asks for
+it. This applies to:
 
   * Column definitions inside a `table { }` block.
   * Settings and entries inside `indexes { }` blocks.
@@ -372,7 +373,7 @@ free-tier violations, and add or change them only with `--paid-tier`.
 ## Quick Checklist Before Generating DBML
 
   - [ ] Does the file start with a `project` block with `database_type` and multi-line `note`?
-  - [ ] Is indentation consistently 2 spaces (no tabs) at every level?
+  - [ ] Is indentation at every level what `.editorconfig` sets for the file, or 2 spaces (no tabs) without one?
   - [ ] Are all keywords and settings in lowercase?
   - [ ] Do `note:` blocks use Title Case for headings and Sentence case for body text (not all-lowercase)?
   - [ ] Is every table prefixed with its schema (`schema.table_name`)?

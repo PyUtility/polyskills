@@ -1,0 +1,30 @@
+{
+  "title": "Makefile",
+  "order": 150,
+  "extensions": [
+    "mk"
+  ],
+  "names": [
+    "Makefile",
+    "makefile",
+    "GNUmakefile"
+  ],
+  "any_case": false,
+  "attributes": "text=auto",
+  "also": [],
+  "end_of_line": "lf",
+  "indent": "tab",
+  "tabs": "keep",
+  "trim": true,
+  "properties": {},
+  "reader": "lines",
+  "content": [
+    "^[^\\t#\\n]*=.*[ \\t]+$",
+    "\\\\[ \\t]+$",
+    "^\\s*define\\b"
+  ],
+  "tokens": "",
+  "gitignore": [],
+  "vscode": [],
+  "editor": []
+}

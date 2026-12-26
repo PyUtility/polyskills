@@ -1,0 +1,29 @@
+{
+  "title": "TOML And INI",
+  "order": 130,
+  "extensions": [
+    "toml",
+    "ini",
+    "cfg"
+  ],
+  "names": [
+    ".flake8",
+    ".sqlfluff"
+  ],
+  "any_case": false,
+  "attributes": "text=auto",
+  "also": [],
+  "end_of_line": "lf",
+  "indent": 4,
+  "tabs": "spaces",
+  "trim": true,
+  "properties": {},
+  "reader": "lines",
+  "content": [
+    "'''|\\\"\\\"\\\""
+  ],
+  "tokens": "",
+  "gitignore": [],
+  "vscode": [],
+  "editor": []
+}

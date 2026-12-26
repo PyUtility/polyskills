@@ -1,0 +1,28 @@
+{
+  "title": "Go",
+  "order": 155,
+  "extensions": [
+    "go"
+  ],
+  "names": [],
+  "any_case": false,
+  "attributes": "text=auto",
+  "also": [],
+  "end_of_line": "lf",
+  "indent": "tab",
+  "tabs": "keep",
+  "trim": true,
+  "properties": {},
+  "reader": "lines",
+  "content": [
+    "`[^`]*\\n[^`]*`"
+  ],
+  "tokens": "",
+  "gitignore": [
+    "go"
+  ],
+  "vscode": [
+    "golang.go"
+  ],
+  "editor": []
+}

@@ -7,10 +7,10 @@
 <div align = "justify">
 
 Several extensions read or write the same repository paths: `make-adr`, `/vendor-agnostic`, `extend-init`,
-`python-code-format`, `noadmin-auto-mode`, and the Tasks Checker hook. Each one must work when it is installed alone, so
-none of them reads another's files. They stay in sync by copying the same rows and sentences, word for word, from this
-page. `polyskills/tests/test_extensions.py` compares the copies, so change a row here first, then in every file it
-lists. This page ships with no extension.
+`python-code-format`, `noadmin-auto-mode`, `/code-environment-setup`, and the Tasks Checker hook. Each one must work
+when it is installed alone, so none of them reads another's files. They stay in sync by copying the same rows and
+sentences, word for word, from this page. `polyskills/tests/test_extensions.py` compares the copies, so change a row
+here first, then in every file it lists. This page ships with no extension.
 
 ## Paths
 
@@ -24,6 +24,8 @@ lists. This page ships with no extension.
 | `<docs>/gaps.md` | `extend-init` | Its own docs root (`docs=`), a layout that rivals `/vendor-agnostic` |
 | Router file | `make-adr`, `/vendor-agnostic`, `extend-init` | The **Recording A Setting** sentence below; `extend-init` routes from `CLAUDE.md` by design |
 | Coding assistant folders | `python-code-format` (`.flake8`, `mypy.ini`), `noadmin-auto-mode` (deny rules) | The **Coding Assistant Folders** list below |
+| `.flake8`, `mypy.ini` | `python-code-format`, `/code-environment-setup` | At the root. Whichever runs first writes the file, and the other keeps it |
+| `.gitattributes`, `.editorconfig` | `/code-environment-setup` writes them; the format skills and `/vendor-agnostic` follow them | At the root |
 | `plans/` | `noadmin-auto-mode` | Its default, unless the user or the project names another |
 
 </div>
@@ -53,6 +55,18 @@ Record it in `AGENTS.md` when that file exists, because every assistant reads it
 Mirrored in:
 
   * `extensions/skills/make-adr/SKILL.md`
+
+### Indentation
+
+```text
+Indent with what `.editorconfig` sets for the file, or with the default of this skill without one, and never write a tab unless `.editorconfig` asks for it.
+```
+
+Mirrored in:
+
+  * `extensions/skills/python-code-format/SKILL.md`
+  * `extensions/skills/sql-code-format/reference/general.md`
+  * `extensions/skills/dbml-code-format/SKILL.md`
 
 ## Coding Assistant Folders
 

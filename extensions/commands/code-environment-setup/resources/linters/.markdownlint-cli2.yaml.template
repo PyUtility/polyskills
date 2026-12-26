@@ -1,0 +1,23 @@
+# Created by code-environment-setup
+config:
+  MD004: false
+  MD007: false
+  MD013:
+    line_length: 128
+    heading_line_length: 128
+    code_blocks: false
+    tables: false
+  MD014: false
+  MD024:
+    siblings_only: true
+  MD029: false
+  MD033: false
+  MD038: false
+  MD041: false
+  MD049:
+    style: asterisk
+  MD059: false
+#? ignored
+ignores:
+<<ignores>>
+#? end

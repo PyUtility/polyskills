@@ -1,0 +1,9 @@
+import pathlib, re, sys
+bad = 0
+for f in map(pathlib.Path, sys.argv[1:]):
+    n = <<widths>>
+    code = rb'^[ \t]*(?:(?:[-*+]|\d+[.)])[ \t]+|>[ \t]?)*(`{3,}(?=[^`\n]*$)|~{3,}).*?(?:^[ \t>]*\1[`~]*[ \t\r]*$|\Z)|' if f.suffix in ('.md', '.markdown') else rb'()(?!)|'
+    b = f.read_bytes()
+    x = re.sub(rb'(?ms)' + code + rb'^ *\t[ \t]*(?=\S)', lambda m: m[0] if m[1] else m[0].expandtabs(n), b)
+    if x != b and b'\0' not in b: bad = f.write_bytes(x) and print('Fixing', f) or 1
+sys.exit(bad)

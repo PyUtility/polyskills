@@ -1,0 +1,23 @@
+{
+  "title": "CSV And TSV",
+  "order": 160,
+  "extensions": [
+    "csv",
+    "tsv"
+  ],
+  "names": [],
+  "any_case": false,
+  "attributes": "text=auto",
+  "also": [],
+  "end_of_line": "lf",
+  "indent": null,
+  "tabs": "keep",
+  "trim": false,
+  "properties": {},
+  "reader": "lines",
+  "content": [],
+  "tokens": "",
+  "gitignore": [],
+  "vscode": [],
+  "editor": []
+}

@@ -335,7 +335,8 @@ While the question is open, it stands in `docs/tasks/gaps.md`.
   * Rename with `git mv`, also when only the case changes (`architecture.md` to `ARCHITECTURE.md`). On Windows and macOS
     a plain rename is invisible to git, so Linux and CI keep the old name and every new link breaks there.
   * Quote every path. Repository paths hold spaces, brackets, and parentheses.
-  * Keep the line endings that `.gitattributes` asks for, and add no byte order mark.
+  * Line endings, indentation, encoding, and trailing whitespace follow `.gitattributes` and `.editorconfig`. Add no
+    byte order mark, and never convert a file by hand.
 
 ## Re-Pointing
 

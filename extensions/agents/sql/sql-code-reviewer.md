@@ -128,8 +128,9 @@ Findings below Low are dropped. The reviewer must aggressively prune to maximise
   * **Style** - against the project's own conventions and those of the flavor. When the project follows
     `sql-code-format`, also against its rules: the header block (description first, a 70-character box, description
     lines within 72; none in `seed/`), the triggers of a table grouped in `triggers/<table-name>.sql`, the naming
-    suffixes and prefixes, singular names within 30 characters (25 recommended), 4-space indentation, leading commas,
-    uppercase keywords, lines within 70 characters (never past 80), and no index the user did not ask for.
+    suffixes and prefixes, singular names within 30 characters (25 recommended), the indentation `.editorconfig` sets (4
+    spaces without one), leading commas, uppercase keywords, lines within 70 characters (never past 80), and no index
+    the user did not ask for.
 
 ## What NOT to Comment On
 

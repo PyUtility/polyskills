@@ -1,0 +1,24 @@
+{
+  "title": "Patches And Snapshots",
+  "order": 170,
+  "extensions": [
+    "patch",
+    "diff",
+    "snap"
+  ],
+  "names": [],
+  "any_case": false,
+  "attributes": "-text",
+  "also": [],
+  "end_of_line": "unset",
+  "indent": null,
+  "tabs": "keep",
+  "trim": false,
+  "properties": {},
+  "reader": "lines",
+  "content": [],
+  "tokens": "",
+  "gitignore": [],
+  "vscode": [],
+  "editor": []
+}

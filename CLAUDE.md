@@ -28,7 +28,8 @@ $ bandit -r polyskills/ -x polyskills/tests
 $ pip-audit
 ```
 
-Live tests against the GitHub API are opt-in, and each hook in `extensions/hooks/` has its own suite: see `testing.md`.
+Live tests are opt-in, and each hook in `extensions/hooks/` and the command `/code-environment-setup` have their own
+suites: see `testing.md`.
 
 ## Architecture
 

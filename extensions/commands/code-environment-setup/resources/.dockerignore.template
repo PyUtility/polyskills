@@ -1,0 +1,18 @@
+# Created by code-environment-setup
+#? git
+.git
+#? end
+.env
+.env.*
+!.env.example
+#? python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.mypy_cache/
+.pytest_cache/
+#? end
+#? js
+node_modules/
+#? end

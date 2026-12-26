@@ -1,0 +1,28 @@
+{
+  "title": "HTML",
+  "order": 40,
+  "extensions": [
+    "html",
+    "htm"
+  ],
+  "names": [],
+  "any_case": false,
+  "attributes": "text=auto diff=html",
+  "also": [],
+  "end_of_line": "lf",
+  "indent": 2,
+  "tabs": "spaces",
+  "trim": true,
+  "properties": {},
+  "reader": "lines",
+  "content": [
+    "(?i)<(pre|textarea)\\b",
+    "`[^`]*\\n[^`]*`"
+  ],
+  "tokens": "",
+  "gitignore": [],
+  "vscode": [],
+  "editor": [
+    "html"
+  ]
+}

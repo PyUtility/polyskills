@@ -1,0 +1,14 @@
+import ast, pathlib, re, sys
+def tree(b):
+    try: t = ast.parse(b)
+    except Exception: return ''
+    for n in ast.walk(t):
+        if isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant): n.value.value = None
+    return ast.dump(t)
+bad = 0
+for f in sys.argv[1:]:
+    b = pathlib.Path(f).read_bytes()
+    x = re.sub(rb'(?m)^ *\t[ \t]*(?=\S)', lambda m: m[0].expandtabs(<<python-width>>), b)
+    x = re.sub(rb'(?m)[ \t]+(?=\r?$)', b'', x)
+    if x != b and tree(b) and tree(x) != tree(b): bad = print(f) or 1
+sys.exit(bad)

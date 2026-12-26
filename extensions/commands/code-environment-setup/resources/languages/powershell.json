@@ -1,0 +1,37 @@
+{
+  "title": "PowerShell",
+  "order": 90,
+  "extensions": [
+    "ps1",
+    "psm1",
+    "psd1",
+    "ps1xml",
+    "pssc",
+    "psrc",
+    "cdxml"
+  ],
+  "names": [],
+  "any_case": true,
+  "attributes": "text=auto eol=crlf",
+  "also": [],
+  "end_of_line": "crlf",
+  "indent": 4,
+  "tabs": "spaces",
+  "trim": true,
+  "properties": {},
+  "reader": "lines",
+  "content": [
+    "@['\\\"]\\s*$",
+    "`[ \\t]+$"
+  ],
+  "tokens": "<#[\\s\\S]*?#>|#[^\\n]*|`[\\s\\S]|(?P<text>'(?:[^']|'')*'|\\\"(?:`[\\s\\S]|\\\"\\\"|[^\\\"`])*\\\")",
+  "gitignore": [
+    "powershell"
+  ],
+  "vscode": [
+    "ms-vscode.powershell"
+  ],
+  "editor": [
+    "powershell"
+  ]
+}
