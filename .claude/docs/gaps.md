@@ -30,12 +30,12 @@ item waits for the owner. Remove an item once it is resolved.
     of a top `__init__.py` with `=` and of a sub-package with `-`. The hook folder is not a package, so `tests/` is a
     top package and keeps `=`, yet it has no `__version__`, which the top snippet asks for.
 
-  * **`/code-environment-setup` on Windows (2026-12-26).** The suite ran on macOS only. Before the command is announced
-    as ready for Windows, run `machine` and `check` there, make one edit each in VS Code, Notepad++, SQL Server
-    Management Studio, pgAdmin, and Jupyter, and commit from the VS Code button. `git diff --stat` has to show only the
-    edited lines.
-  * **The generated workflows on GitHub (2026-12-26).** Their scripts ran in a local shell, and zizmor accepts the
-    files, but neither workflow has run on GitHub yet.
+  * **`/code-environment-setup` on Windows (2026-12-26).** The suite passes on Windows in CI, but nobody has used the
+    command there with real editors. Before it is announced as ready for Windows, run `machine` and `check` there, make
+    one edit each in VS Code, Notepad++, SQL Server Management Studio, pgAdmin, and Jupyter, and commit from the VS Code
+    button. `git diff --stat` has to show only the edited lines.
+  * **The generated workflows on GitHub (2026-12-26).** `code-environment.yml` passed there in this repository, without
+    its secret scan. `dependency-audit.yml` ran only as scripts in a local shell.
   * **Adaptive formatting in SQL Server Management Studio (2026-12-26).** Visual Studio has the option under Text Editor
     > Advanced. Its place in Management Studio is not confirmed.
 

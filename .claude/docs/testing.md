@@ -69,7 +69,8 @@ $ CODE_ENVIRONMENT_RUN_LIVE=1 python -m unittest tests.test_live
   * The modules do not depend on each other, so several can run at the same time.
 
 On 2026-12-26 it passed on macOS with Python 3.9 and 3.13: 113 tests in about 25 seconds when its modules run side by
-side, and 14 live ones. It has not run on Windows or Linux yet.
+side, and 14 live ones. On the same day the offline tests passed on Ubuntu, macOS, and Windows in CI with Python 3.13,
+in under four minutes on Windows. The live tests have run on macOS only.
 
 ## Continuous Integration
 
@@ -78,7 +79,7 @@ side, and 14 live ones. It has not run on Windows or Linux yet.
 | Workflow | Runs On | Does |
 | :---: | :---: | --- |
 | `tests.yml` | Push and pull request to `master` | `unittest` on Python 3.12, 3.13, and 3.14 |
-| `tests.yml`, job `code-environment` | Push and pull request to `master` | The suite of `/code-environment-setup` on Ubuntu, macOS, and Windows, and once on Python 3.9, with flake8 on its scripts |
+| `tests.yml`, job `code-environment` | Push and pull request to `master` | The suite of `/code-environment-setup` on Ubuntu, macOS, and Windows, on Python 3.12, 3.13, and 3.14, with flake8 on its scripts |
 | `code-environment.yml` | Every push and pull request | Line endings with `git add --renormalize`, then every hook of `.pre-commit-config.yaml` |
 | `linting.yml` | Push and pull request to `master` | Two flake8 passes on Python 3.12 to 3.14 |
 | `security.yml` | Push and pull request to `master` | `bandit` on `polyskills/` without the tests, then `pip-audit` |

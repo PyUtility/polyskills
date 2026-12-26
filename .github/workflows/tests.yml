@@ -41,17 +41,14 @@ jobs:
         python -m unittest discover -v -s polyskills/tests -t .
 
   # ? /code-environment-setup promises to work on every system, so its own
-  # ? suite runs on all three, and once on the oldest Python it supports
+  # ? suite runs on all three
   code-environment:
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        python-version: ["3.13"]
-        include:
-          - os: ubuntu-latest
-            python-version: "3.9"
+        python-version: ["3.12", "3.13", "3.14"]
 
     defaults:
       run:
