@@ -1,0 +1,47 @@
+# Created by code-environment-setup
+root = true
+
+[*]
+end_of_line = lf
+
+# Markdown
+[*.{md,markdown}]
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+# Python
+[*.{py,pyi,pyw}]
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+# Shell
+[*.{sh,bash,zsh}]
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+# JSON
+[*.{json,jsonc,json5}]
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+# YAML
+[*.{yaml,yml}]
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+# TOML And INI
+[{.flake8,*.toml,*.ini,*.cfg}]
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+insert_final_newline = true

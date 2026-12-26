@@ -673,9 +673,18 @@ def install_hook(repository : Repository) -> str:
         )
         return f"The hook is installed with {name}.{extra}"
 
+    if prek:
+        return (
+            "prek is not on this machine, so nothing was installed. Run"
+            " `uv tool install prek`, then"
+            " `prek install --allow-missing-config`."
+        )
+
     return (
         "Neither program is on this machine, so nothing was installed."
-        " Choose one: `pipx install pre-commit` (Python 3.11 or later) or"
-        " `uv tool install prek`. Then run: "
-        f"{names[-1]} install --allow-missing-config"
+        " Choose one. For pre-commit (Python 3.11 or later), run"
+        " `pipx install pre-commit`, then"
+        " `pre-commit install --allow-missing-config`. For prek, run"
+        " `uv tool install prek`, then"
+        " `prek install --allow-missing-config`."
     )

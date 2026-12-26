@@ -20,9 +20,8 @@ checkout path. `CLAUDE.md` imports it, so it loads on every request: keep it sho
     marked `[RED]`, `[YELLOW]`, or `[GREEN]` and sorted in that order within a date. Asked on 2026-12-07 for
     `/vendor-agnostic`.
   * Line endings, indentation, and trailing whitespace follow `.gitattributes` and `.editorconfig`: LF everywhere, CRLF
-    for Windows-native files. Convert files only through `/code-environment-setup`, after a yes. Until this repository
-    has had that run, leave each file's endings as they are. Decided on 2026-12-26; it replaces the rule of 2026-12-07
-    never to normalize them.
+    for Windows-native files. Convert files only through `/code-environment-setup`, after a yes. This repository had
+    that run on 2026-12-26. Decided on 2026-12-26; it replaces the rule of 2026-12-07 never to normalize them.
   * A template is named after the file it becomes, with `.template` at the end and a leading dot kept, such as
     `.gitignore.template`. Asked on 2026-12-26.
   * The owner writes `LICENSE`, `CODEOWNERS`, and pull request templates by hand: no extension creates them. Asked on

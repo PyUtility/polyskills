@@ -38,8 +38,6 @@ item waits for the owner. Remove an item once it is resolved.
     files, but neither workflow has run on GitHub yet.
   * **Adaptive formatting in SQL Server Management Studio (2026-12-26).** Visual Studio has the option under Text Editor
     > Advanced. Its place in Management Studio is not confirmed.
-  * **This repository has not been repaired (2026-12-26).** Git stores 163 of its files with CRLF. The first use of
-    `/code-environment-setup` here waits until the command is committed.
 
 ## Known Defects
 

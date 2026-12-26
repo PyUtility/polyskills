@@ -106,4 +106,3 @@ A simple rule of thumb to determine the correct extension can be - (I)
 SKILL.md → Knowledge for an LLM, (II) AGENTS.md → Isolation of Logic,
 and (III) HOOKS.md → Policy Rules.
 """
-

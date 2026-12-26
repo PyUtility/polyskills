@@ -1,3 +1,56 @@
+# Created by code-environment-setup: common,markdown,python,shell,json,yaml,config
+### Common ###
+* text=auto eol=lf
+*.ico binary
+*.icns binary
+*.cur binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.zip binary
+*.gz binary
+*.7z binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.exe binary
+*.dll binary
+*.msi binary
+*.lnk binary
+### Markdown ###
+*.md text=auto diff=markdown
+*.markdown text=auto diff=markdown
+### Python ###
+*.py text=auto diff=python
+*.pyi text=auto diff=python
+*.pyw text=auto diff=python
+*.pkl binary
+*.pickle binary
+### Shell ###
+*.sh text=auto diff=bash
+*.bash text=auto diff=bash
+*.zsh text=auto diff=bash
+### JSON ###
+*.json text=auto
+*.jsonc text=auto
+*.json5 text=auto
+### YAML ###
+*.yaml text=auto
+*.yml text=auto
+### TOML And INI ###
+*.toml text=auto
+*.ini text=auto
+*.cfg text=auto
+.flake8 text=auto
+# End of code-environment-setup
+
 # Shell scripts run through sh on every system, so they keep LF line
 # endings in a Windows checkout as well (core.autocrlf = true).
 *.sh text eol=lf

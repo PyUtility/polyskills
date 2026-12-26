@@ -245,6 +245,22 @@ class TestGithub(RepositoryTestCase):
         self.assertNotIn("dependabot.yml (", self.look())
 
 
+    def test_the_check_names_only_what_it_does(self) -> None:
+        self.github()
+        self.commit({"a.py" : b"a = 1\n"})
+        cases = (
+            ("yes", "no", "wrong endings, whitespace, and secrets from"),
+            ("no", "no", "wrong endings and whitespace from"),
+            ("yes", "yes", "wrong endings and secrets from"),
+            ("no", "yes", "catches wrong endings from")
+        )
+        for secrets, hosted, expected in cases:
+            with self.subTest(secrets = secrets, hosted = hosted):
+                report = self.look(hooks = "pre-commit", secrets = secrets,
+                                   pre_commit_ci = hosted)
+                self.assertIn(expected, " ".join(report.split()))
+
+
     def test_the_check(self) -> None:
         self.github()
         self.commit({"a.py" : b"a = 1\r\n"})

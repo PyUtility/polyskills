@@ -1,0 +1,46 @@
+# Created by code-environment-setup for polyskills
+#
+# Dependabot opens a pull request each week for newer versions. A release has
+# to be a week old first, so that one withdrawn soon after never arrives.
+#   * github-actions: the actions in the workflows
+#   * pip: the Python libraries, in one request
+#   * pre-commit: the versions of the commit hooks
+#
+# GitHub adds a label only when the repository has it.
+# docs: https://docs.github.com/en/code-security/dependabot
+version: 2
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "bot/dependabot"
+      - "dependencies/ghactions"
+
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "bot/dependabot"
+      - "dependencies/pip"
+    groups:
+      python-libraries:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    labels:
+      - "bot/dependabot"
+      - "dependencies/pre-commit"

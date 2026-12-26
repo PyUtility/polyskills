@@ -9,7 +9,7 @@
 .LSOverride
 
 # Icon must end with two \r
-Icon
+Icon[[:cntrl:]]
 
 
 # Thumbnails
@@ -279,7 +279,38 @@ $RECYCLE.BIN/
 # Windows shortcuts
 *.lnk
 
+### dotenv ###
+.env
+
+### Linux ###
+*~
+
+# temporary files which can be created if a process still has a handle open of a deleted file
+.fuse_hidden*
+
+# KDE directory preferences
+.directory
+
+# Linux trash folder which might appear on any partition or disk
+.Trash-*
+
+# .nfs files are created when an open file is removed but is still being accessed
+.nfs*
+
 # End of https://www.toptal.com/developers/gitignore/api/windows,visualstudiocode,macos,python,pythonvanilla
+
+### Secrets ###
+# Added by code-environment-setup: not covered by the templates of Toptal
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
 
 # Custom rules (everything added below won't be overriden by 'Generate .gitignore File' if you use 'Update' option)
 

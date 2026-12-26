@@ -1,0 +1,75 @@
+# Created by code-environment-setup. Works with both pre-commit and prek
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-illegal-windows-names
+      - id: detect-private-key
+      - id: check-yaml
+        # Checks the syntax only and never prints a value
+        args: [--unsafe]
+      - id: check-toml
+
+  - repo: local
+    hooks:
+      - id: utf-16
+        name: UTF-16 file, save it as UTF-8 or exclude it
+        language: pygrep
+        entry: '\A(?!\xff\xfe|\xfe\xff)(?!.*\x00)'
+        args: [--negate, --multiline]
+        files: '\.(md|markdown|py|pyi|pyw|sh|bash|zsh|json|jsonc|json5|yaml|yml|toml|ini|cfg)$|(^|/)(\.flake8)$'
+        fail_fast: true
+      - id: shell-tabs
+        name: tab at the start of a line in a shell script, decide by hand
+        language: pygrep
+        entry: '\A(?!.*^ *\t)'
+        args: [--negate, --multiline]
+        files: '\.(sh|bash|zsh)$'
+      - id: python-text
+        name: Python text that a repair would change, clean it by hand or exclude it
+        language: python
+        entry: |
+          python -I -X utf8 -W ignore -c "
+          import ast, pathlib, re, sys
+          def tree(b):
+              try: t = ast.parse(b)
+              except Exception: return ''
+              for n in ast.walk(t):
+                  if isinstance(n, ast.Expr) and isinstance(n.value, ast.Constant): n.value.value = None
+              return ast.dump(t)
+          bad = 0
+          for f in sys.argv[1:]:
+              b = pathlib.Path(f).read_bytes()
+              x = re.sub(rb'(?m)^ *\t[ \t]*(?=\S)', lambda m: m[0].expandtabs(4), b)
+              x = re.sub(rb'(?m)[ \t]+(?=\r?$)', b'', x)
+              if x != b and tree(b) and tree(x) != tree(b): bad = print(f) or 1
+          sys.exit(bad)"
+        files: '\.pyw?$'
+        fail_fast: true
+      - id: leading-tabs
+        name: tabs at the start of a line to spaces
+        language: python
+        entry: |
+          python -I -X utf8 -c "
+          import pathlib, re, sys
+          bad = 0
+          for f in map(pathlib.Path, sys.argv[1:]):
+              n = 2 if f.suffix in ('.json', '.jsonc', '.json5', '.yaml', '.yml') else 4
+              code = rb'^[ \t]*(?:(?:[-*+]|\d+[.)])[ \t]+|>[ \t]?)*(`{3,}(?=[^`\n]*$)|~{3,}).*?(?:^[ \t>]*\1[`~]*[ \t\r]*$|\Z)|' if f.suffix in ('.md', '.markdown') else rb'()(?!)|'
+              b = f.read_bytes()
+              x = re.sub(rb'(?ms)' + code + rb'^ *\t[ \t]*(?=\S)', lambda m: m[0] if m[1] else m[0].expandtabs(n), b)
+              if x != b and b'\0' not in b: bad = f.write_bytes(x) and print('Fixing', f) or 1
+          sys.exit(bad)"
+        files: '\.(md|markdown|py|pyi|pyw|json|jsonc|json5|yaml|yml|toml|ini|cfg)$|(^|/)(\.flake8)$'
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        files: '\.(md|markdown|py|pyi|pyw|sh|bash|zsh|json|jsonc|json5|yaml|yml|toml|ini|cfg)$|(^|/)(\.flake8)$'
+      - id: end-of-file-fixer
+        files: '\.(md|markdown|py|pyi|pyw|sh|bash|zsh|json|jsonc|json5|yaml|yml|toml|ini|cfg)$|(^|/)(\.flake8)$'

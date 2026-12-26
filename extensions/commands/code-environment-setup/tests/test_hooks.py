@@ -14,6 +14,7 @@ import tempfile
 import unittest
 
 from pathlib import Path
+from unittest import mock
 
 from tests.base import ROOT, RepositoryTestCase
 
@@ -21,6 +22,7 @@ import hooks
 import whitespace
 
 from languages import Catalogue
+from repository import Repository, SetupError
 
 
 def code_blocks() -> list[tuple[bytes, bytes]]:
@@ -120,6 +122,34 @@ class TestChoice(RepositoryTestCase):
         self.git("config", "core.hooksPath", ".husky")
         self.assertIn("nothing was installed", self.call("install"))
         self.assertFalse((self.root / ".git/hooks/pre-commit").exists())
+
+
+    def test_a_missing_program_is_named_with_its_own_command(self) -> None:
+        find = Repository.find_program
+
+        def only_git(this, name : str) -> str:
+            """Find git, and no program that runs hooks."""
+            if name != "git":
+                raise SetupError(f"{name} was not found")
+            return find(this, name)
+
+
+        with mock.patch.object(Repository, "find_program", only_git):
+            self.put({".pre-commit-config.yaml" : b"repos: []\n"})
+            text = " ".join(self.call("install").split())
+            for name in ("pipx install pre-commit", "uv tool install prek"):
+                program = name.split()[-1]
+                self.assertIn(
+                    f"`{name}`, then `{program} install"
+                    " --allow-missing-config`", text
+                )
+
+            # ! pre-commit cannot read this file
+            (self.root / ".pre-commit-config.yaml").unlink()
+            self.put({"prek.toml" : b"repos = []\n"})
+            text = " ".join(self.call("install").split())
+            self.assertIn("`prek install --allow-missing-config`", text)
+            self.assertNotIn("pre-commit", text)
 
 
     def test_files_with_content_are_excluded(self) -> None:

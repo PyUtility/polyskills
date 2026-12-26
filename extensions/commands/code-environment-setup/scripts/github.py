@@ -90,9 +90,17 @@ def offer_check(
             "skip" : ",".join(["gitleaks", *context.programs])
         }, parts
     )
+    caught = ["wrong endings"]
+    if "hooks" in parts:
+        caught.append("whitespace")
+    if "secrets" in parts:
+        caught.append("secrets")
+    listed = " and ".join(caught) if len(caught) < 3 \
+        else f"{', '.join(caught[:-1])}, and {caught[-1]}"
+
     context.offer(
-        path, text, "catches wrong endings, whitespace, and secrets"
-        " from a clone without the hook and from edits on the website",
+        path, text, f"catches {listed} from a clone without the hook and"
+        " from edits on the website",
         ["when pre-commit.ci runs the hooks already, answer"
          " --set pre-commit-ci=yes", "the version of the hook program in"
          " this file has to be raised by hand"]
