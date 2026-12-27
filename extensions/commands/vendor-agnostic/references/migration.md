@@ -108,6 +108,10 @@ column that no row can fill is dropped. A fact that the template has no slot for
 so nothing is lost. A path, a route parameter, a command, and any other code on a page stand in a code span, so that
 `/users/{name}` never reads as template text.
 
+The templates change over time. In Refresh mode a page that an earlier run wrote keeps its headings, their order, and
+its table columns, also where the template has since renamed, moved, or dropped one, such as Scope in `docs/PRODUCT.md`
+or the Version column of the tech stack. Only what the code contradicts is drift.
+
 ## Pages That Mirror The Code
 
 Some parts of the code get pages of their own under `docs/`, and only in a repository whose code has that part. A

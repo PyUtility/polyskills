@@ -88,7 +88,7 @@ which is shipped by default) of Python language and AI tools.
 ### CLI Overview
 
 Once installed, the `polyskills` command is exposed on the system `PATH`. Use the `--help` flag at any level to discover
-documentation for all sub-commands and flags. The CLI is organized around five sub-commands:
+documentation for all sub-commands and flags. The CLI is organized around six sub-commands:
 
 <div align = "center">
 
@@ -99,6 +99,7 @@ documentation for all sub-commands and flags. The CLI is organized around five s
 | `list` | Enumerate available extensions under a remote `<source>` directory, no download. |
 | `manager` | Fetch a single extension (`skills` / `agents`) from the remote into a local directory. |
 | `records` | Inspect the local tracking database (install location, commit SHA, timestamps). |
+| `export` | Write a local skill or command as a ZIP file that claude.ai accepts, no download. |
 
 </div>
 
@@ -225,6 +226,20 @@ $ polyskills records --name sql-code-format        # full per-fetch history of o
 
 The same data is available through the Python API - `record_fetch`, `list_installations`, and `get_installation`
 in `polyskills.database` - so tracking can be embedded in automation without the CLI.
+
+### Export a Skill for claude.ai
+
+claude.ai accepts only the frontmatter keys of the Agent Skills standard and refuses a skill with any other, such as the
+`argument-hint` that Claude Code reads. The `export` sub-command converts a copy and writes it as `<name>.zip`; the
+source folder is not changed.
+
+```shell
+$ polyskills export ./.claude/skills/humanize-text --destination ./dist
+>> Exported `dist/humanize-text.zip` (9 files)
+```
+
+It moves `argument-hint` to `metadata`, checks the limits of an upload, and warns when a skill that starts only by name
+in Claude Code would lose that switch.
 
 ### Programmatic Usage
 

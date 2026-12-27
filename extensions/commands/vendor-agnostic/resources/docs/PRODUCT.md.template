@@ -6,33 +6,38 @@
 
 <div align = "justify">
 
-{What the product is, who it is for, and the one principle every feature keeps.}
+{What the product is, the problem it solves, and for whom, in two or three sentences. Add what success means only when
+the team has recorded it.} How it is built is in [ARCHITECTURE.md](ARCHITECTURE.md), and how to set it up is in
+[README.md](README.md).
 
+{{ OPTIONAL: when the repository holds several products
 <div align = "center">
 
-| Product | Version | Status |
+| Product | Status | Page |
 | :---: | :---: | :---: |
-| {Product} | {version} | {Live, in progress, or planned} |
+| {Product} | {Live, in progress, or planned} | [{page}]({link}) |
 
 </div>
+}}
 
-## Scope
-
-{What this page governs, what it leaves out, and where that lives instead.}
-
+{{ OPTIONAL: when the project gives a word its own meaning, and no glossary file defines it
 ## Domain Terms
 
 <div align = "center">
 
 | Term | Meaning |
 | :---: | --- |
-| {Term} | {What it means here, and how it differs from common usage} |
+| {Term} | {What it means here, how that differs from common usage, and its name in the code when that differs} |
 
 </div>
+}}
 
 ## Users And Flows
 
 ### {User Or Flow}
+
+{Who they are (a person, or the code that calls this), what brings them here, and what they want to get done. Leave the
+steps out when one command or one call does it.}
 
   1. {The step the user takes, and what the product answers}.
   2. {The next step}.
@@ -41,17 +46,28 @@
 
 ### {Product Or Area}
 
-  * {A requirement, in the present tense when it exists}.
+  * {What a user can observe and rely on, with its limits, in the present tense. Start one that is not built yet with
+    "Planned:"}.
 
+{{ OPTIONAL: when a rule of the domain, or a promise to the user, holds in every feature
 ## Business Rules
+
+{Only rules that would survive a rewrite of the code. The others are boundaries, in `ARCHITECTURE.md`.}
 
 <div align = "center">
 
 | Rule | Why | Enforced In |
 | --- | --- | :---: |
-| {A rule of the domain} | {The reason, or the decision record} | `{code path}` |
+| {A rule of the domain, or a promise to the user} | {The reason, or a link to the decision record} | `{code path}` |
 
 </div>
+}}
+
+{{ OPTIONAL: when the team has agreed what wins when two goals conflict
+## Product Principles
+
+  * **{Principle}** - {What gives way to it when the two conflict}.
+}}
 
 {{ OPTIONAL: when it is not obvious where a feature belongs
 ## Where A Feature Belongs
@@ -67,6 +83,6 @@
 
 ## Out Of Scope
 
-  * {What the product does not do on purpose, and why}.
+  * {Something people could reasonably expect here that the product leaves out on purpose, and why}.
 
 </div>

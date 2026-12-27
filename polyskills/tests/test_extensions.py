@@ -18,6 +18,10 @@ would otherwise find the hard way:
   * The copies that two extensions keep of one template, and the
     sentences mirrored from ``.claude/docs/extensions/layout.md``,
     are identical.
+  * The two copies of the ``ARCHITECTURE.md`` and ``PRODUCT.md``
+    templates share the headings of the layout contract, and neither
+    of the two extensions names the other.
+  * Every skill and command can be exported for an upload.
   * No em dash or en dash appears outside code, the dash rule of the
     house style.
 
@@ -29,6 +33,8 @@ import unittest
 
 from pathlib import Path
 from urllib.parse import unquote
+
+from polyskills.apps.export import convert_document
 
 ROOT       : Path = Path(__file__).resolve().parents[2]
 EXTENSIONS : Path = ROOT / "extensions"
@@ -238,6 +244,31 @@ class TestFrontmatter(unittest.TestCase):
                 self.assertLessEqual(set(values), SKILL_KEYS)
 
 
+    def test_every_extension_can_be_exported(self) -> None:
+        """
+        The converted ``SKILL.md`` holds only the standard keys, keeps
+        its body, and carries the ``argument-hint`` as ``usage``.
+        """
+
+        standard = SKILL_KEYS - {
+            "disable-model-invocation", "argument-hint"
+        }
+        for path in skill_files():
+            with self.subTest(skill = path.parent.name):
+                source = read(path)
+                text, _ = convert_document(source, path.parent.name)
+                block, values = frontmatter(text)
+                self.assertLessEqual(set(values), standard)
+                self.assertEqual(
+                    text.split("\n---\n", 1)[1],
+                    source.split("\n---\n", 1)[1]
+                )
+
+                hint = frontmatter(source)[1].get("argument-hint")
+                if hint:
+                    self.assertIn(f'  usage: "{hint}"', block)
+
+
     def test_explicit_invoke_switches(self) -> None:
         """
         A Codex policy file that stops implicit invocation goes with
@@ -342,11 +373,12 @@ class TestSelfContained(unittest.TestCase):
                 path : read(path)
                 for path in root.rglob("*")
                 if path.is_file() and path.suffix != ".pyc"
+                and path.name != ".DS_Store"
             }
 
             for folder in SUPPORT_DIRS:
                 for path in sorted((root / folder).rglob("*")):
-                    if not path.is_file():
+                    if path not in texts:
                         continue
 
                     parent = path.parent.relative_to(root).as_posix()
@@ -401,6 +433,58 @@ class TestMirrors(unittest.TestCase):
                 expected = squash(sentence.group(1))
                 with self.subTest(sentence = title, file = name):
                     self.assertIn(expected, squash(read(ROOT / name)))
+
+
+    def test_shared_headings(self) -> None:
+        """
+        Both copies of a shared page template hold the headings of the
+        contract in its order. A heading that the contract gives to one
+        extension only is absent from the other copy.
+        """
+
+        text = read(LAYOUT).split("## Shared Headings", 1)[1]
+        text = re.split(r"^## ", text, flags = re.M)[0]
+        sections = re.split(r"^### ", text, flags = re.M)[1:]
+        self.assertTrue(sections, "the contract lists no template")
+
+        for section in sections:
+            title = section.split("\n", 1)[0].strip()
+            copies = re.findall(r"`(extensions/[^`]+\.template)`", section)
+            rows = re.findall(
+                r"^\s*\d+\. `(#+ [^`]+)`(?:, only in `/?([^`]+)`)?$",
+                section, re.M
+            )
+            self.assertEqual(len(copies), 2, f"malformed: {title}")
+            self.assertTrue(rows, f"malformed: {title}")
+
+            for name in copies:
+                owner = name.split("/")[2]
+                expected = [
+                    head for head, only in rows if only in ("", owner)
+                ]
+                found = re.findall(
+                    r"^#{2,} .+$", read(ROOT / name), re.M
+                )
+                with self.subTest(page = title, extension = owner):
+                    self.assertEqual(found, expected)
+
+
+    def test_template_owners_do_not_name_each_other(self) -> None:
+        """
+        ``humanize-text`` and ``/vendor-agnostic`` share headings and
+        stay independent, so neither folder names the other.
+        """
+
+        pairs = (
+            ("skills/humanize-text", "vendor-agnostic"),
+            ("commands/vendor-agnostic", "humanize-text"),
+        )
+        for folder, other in pairs:
+            for path in sorted((EXTENSIONS / folder).rglob("*")):
+                if not path.is_file() or path.name == ".DS_Store":
+                    continue
+                with self.subTest(file = str(path), other = other):
+                    self.assertNotIn(other, read(path))
 
 
     def test_assistant_folders_are_excluded(self) -> None:

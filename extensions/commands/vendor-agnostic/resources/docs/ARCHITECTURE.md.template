@@ -6,9 +6,11 @@
 
 <div align = "justify">
 
-{What the system is and what this page covers. Say when to read it: "open it when a change touches ...".} What the
-product does is in [PRODUCT.md](PRODUCT.md). When this page and the code disagree, the code wins, and the page is fixed.
+{What this page covers, when to open it, and what the reader should know first.} What the product does, for whom, and
+why is in [PRODUCT.md](PRODUCT.md), and how to set it up is in [README.md](README.md). When this page and the code
+disagree, the code wins, and the page is fixed.
 
+{{ OPTIONAL: when a common change touches several parts, or detail lives outside this page
 ## What To Read Before You Change Something
 
 <div align = "center">
@@ -21,32 +23,43 @@ product does is in [PRODUCT.md](PRODUCT.md). When this page and the code disagre
 | {The database, the applications, the services, or the packages} | [{page}]({link}) | `{code dir}` |
 
 </div>
+}}
 
 ## System Overview
 
-{Two or three paragraphs: the parts, what each is responsible for, and how they fit together.}
+{What goes in, what comes out, and the parts between, in at most three paragraphs. Define a word that the code uses in
+its own way, such as controller or helper, where it first appears. A picture the repository already has replaces the
+block below.}
 
 ```text
 {A diagram of the parts and the data that moves between them}
 ```
 
+{{ OPTIONAL: when a technology limits what a change may do
 ## Tech Stack
+
+{Only the choices with consequences. The version stays in the file that sets it.}
 
 <div align = "center">
 
-| Layer | Technology | Version | Why |
+| Layer | Technology | Version Set In | Why |
 | :---: | :---: | :---: | --- |
-| {Layer} | {Technology} | {version} | {The reason, or the decision record} |
+| {Layer} | {Technology} | `{path}` | {The reason, or a link to the decision record} |
 
 </div>
+}}
 
 ## Components
+
+{One row per directory, package, or process that a change has to choose between, by name and never by line number. The
+applications, the services, or the packages get one row per kind when they have a page of their own.} Start reading at
+`{code path}`.
 
 <div align = "center">
 
 | Component | Path | Role | Page |
 | :---: | :---: | --- | :---: |
-| {Component} | `{code path}` | {What it does and what depends on it} | [{page}.md](components/{page}.md) |
+| {Component} | `{code path}` | {What it does, and what depends on it} | [{page}.md](components/{page}.md) |
 
 </div>
 
@@ -58,53 +71,70 @@ product does is in [PRODUCT.md](PRODUCT.md). When this page and the code disagre
 
 ## Data Flow
 
+{One real request, command, or job, from entry point to result. Name the function or type at each step.}
+
   1. {Where data enters, what checks it, and where it goes}.
   2. {The next step}.
 
 ## Boundaries
 
-The constraints that hold the system together. Breaking one needs a decision record first.
+{What must stay true, what is absent on purpose, and what is known to be missing or broken today. A rule that would
+survive a rewrite of the code belongs in `PRODUCT.md`.} Breaking one needs a [decision record]({decisions index}) first.
 
 <div align = "center">
 
-| Constraint | Why It Holds |
-| --- | --- |
-| {A rule that services, modules, or layers follow} | {What breaks without it} |
+| Constraint | Why It Holds | Enforced By |
+| --- | --- | :---: |
+| {A rule that the parts follow, such as what may not import what} | {What breaks without it, or "Not recorded"} | {Test, lint rule, review, or "Nothing yet"} |
 
 </div>
 
-## Build And Deploy
+{{ OPTIONAL: when one rule holds in every component, such as errors, logging, or access control
+## Cross-Cutting Concerns
 
-{The build order, what a failure does, and how a release reaches production.}
+{Only what no single component owns. What a middleware does is on its own page, when it has one.}
 
-```shell
-$ {build command}
-```
-
-{{ OPTIONAL: when the build needs something in place first
-### Preconditions
-
-  * {A version, role, extension, or service that must exist, and why}.
+  * **{Concern}** - {how it is handled, and the module that does it}.
 }}
 
+{{ OPTIONAL: when it runs somewhere other than where it is built
+## Build And Deploy
+
+{What is built, in what order, where each part runs, how a release gets there, and what a failed step leaves behind.}
+}}
+
+{{ OPTIONAL: below Build And Deploy, when a deployment needs something that a local setup does not
+### Preconditions
+
+  * {A role, extension, service, or access that must exist, and why}.
+}}
+
+{{ OPTIONAL: when a check blocks a merge or a release
 ## Quality Gates
+
+{What each gate proves about the design.} The commands to run by hand are in [README.md](README.md#local-development).
 
 <div align = "center">
 
-| Command | Checks |
-| :---: | --- |
-| `{command}` | {What it proves, and where CI runs it} |
+| Gate | What It Proves | Runs In |
+| :---: | --- | :---: |
+| {Gate} | {The constraint it protects} | `{path}` |
 
 </div>
+}}
 
-{{ OPTIONAL: when the project versions its parts
+{{ OPTIONAL: when parts are versioned or released separately, and no page about the packages says how
 ## Versioning
 
   * {The scheme, where the version lives, and what a change must update}.
 }}
 
+{{ OPTIONAL: when people keep adding the same kind of thing, and no page about that kind says how
 ## Extending The System
 
-{How to add the thing people add most often, step by step, with the files each step touches.}
+{The most common addition, with the files each step touches and the check that proves it works.}
+
+  1. {A step, with the file it touches}.
+}}
 
 </div>

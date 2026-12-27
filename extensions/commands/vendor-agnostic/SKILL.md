@@ -177,7 +177,7 @@ gets, such as `docs/components/` or `docs/database/`, with the evidence for each
 | :---: | --- | --- |
 | Create | No instruction file exists | Survey the code and the READMEs, and write the layout |
 | Migrate | Instruction files or scattered documents exist, and `AGENTS.md` does not route | The full workflow |
-| Refresh | `AGENTS.md` already routes into `docs/` | Run the check, show what would change, and after approval fix what drifted and wire the vendors that were named. Nothing is restructured, except what an earlier run left where the layout no longer puts it: component pages, the pages of routes in a `routes/` folder outside `backend/`, a topic page whose part now has a folder of its own, a single page whose kind now has several parts or the other way round, the pages of the first application once a second one appears, `docs/tasks.md`, `docs/tasks/tasks.md`, and `docs/gaps-and-risks.md` (see [migration](references/migration.md)). |
+| Refresh | `AGENTS.md` already routes into `docs/` | Run the check, show what would change, and after approval fix what drifted and wire the vendors that were named. Nothing is restructured, except what an earlier run left where the layout no longer puts it: component pages, the pages of routes in a `routes/` folder outside `backend/`, a topic page whose part now has a folder of its own, a single page whose kind now has several parts or the other way round, the pages of the first application once a second one appears, `docs/tasks.md`, `docs/tasks/tasks.md`, and `docs/gaps-and-risks.md` (see [migration](references/migration.md)). A heading or a column that a page template no longer has is not drift: it stays. |
 
 </div>
 

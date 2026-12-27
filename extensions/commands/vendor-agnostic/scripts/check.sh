@@ -307,10 +307,12 @@ check_agents_md() {
                     pattern=$(printf '%s' "$target" | sed 's/<[^>]*>/*/g')
                     case "$pattern" in */) pattern="$pattern*" ;; esac
                     matched=$(printf '%s\n' "$FILES" | while IFS= read -r candidate; do
+                        # each pattern opens with a parenthesis, or the bash
+                        # 3.2 of macOS cannot parse the case inside $( )
                         # a * also matches a /, but the row of the back-end
                         # modules is not the row of the routes below them
-                        case "$pattern:$candidate" in */backend/\*.md:*/backend/routes/*) continue ;; esac
-                        case "$candidate" in $pattern) echo x; break ;; esac
+                        case "$pattern:$candidate" in (*/backend/\*.md:*/backend/routes/*) continue ;; esac
+                        case "$candidate" in ($pattern) echo x; break ;; esac
                     done)
                     [ -n "$matched" ] || fail "$file routes to \`$token\`, but no file matches it"
                     ;;

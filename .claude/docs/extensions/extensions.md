@@ -35,7 +35,7 @@ here is built. The files are Markdown, templates, and a few scripts, read by Cla
   * Templates carry the suffix `.template` and live in `resources/`. Long guidance lives in `references/`, or in
     `reference/` in older skills, and is read only when a step needs it. The rules of a flag or parameter that changes
     what an extension does, such as `--full-suite` or `--clean-tasks`, live in `rules/` and are read only when the user
-    gives it.
+    gives it, or when the skill selects that mode itself, as `humanize-text` does with `rules/general.md` for an email.
   * A template is named after the file it becomes, with `.template` at the end and a leading dot kept, such as
     `.gitignore.template`. The owner asked for this on 2026-12-26.
   * An extension with a script may hold its tests in `tests/`, as the hooks and `/code-environment-setup` do. The tests
@@ -44,5 +44,7 @@ here is built. The files are Markdown, templates, and a few scripts, read by Cla
     badge per kind: `HOOKS`, `SKILLS`, `AGENTS`, and `COMMANDS`. Adding, renaming, or removing an extension updates
     both in the same change.
   * The plugins ship the whole folder; `release.md` covers the manifests.
+  * claude.ai refuses the Claude Code keys `argument-hint` and `disable-model-invocation`. Keep them in the source:
+    `polyskills export <folder>` converts a copy (see `polyskills.md`), and a test exports every skill and command.
 
 </div>

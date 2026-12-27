@@ -23,6 +23,7 @@ import argparse
 from pathlib import Path
 from typing import Any, Callable, Dict, Optional, Tuple, Union
 
+from polyskills.apps.export import export_extension
 from polyskills.apps.tools import SupportedTools
 from polyskills.error.exceptions import ValidationError
 from polyskills.remote.sources import (
@@ -330,6 +331,40 @@ def buildParser() -> argparse.ArgumentParser:
             "Path to the tracking database to read, defaults to "
             "'~/.polyskills/records.db'. Primarily an advanced or "
             "testing affordance."
+        )
+    )
+
+    # ? Creating Subparsers:: EXPORT - Package an Extension for Upload
+    export = subparser.add_parser(
+        "export", help = (
+            "Write a local skill or command as a ZIP file that claude.ai "
+            "and other strict readers of the Agent Skills format accept. "
+            "The source folder is not changed: keys that only Claude "
+            "Code reads are moved or dropped in the copy. This command "
+            "contacts no remote."
+        )
+    )
+
+    export.add_argument(
+        "folder", metavar = "FOLDER", help = (
+            "Local folder of the extension, the one with its "
+            "'SKILL.md' file."
+        )
+    )
+
+    export.add_argument(
+        "-d", "--destination", type = str, default = ".", metavar = "",
+        help = (
+            "Directory for the ZIP file, which is named after the "
+            "extension. Defaults to the current directory."
+        )
+    )
+
+    export.add_argument(
+        "--exists", type = str, metavar = "fail", default = "fail",
+        choices = ("fail", "overwrite"), help = (
+            "Behavior when the ZIP file already exists. 'fail' raises "
+            "an error, 'overwrite' replaces it. Defaults to 'fail'."
         )
     )
 
@@ -782,6 +817,21 @@ def _dispatch(args : argparse.Namespace) -> None:
     # ? TLS flags, so it is handled before TLS verification is resolved.
     if args.command == "records":
         _showRecords(name = args.name, db = args.db)
+        return None
+
+    # ? dispatch the 'export' subcommand: it works on local files only,
+    # ? so like 'records' it runs before TLS verification is resolved.
+    if args.command == "export":
+        result = export_extension(
+            folder = _expandUserPath(args.folder),
+            destination = _expandUserPath(args.destination),
+            exists = args.exists
+        )
+        for warning in result.warnings:
+            print(f"[WARNING] {warning}", file = sys.stderr)
+        count = len(result.files)
+        noun = "file" if count == 1 else "files"
+        print(f"Exported `{result.path}` ({count} {noun})")
         return None
 
     # ? resolve TLS verification shared by the 'list' and 'manager'

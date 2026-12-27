@@ -41,6 +41,23 @@ item waits for the owner. Remove an item once it is resolved.
 
 ## Known Defects
 
+  * `polyskills.md` says two things that the code does not do: `get()` called from Python records no fetch, as only
+    `_dispatch()` in `cli.py` records one, and `list_installations()` and `get_installation()` create the directory of
+    the database.
+  * `SSL_CERT_FILE` has no effect, although `polyskills.md` and the comments in `cli.py` and `sources.py` name it:
+    `requests` 2.32 reads only `REQUESTS_CA_BUNDLE` and `CURL_CA_BUNDLE`. This matters behind a proxy that replaces
+    certificates.
+  * The `manager` example in the root `README.md` for `python-code-reviewer` fails, because the agents are files inside
+    `python/`; `--name python` works. The README also says that `--pagination` affects `list`, while only the listing of
+    tags uses it, and that the package needs only the standard library, while it needs `requests` and `sqlalchemy`.
+  * `manager` accepts only `skills` and `agents`, while `CHANGELOG.md` and `extensions/extensions.md` promise every
+    kind. A command is installed as `skills` today.
+  * The license link of the root `README.md` points to `(...)`.
+  * `extensions/hooks.md` is wrong about the Tasks Checker on two points: it also counts open items that start with `*`
+    or `+`, indented or not, and a copy with CRLF line endings exits with 2 instead of 0.
+  * `testing.md` names the value `1` for `POLYSKILLS_RUN_LIVE` and `POLYSKILLS_NO_VERIFY`, but any value that is not
+    empty turns them on, `0` included.
+  * No test compares the two copies of the Better Comments tag template (see `extensions/skills.md`).
   * `README.md` links to `./library/agents/` and `./library//skills/`, which do not exist. The folders are
     `extensions/agents/` and `extensions/skills/`.
   * The `list` example in `README.md` shows four skills; the repository has twelve.

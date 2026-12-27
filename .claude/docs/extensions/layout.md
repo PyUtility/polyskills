@@ -7,10 +7,11 @@
 <div align = "justify">
 
 Several extensions read or write the same repository paths: `make-adr`, `/vendor-agnostic`, `extend-init`,
-`python-code-format`, `noadmin-auto-mode`, `/code-environment-setup`, and the Tasks Checker hook. Each one must work
-when it is installed alone, so none of them reads another's files. They stay in sync by copying the same rows and
-sentences, word for word, from this page. `polyskills/tests/test_extensions.py` compares the copies, so change a row
-here first, then in every file it lists. This page ships with no extension.
+`python-code-format`, `noadmin-auto-mode`, `/code-environment-setup`, and the Tasks Checker hook. `humanize-text` and
+`/vendor-agnostic` share the headings of two templates. Each one must work when it is installed alone, so none of them
+reads another's files. They stay in sync by copying the same rows, sentences, and headings, word for word, from this
+page. `polyskills/tests/test_extensions.py` compares the copies, so change a row here first, then in every file it
+lists. This page ships with no extension.
 
 ## Paths
 
@@ -68,6 +69,46 @@ Mirrored in:
   * `extensions/skills/sql-code-format/reference/general.md`
   * `extensions/skills/dbml-code-format/SKILL.md`
 
+## Shared Headings
+
+`humanize-text` and `/vendor-agnostic` each keep a template for `ARCHITECTURE.md` and one for `PRODUCT.md`, so that
+these pages look alike in every repository, whichever of the two wrote them. The copies differ in their links and in
+their instructions, and share the headings below, in this order. Neither extension names the other.
+
+### ARCHITECTURE.md
+
+Copies: `extensions/skills/humanize-text/resources/ARCHITECTURE.md.template` and
+`extensions/commands/vendor-agnostic/resources/docs/ARCHITECTURE.md.template`.
+
+  1. `## What To Read Before You Change Something`
+  2. `## System Overview`
+  3. `## Tech Stack`
+  4. `## Components`
+  5. `### {Component}`
+  6. `## Data Flow`
+  7. `## Boundaries`
+  8. `## Cross-Cutting Concerns`
+  9. `## Build And Deploy`
+  10. `### Preconditions`, only in `/vendor-agnostic`
+  11. `## Quality Gates`
+  12. `## Versioning`
+  13. `## Extending The System`
+
+### PRODUCT.md
+
+Copies: `extensions/skills/humanize-text/resources/PRODUCT.md.template` and
+`extensions/commands/vendor-agnostic/resources/docs/PRODUCT.md.template`.
+
+  1. `## Domain Terms`
+  2. `## Users And Flows`
+  3. `### {User Or Flow}`
+  4. `## Requirements`
+  5. `### {Product Or Area}`
+  6. `## Business Rules`
+  7. `## Product Principles`
+  8. `## Where A Feature Belongs`
+  9. `## Out Of Scope`
+
 ## Coding Assistant Folders
 
 The folders a coding assistant keeps in a repository, which hold no package code: `.agents/`, `.claude/`, `.codex/`,
@@ -76,7 +117,7 @@ Copilot keeps its files under `.github/`, which the templates exclude anyway.
 
 ## Changing The Contract
 
-  1. Change the row or the sentence on this page.
+  1. Change the row, the sentence, or the heading on this page.
   2. Copy it, word for word, into every file it lists.
   3. Run `python -m unittest polyskills.tests.test_extensions`.
 

@@ -2,7 +2,7 @@
 name: park-and-replay
 description: >-
   Turns one large uncommitted change into a reviewed series of commits. It parks the change in a git stash on a new
-  park-and-replay/<name> branch, groups it by purpose in a temporary plan, and replays the groups one at a time: an
+  branch under park-and-replay/, groups it by purpose in a temporary plan, and replays the groups one at a time: an
   approved group becomes a commit, a group the user wants changed is reworked and shown again, and a rejected group is
   dropped. When every group is decided, it merges the branch into master, or the branch the user names, only after the
   user confirms. --revalidate-on-done runs the project's checks first, and --show-commit shows each commit message. It

@@ -83,6 +83,15 @@ checkout path. `CLAUDE.md` imports it, so it loads on every request: keep it sho
     7 days. In `.gitignore`, the templates of Toptal come first, and a rule for a secret is added only where they do not
     cover it.
 
+  * 2026-12-27: `/humanize-text` writes for experienced engineers by default, with those rules in `SKILL.md`;
+    `--general` covers any other text and uses no template; `--level` takes `EXPERT` (the default, which cuts basics and
+    reports them), `MODERATE`, or `STARTER` (from the very basics up to expert). It changes no assistant file before the
+    user says how, and an existing README, ARCHITECTURE, or PRODUCT file keeps its headings while its gaps are filled.
+  * 2026-12-27: `/humanize-text` and `/vendor-agnostic` share the headings of two templates and never name each other;
+    see `extensions/layout.md`.
+  * 2026-12-27: skills keep `argument-hint`, and `polyskills export` writes the copy for claude.ai. There are few users,
+    so a skill may change without staying compatible with its old version.
+
 ## Open Items
 
   * The plugin versions, the held agent `model` values (D7), the meaning of `..versionrelease::`, the unverified facts,

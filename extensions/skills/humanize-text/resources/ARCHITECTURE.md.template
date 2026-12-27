@@ -1,0 +1,133 @@
+<div align = "center">
+
+# {Project Name} Architecture
+
+</div>
+
+<div align = "justify">
+
+{What this page covers, when to open it, and what the reader should know first.} When this page and the code disagree,
+the code wins, and the page is fixed.
+
+{{ OPTIONAL: when the repository has a `PRODUCT.md`
+What the product does, for whom, and why is in [PRODUCT.md]({path to PRODUCT.md}).
+}}
+
+{{ OPTIONAL: when a common change touches several parts, or detail lives outside this page
+## What To Read Before You Change Something
+
+<div align = "center">
+
+| If You Are Changing | Read | Primary Source |
+| :---: | --- | --- |
+| {An area} | [{Page or section}]({page link}) | `{code path}` |
+
+</div>
+}}
+
+## System Overview
+
+{What goes in, what comes out, and the parts between, in at most three paragraphs. Define a word that the code uses in
+its own way, such as controller or helper, where it first appears. A picture the repository already has replaces the
+block below.}
+
+```text
+{A diagram of the parts and the data that moves between them}
+```
+
+{{ OPTIONAL: when a technology limits what a change may do
+## Tech Stack
+
+{Only the choices with consequences. The version stays in the file that sets it.}
+
+<div align = "center">
+
+| Layer | Technology | Version Set In | Why |
+| :---: | :---: | :---: | --- |
+| {Layer} | {Technology} | `{path}` | {The reason, or a link to the decision record} |
+
+</div>
+}}
+
+## Components
+
+{One row per directory, package, or process that a change has to choose between, by name and never by line number.}
+Start reading at `{code path}`.
+
+<div align = "center">
+
+| Component | Path | Role |
+| :---: | :---: | --- |
+| {Component} | `{code path}` | {What it does, and what depends on it} |
+
+</div>
+
+{{ OPTIONAL: once per component whose rules or traps the code does not show quickly
+### {Component}
+
+{What a change to it needs that the code does not show quickly: its invariants, run order, traps, and limits.}
+}}
+
+## Data Flow
+
+{One real request, command, or job, from entry point to result. Name the function or type at each step.}
+
+  1. {Where data enters, what checks it, and where it goes}.
+  2. {The next step}.
+
+## Boundaries
+
+{What must stay true, what is absent on purpose, and what is known to be missing or broken today. A rule that would
+survive a rewrite of the code belongs in `PRODUCT.md`.}
+
+<div align = "center">
+
+| Constraint | Why It Holds | Enforced By |
+| --- | --- | :---: |
+| {A rule that the parts follow, such as what may not import what} | {What breaks without it, or "Not recorded"} | {Test, lint rule, review, or "Nothing yet"} |
+
+</div>
+
+{{ OPTIONAL: when one rule holds in every component, such as errors, logging, or access control
+## Cross-Cutting Concerns
+
+{Only what no single component owns.}
+
+  * **{Concern}** - {how it is handled, and the module that does it}.
+}}
+
+{{ OPTIONAL: when it runs somewhere other than where it is built
+## Build And Deploy
+
+{What is built, in what order, where each part runs, how a release gets there, and what a failed step leaves behind.}
+}}
+
+{{ OPTIONAL: when a check blocks a merge or a release
+## Quality Gates
+
+{What each gate proves about the design.} The commands to run by hand stay in the README.
+
+<div align = "center">
+
+| Gate | What It Proves | Runs In |
+| :---: | --- | :---: |
+| {Gate} | {The constraint it protects} | `{path}` |
+
+</div>
+}}
+
+{{ OPTIONAL: when parts are versioned or released separately
+## Versioning
+
+  * {The scheme, where the version lives, and what a change must update}.
+}}
+
+{{ OPTIONAL: when people keep adding the same kind of thing
+## Extending The System
+
+{The most common addition, with the files each step touches and the check that proves it works.}
+
+  1. {A step, with the file it touches}.
+}}
+
+</div>

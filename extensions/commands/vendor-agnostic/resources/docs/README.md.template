@@ -6,8 +6,8 @@
 
 <div align = "justify">
 
-{One paragraph: what the repository holds, and that this page is for whoever sets it up or works in it.} What the
-product does is in [PRODUCT.md](PRODUCT.md), and how it is built is in [ARCHITECTURE.md](ARCHITECTURE.md).
+{One sentence: this page is for whoever sets the repository up or works in it.} What the product does is in
+[PRODUCT.md](PRODUCT.md), and how it is built is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 The documentation records what exists, in the present tense. Each topic has exactly one page. When a page and the code
 disagree, the code wins, and the page is fixed once the developer confirms it.
@@ -16,11 +16,13 @@ disagree, the code wins, and the page is fixed once the developer confirms it.
 
 ### Prerequisites
 
+{What a change needs. When the `README.md` at the root names what a user needs, list only the rest.}
+
 <div align = "center">
 
-| Tool | Version | Needed For |
+| Tool | Version Set In | Needed For |
 | :---: | :---: | --- |
-| {Tool} | {version} | {What breaks without it} |
+| {Tool} | {The file that sets it, or the version when no file does} | {What breaks without it} |
 
 </div>
 
@@ -31,7 +33,8 @@ $ {install command}
 $ {first run command}
 ```
 
-{The environment variables and where their values come from. Name them, and never write a secret value.}
+{The environment variables that only development needs, and where their values come from. Name them, and never write a
+secret value. Link the settings table of the `README.md` at the root when it has one.}
 
 ## Local Development
 
@@ -57,6 +60,8 @@ $ {first run command}
 
 ## Repository Layout
 
+{Top-level folders only. What each part of the code does is in the Components table of `ARCHITECTURE.md`.}
+
 ```text
 {path}/    {what lives there}
 {path}/    {what lives there}
@@ -68,8 +73,8 @@ $ {first run command}
 
 | Page | Covers |
 | :---: | --- |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | System design, tech stack, data flow, boundaries, build and deploy |
-| [PRODUCT.md](PRODUCT.md) | Domain rules, user flows, product requirements |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | System design, components, data flow, boundaries, build and deploy, quality gates |
+| [PRODUCT.md](PRODUCT.md) | Users and flows, requirements, business rules, what is out of scope |
 | [decisions/](decisions/README.md) | Every architecture decision, numbered, with its context and the alternatives it beat |
 {{ OPTIONAL: when the repository has `docs/components/`
 | [components/](components/) | One page per component, in folders that mirror the code |
@@ -79,7 +84,7 @@ $ {first run command}
 | [services/](services/README.md) | The services, how they connect, and how to add one |
 | [packages/](packages/README.md) | The packages, how they depend on each other, and how to release one |
 | [database/](database/README.md) | The database: build order, schema changes, one page per schema, extensions, security |
-| [routes/](routes/) | One page per group of routes |
+| [backend/routes/](backend/routes/) | One page per group of routes |
 | [middleware/](middleware/) | One page per middleware |
 | [backend/](backend/), [frontend/](frontend/) | One page per module of the back end and of the front end |
 }}

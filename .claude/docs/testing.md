@@ -45,11 +45,13 @@ $ POLYSKILLS_RUN_LIVE=1 python -m unittest discover -v -s polyskills/tests -t .
 | `test_database.py` | Path resolution, the schema, and the tracker | None |
 | `test_security.py` | TLS forwarding, archive path traversal, the size caps, the pagination cap, the `source` path, and an `overwrite` that fails | Mocked |
 | `test_remote_sources.py` | `GithubManager.get()` in the modes `tags` and `extensions` | Live |
+| `test_export.py` | The conversion of a `SKILL.md`, the ZIP file, and `polyskills export` | None |
+| `test_extensions.py` | The files under `extensions/`: frontmatter, links, unused files, mirrored templates, sentences, and headings, the export of every skill and command, and dashes | None |
 | `test_skill_install.py` | The per-platform skill path, and an extraction into a temporary directory | None and live |
 
 </div>
 
-On 2026-11-26 the default run took about 7 seconds: 75 tests, 10 of them skipped as live.
+On 2026-12-27 the default run took about 7 seconds: 112 tests, 10 of them skipped as live.
 
 ## The Suite Of The Code-Environment-Setup Command
 

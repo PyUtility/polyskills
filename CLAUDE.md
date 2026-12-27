@@ -40,7 +40,8 @@ suites: see `testing.md`.
     `.agents/plugins/marketplace.json` serves it to Codex, whose entry point is `AGENTS.md`. The CLI installs a single
     extension from any GitHub repository.
   * **CLI** (`polyskills/cli.py`, console script `polyskills`): the subcommands `tools`, `sources`, `list`, `manager`,
-    and `records`. `get()` and `listExtensions()` in the same file are the public Python API.
+    `records`, and `export`, which writes a local extension as a ZIP that claude.ai accepts. `get()` and
+    `listExtensions()` in the same file are the public Python API.
   * **Remote sources** (`polyskills/remote/sources.py`): `SourceManager` and its only provider, `GithubManager`, which
     downloads the repository tarball and extracts one extension folder behind size, page, and path-traversal limits.
   * **Tracking database** (`polyskills/database/`): SQLAlchemy models in SQLite at `~/.polyskills/records.db`. Every
@@ -48,8 +49,9 @@ suites: see `testing.md`.
 
 ## Rules
 
-  1. Markdown follows the `markdown-format` skill and its prose the `humanize-text` skill. `CLAUDE.md` and
-     `.claude/MEMORY.md` stay plain Markdown, because they load as raw text.
+  1. Markdown follows the `markdown-format` skill and its prose the core rules of the `humanize-text` skill, which
+     rewrites no assistant file itself. `CLAUDE.md` and `.claude/MEMORY.md` stay plain Markdown, because they load as
+     raw text.
   2. Python follows the `python-code-format` skill; `.flake8` holds the house settings.
   3. Adding, renaming, or removing an extension updates its registrations: see `extensions/extensions.md`.
   4. Commit messages follow `git-commiter`. Never commit or push unasked.

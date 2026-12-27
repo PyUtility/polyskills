@@ -30,7 +30,7 @@ invoked" carries an `agents/openai.yaml` that turns off implicit invocation, so 
 | `flaunt-product` | Only when invoked - executive-ready rewrite of business prose, with every fact kept. |
 | `git-commiter` | Creating, amending, or writing any git commit message. |
 | `god-mode` | Only when invoked - a maximum-rigor protocol for a hard, high-stakes task. |
-| `humanize-text` | Only when you ask to humanize text, or invoke `$humanize-text` - rewrites prose so it reads as human writing. |
+| `humanize-text` | Only when you ask to humanize text, or invoke `$humanize-text` - rewrites documentation for experienced engineers; `--general` covers any other text, and `--level EXPERT`, `MODERATE`, or `STARTER` sets how much is explained. |
 | `make-adr` | Only when the user asks for an ADR - researches the decision with them, then records it in the repository's ADR directory (`docs/decisions/` by default). |
 | `markdown-format` | Creating, editing, or reviewing any `*.md` file (README, SKILL, AGENT, docs). |
 | `noadmin-auto-mode` | Only when invoked - unattended work until the user writes "I'm back". |

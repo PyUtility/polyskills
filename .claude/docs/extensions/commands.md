@@ -28,12 +28,18 @@ command. The guide for users is `extensions/commands/README.md`.
   * `scripts/check.sh` validates the result and writes nothing. It is POSIX `sh` and `awk` with no arrays, no `local`,
     and no interval expressions, so dash, busybox, BSD awk, and mawk all run it. On Windows, run it with the `sh` of
     Git for Windows.
+  * The `sh` of macOS is bash 3.2, which cannot parse a `case` pattern without an opening parenthesis inside `$( )`.
+    From 2026-12-23 to 2026-12-27 the script stopped there with a syntax error. Write `(pattern)` in such a place, and
+    run `/bin/sh -n scripts/check.sh` on macOS after a change.
   * `.gitattributes` keeps every `*.sh` file at LF line endings, also in a Windows checkout.
   * Git for Windows ships GNU grep 3.0, which aborts with a core dump on `-i` together with `-F`. `check.sh` lowers
     the names with `tr` and then matches them with `-F`, so a case-insensitive fixed match never needs both flags.
   * Its two decision templates in `resources/docs/decisions/` are exact copies of the `make-adr` templates. Change them
     in `extensions/skills/make-adr/resources/` first, then copy them over. `check.sh` knows the `make-adr` placeholders
     and flags a half-filled record in the decisions directory.
+  * Its `ARCHITECTURE.md` and `PRODUCT.md` templates share their headings, in order, with a second copy outside this
+    folder, listed in `extensions/layout.md`. Change the list there first, then both copies. Since 2026-12-27 a refresh
+    leaves the headings and columns of older pages alone: only what the code contradicts is drift.
   * `check.sh` finds the decisions directory in the order of the **Decisions Directory** sentence of
     `extensions/layout.md`: a line in the instruction files, then `.adr-dir`, then a folder that holds numbered
     records, then `docs/decisions/`. It prints which one it used. `migration.md` holds the same sentence.

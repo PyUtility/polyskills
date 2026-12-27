@@ -1,0 +1,164 @@
+<div align = "center">
+
+# {Project Name}
+
+[![{Badge Label}]({badge url})]({link target})
+
+</div>
+
+<div align = "justify">
+
+{What it is, who uses it, and what it does for them, in at most three sentences. Name what it is not when readers
+confuse it with something else.}
+
+{{ OPTIONAL: when a picture or a recording shows it faster than words
+![{What the picture shows}]({image path})
+}}
+
+{{ OPTIONAL: when the paragraph above cannot carry what it does
+## ✨ Features
+
+{Three to seven things a user can do with it. Leave out what every project of its kind does.}
+
+  * **{Capability}** - {what it lets the reader do}.
+}}
+
+{{ OPTIONAL: when a reader has to choose between parts that ship separately
+## 📦 Packages
+
+{One row for each part a reader chooses between, and a link to the folder for the rest. How the parts depend on each
+other belongs in `ARCHITECTURE.md`.}
+
+<div align = "center">
+
+| Package | Path | What It Is For |
+| :---: | :---: | --- |
+| {Package} | [{package path}]({package path}) | {Who needs it, and for what} |
+
+</div>
+}}
+
+## 🚀 Getting Started
+
+{The shortest path from nothing to a working result. Every command here was run on a clean checkout.}
+
+{{ OPTIONAL: when something must exist before the install command works
+### Prerequisites
+
+  * {Tool, runtime, or access}, {minimum version}: {what fails without it}.
+}}
+
+### Installation
+
+{The recommended way, or only a link when another page holds the steps. Keep other ways below as `####` headings when
+no page lists them.}
+
+```shell
+$ {install command}
+```
+
+{{ OPTIONAL: when it has to be started, such as a service or an application
+### First Run
+
+```shell
+$ {start command}
+```
+
+{The address, the output, or the file that shows it works.}
+}}
+
+{{ OPTIONAL: when an update takes more than running the install command again
+### Updating
+
+{What the update keeps, what it changes, and how to go back.}
+}}
+
+{{ OPTIONAL: when people call it from code or from a terminal
+## 💻 Usage
+
+{The smallest real example with its output, then the two or three calls used most. Link the full reference.}
+
+```text
+{The example and what it prints. Give this block the language of the example.}
+```
+}}
+
+{{ OPTIONAL: when it does not start, or is not safe, on its defaults
+## ⚙️ Configuration
+
+{Only the settings a first run needs. Link the file that defines the rest, and never write a secret value.}
+
+<div align = "center">
+
+| Setting | Default | What It Changes |
+| :---: | :---: | --- |
+| `{SETTING_NAME}` | {default value, or "Required"} | {What it changes, and what happens when it is missing} |
+
+</div>
+}}
+
+{{ OPTIONAL: when the same failure keeps stopping new users
+## 🩺 Troubleshooting
+
+{Failures people have met, by the message they see. Remove a row when its cause is fixed.}
+
+<div align = "center">
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| {The message or behavior} | {Why it happens} | {The command or the change} |
+
+</div>
+}}
+
+{{ OPTIONAL: when there is documentation outside this file
+## 📚 Documentation
+
+{One line per page: what question it answers. When an index page lists the others, link only the index.}
+
+  * [{Page Title}]({page link}) - {the question it answers}.
+}}
+
+{{ OPTIONAL: when people outside the team use it
+## 💬 Getting Help
+
+{Where to ask a question, where to report a bug, and how to report a vulnerability in private.}
+}}
+
+{{ OPTIONAL: when no other page, such as `CONTRIBUTING.md`, holds the development commands
+## 🛠️ Local Development
+
+{What a change needs, in the order it is run.}
+
+```shell
+$ {clone command}
+$ {command that installs it for development}
+```
+
+<div align = "center">
+
+| Command | What It Does |
+| :---: | --- |
+| `{run command}` | {Runs it from source} |
+| `{test command}` | {Runs every test, and what the tests need} |
+| `{single test command}` | {Runs one test} |
+| `{lint command}` | {Checks what CI checks} |
+
+</div>
+}}
+
+{{ OPTIONAL: when people outside the team send changes
+## 🤝 Contributing
+
+{Whether pull requests are accepted, and a link to the guide with the development commands.}
+}}
+
+{{ OPTIONAL: when the repository has a license file
+## ⚖️ License
+
+{One line; the terms stay in the license file. Only a legal or safety notice may follow this section.}
+
+[{License Name}]({license path}), {copyright holder}.
+}}
+
+</div>

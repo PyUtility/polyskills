@@ -61,6 +61,35 @@ $ polyskills manager https://github.com/PyUtility/polyskills \
 Claude Code also installs every skill, agent, and command at once as the `llm-essentials` plugin, from the marketplace
 in [`.claude-plugin/marketplace.json`](https://github.com/PyUtility/polyskills/blob/master/.claude-plugin/marketplace.json).
 
+## Uploading A Skill To claude.ai
+
+claude.ai refuses a `SKILL.md` with keys that only Claude Code reads, such as `argument-hint`. Export the folder first,
+and upload the ZIP file:
+
+```shell
+$ polyskills export extensions/skills/humanize-text --destination dist
+```
+
+The folder itself is not changed. claude.ai shows no hint for the flags of a skill, so type them in your message, such
+as "humanize this with --general --level STARTER". A skill that starts only by name in Claude Code loses that switch on
+claude.ai, and the command warns you about it.
+
+## Flags Of Humanize Text
+
+By default `humanize-text` rewrites documentation for experienced engineers. It asks before it touches a file that
+coding assistants load, such as `CLAUDE.md`.
+
+<div align = "center">
+
+| Flag | Effect |
+| :---: | --- |
+| `--general` | Any other text, such as an email or an essay. The topic decides the structure, and no template is used. |
+| `--level EXPERT` | The default. Cuts basics, tells you which, and gives the room to reasons and limits. |
+| `--level MODERATE` | A refresher: a clause for each specialist term. |
+| `--level STARTER` | Starts from the very basics and climbs to the expert version. |
+
+</div>
+
 ## Skills That Start Only When Invoked
 
 `code-modification-rule`, `flaunt-product`, `god-mode`, `noadmin-auto-mode`, and `sequential-agent-run` start only
