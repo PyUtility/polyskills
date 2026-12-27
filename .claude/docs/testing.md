@@ -43,7 +43,7 @@ $ POLYSKILLS_RUN_LIVE=1 python -m unittest discover -v -s polyskills/tests -t .
 | :---: | --- | :---: |
 | `test_cli.py` | The parser, the dispatch, and `main()` end to end | Mocked |
 | `test_database.py` | Path resolution, the schema, and the tracker | None |
-| `test_security.py` | TLS forwarding, archive path traversal, the size caps, the pagination cap | Mocked |
+| `test_security.py` | TLS forwarding, archive path traversal, the size caps, the pagination cap, the `source` path, and an `overwrite` that fails | Mocked |
 | `test_remote_sources.py` | `GithubManager.get()` in the modes `tags` and `extensions` | Live |
 | `test_skill_install.py` | The per-platform skill path, and an extraction into a temporary directory | None and live |
 

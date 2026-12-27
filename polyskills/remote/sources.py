@@ -167,6 +167,35 @@ class SourceManager(abc.ABC):
         return (matches.group("owner"), matches.group("repository"))
 
 
+    @staticmethod
+    def _sourcePath(source : Union[str, Path]) -> str:
+        """
+        Convert ``source`` to the POSIX path it has inside the remote
+        repository. A leading ``./`` and outer slashes are dropped,
+        while the dot of a folder such as ``.claude`` is kept.
+
+        :type  source: Union[str, Path]
+        :param source: Directory on the remote, relative to the root of
+            the repository.
+
+        :raises ValidationError: If ``source`` starts above the root of
+            the repository, as ``../skills`` does.
+
+        :rtype:   str
+        :returns: The path without a leading ``./``, which is empty for
+            the root of the repository.
+        """
+
+        path = Path(str(source)).as_posix()
+
+        if path == ".." or path.startswith("../"):
+            raise ValidationError(
+                f"Source `{source}` is outside the remote repository."
+            )
+
+        return "" if path == "." else path.strip("/")
+
+
     @property
     @abc.abstractmethod
     def remoteAPI(self) -> str:
@@ -600,10 +629,15 @@ class GithubManager(SourceManager):
         :type  exists: str
         :param exists: Behavior when ``destination`` already exists
             and is non-empty. One of ``fail`` (raises
-            :class:`FileExistsError`), ``overwrite`` (removes and
-            recreates ``destination``), or ``merge`` (extracts on top
-            of the existing tree, overwriting on conflict). Defaults
-            to ``fail``.
+            :class:`FileExistsError`), ``overwrite`` (replaces
+            ``destination`` once the new content is extracted, so a
+            failed fetch keeps the old one), or ``merge`` (extracts on
+            top of the existing tree, overwriting on conflict).
+            Defaults to ``fail``.
+
+        :raises ValidationError: If ``exists`` or ``source`` is not
+            valid, or if ``overwrite`` is asked for a ``destination``
+            that is a symbolic link.
         """
 
         if exists not in ("fail", "overwrite", "merge"):
@@ -622,22 +656,105 @@ class GithubManager(SourceManager):
             tag = quote(str(version), safe = "/")
         )
 
+        # path of the extension as it appears inside the archive,
+        # underneath the auto-generated <owner>-<repo>-<sha> prefix
+        sub = self._sourcePath(source)
+        target = f"{sub}/{name}".strip("/") if sub else name
+        origin = f"{remote}@{version}"
+
         destination = Path(destination)
-        if destination.exists() and destination.is_dir() \
-                and any(destination.iterdir()):
+        if destination.is_dir() and any(destination.iterdir()):
             if exists == "fail":
                 raise FileExistsError(
                     f"Destination `{destination}` exists and is not empty."
                 )
             elif exists == "overwrite":
-                shutil.rmtree(destination)
+                self._replaceExtension(
+                    uri, name, target, destination, origin
+                )
+                return None
 
         destination.mkdir(parents = True, exist_ok = True)
+        self._extractExtension(uri, name, target, destination, origin)
 
-        # path of the extension as it appears inside the archive,
-        # underneath the auto-generated <owner>-<repo>-<sha> prefix
-        sub = Path(str(source)).as_posix().lstrip("./").strip("/")
-        target = f"{sub}/{name}".strip("/") if sub else name
+
+    def _replaceExtension(
+        self, uri : str, name : str, target : str,
+        destination : Path, origin : str
+    ) -> None:
+        """
+        Extract an extension next to ``destination`` and swap the two
+        directories only once the extraction is complete.
+
+        The old content is moved aside and deleted last, thus a failed
+        download, extraction, or swap leaves it in place. The working
+        directory shares the parent of ``destination``, which keeps
+        both on one file system, where a move is a plain rename. The
+        parameters are those of :meth:`_extractExtension`.
+
+        :raises ValidationError: If ``destination`` is a symbolic link,
+            as the swap would replace the link and not its target.
+        """
+
+        if destination.is_symlink():
+            raise ValidationError(
+                f"Destination `{destination}` is a symbolic link and "
+                "cannot be overwritten."
+            )
+
+        destination = destination.resolve()
+        workspace = Path(tempfile.mkdtemp(
+            prefix = ".polyskills-", dir = destination.parent
+        ))
+        staged, previous = workspace / "new", workspace / "old"
+
+        try:
+            staged.mkdir()
+            self._extractExtension(uri, name, target, staged, origin)
+
+            destination.rename(previous)
+            try:
+                staged.rename(destination)
+            except BaseException:
+                previous.rename(destination)
+                raise
+        finally:
+            # ! without a destination the old content could not be moved
+            # ! back, and the workspace then holds the only copy of it
+            if destination.exists():
+                shutil.rmtree(workspace, ignore_errors = True)
+
+
+    def _extractExtension(
+        self, uri : str, name : str, target : str,
+        destination : Path, origin : str
+    ) -> None:
+        """
+        Download the archive at ``uri`` and extract the content of one
+        extension into an existing directory.
+
+        :type  uri: str
+        :param uri: Address of the tarball of the remote repository.
+
+        :type  name: str
+        :param name: Name of the extension, used in error messages.
+
+        :type  target: str
+        :param target: Path of the extension inside the repository.
+
+        :type  destination: Path
+        :param destination: Existing directory that receives the files.
+
+        :type  origin: str
+        :param origin: Remote and version as ``<remote>@<version>``,
+            used in error messages.
+
+        :raises ExtractionError: If a size limit is exceeded, or if a
+            member of the archive escapes ``destination``.
+
+        :raises FileNotFoundError: If the archive is empty or does not
+            hold the extension.
+        """
 
         with tempfile.NamedTemporaryFile(
             suffix = ".tar.gz", delete = False
@@ -671,7 +788,7 @@ class GithubManager(SourceManager):
                     members = archive.getmembers()
                     if not members:
                         raise FileNotFoundError(
-                            f"Empty archive for {remote}@{version}"
+                            f"Empty archive for {origin}"
                         )
 
                     root = members[0].name.split("/", 1)[0]
@@ -727,7 +844,7 @@ class GithubManager(SourceManager):
                     if not found:
                         raise FileNotFoundError(
                             f"Extension `{name}` not found at "
-                            f"`{target}` in {remote}@{version}"
+                            f"`{target}` in {origin}"
                         )
             finally:
                 try:
@@ -753,7 +870,7 @@ class GithubManager(SourceManager):
         timeout = kwargs.get("timeout", _REQUEST_TIMEOUT)
         owner, repository = self.getSlug(remote = remote)
 
-        sub = Path(str(source)).as_posix().lstrip("./").strip("/")
+        sub = self._sourcePath(source)
         uri = (
             "https://api.github.com/repos/"
             "{owner}/{repository}/contents/{path}?ref={ref}"

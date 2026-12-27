@@ -406,9 +406,9 @@ def buildParser() -> argparse.ArgumentParser:
         choices = ("fail", "overwrite", "merge"), help = (
             "Behavior when the destination directory already exists "
             "and is non-empty. 'fail' raises an error, 'overwrite' "
-            "removes and recreates the destination, and 'merge' "
-            "extracts on top of the existing tree (overwrites on "
-            "conflict). Defaults to 'fail'."
+            "replaces the destination once the fetch succeeded, and "
+            "'merge' extracts on top of the existing tree (overwrites "
+            "on conflict). Defaults to 'fail'."
         )
     )
 

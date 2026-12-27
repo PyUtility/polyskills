@@ -10,18 +10,20 @@ deterministically in CI and locally behind a proxy.
 The cases lock in the guarantees added by the security hardening pass:
 TLS verification is forwarded (never silently disabled), crafted archive
 members cannot escape the destination directory, downloads and
-extraction are size-bounded, and tag pagination is capped.
+extraction are size-bounded, and tag pagination is capped. They also
+cover the two inputs that decide what is read and what is replaced: a
+``source`` keeps its dot folders and cannot start above the repository
+root, and an ``overwrite`` that fails leaves the old files in place.
 """
 
 import io
-import os
 import shutil
 import tarfile
 import tempfile
 import unittest
 
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 from unittest import mock
 
 from polyskills import cli
@@ -245,7 +247,10 @@ class TestArchiveExtractionSafety(unittest.TestCase):
 
         shutil.rmtree(self.staging, ignore_errors = True)
 
-    def _extract(self, payload : bytes, name : str = "skill") -> None:
+    def _extract(
+        self, payload : bytes, name : str = "skill",
+        source : str = "extensions/skills", exists : str = "fail"
+    ) -> None:
         """
         Drive :meth:`GithubManager.get` in ``extensions`` mode with the
         download mocked to stream ``payload``.
@@ -255,6 +260,12 @@ class TestArchiveExtractionSafety(unittest.TestCase):
 
         :type  name: str
         :param name: Extension (leaf directory) name to extract.
+
+        :type  source: str
+        :param source: Directory of the extension on the remote.
+
+        :type  exists: str
+        :param exists: Policy for a destination that is not empty.
         """
 
         with mock.patch.object(
@@ -263,8 +274,8 @@ class TestArchiveExtractionSafety(unittest.TestCase):
         ):
             GithubManager().get(
                 _REMOTE, mode = "extensions", name = name,
-                library = "skills", source = "extensions/skills",
-                destination = self.destination
+                library = "skills", source = source,
+                destination = self.destination, exists = exists
             )
 
     def test_happy_path_extracts_files(self) -> None:
@@ -347,6 +358,259 @@ class TestArchiveExtractionSafety(unittest.TestCase):
 
         with self.assertRaises(FileNotFoundError):
             self._extract(payload, name = "skill")
+
+    def test_dot_folder_source_is_extracted(self) -> None:
+        """
+        A ``./.claude/skills`` source must read the ``.claude`` folder
+        of the archive and not a ``claude`` folder beside it.
+        """
+
+        payload = _make_tarball({
+            "claude/skills/skill/SKILL.md": b"decoy",
+            ".claude/skills/skill/SKILL.md": b"wanted",
+        })
+
+        self._extract(payload, source = "./.claude/skills")
+
+        self.assertEqual(
+            (self.destination / "SKILL.md").read_bytes(), b"wanted"
+        )
+
+    def _occupy(self) -> None:
+        """Fill the destination with the files of an older version."""
+
+        (self.destination / "ref").mkdir(parents = True)
+        (self.destination / "SKILL.md").write_bytes(b"old")
+        (self.destination / "ref" / "old.md").write_bytes(b"old ref")
+
+    def _files(self) -> Dict[str, bytes]:
+        """
+        Read every file below the staging directory, so that a leftover
+        next to the destination shows up as well.
+
+        :rtype:   Dict[str, bytes]
+        :returns: Mapping of the POSIX path to the content of a file.
+        """
+
+        return {
+            path.relative_to(self.staging).as_posix(): path.read_bytes()
+            for path in self.staging.rglob("*") if path.is_file()
+        }
+
+    def test_overwrite_replaces_old_content(self) -> None:
+        """
+        A successful overwrite must leave the new files only, with
+        nothing of the old version and no working directory behind.
+        """
+
+        self._occupy()
+        self._extract(_make_tarball({
+            "extensions/skills/skill/SKILL.md": b"new",
+        }), exists = "overwrite")
+
+        self.assertEqual(self._files(), {"out/SKILL.md": b"new"})
+        self.assertEqual(
+            [path.name for path in self.staging.iterdir()], ["out"]
+        )
+
+    def test_overwrite_keeps_old_files_on_failed_download(self) -> None:
+        """
+        A connection that breaks during the download must raise and
+        leave every old file in place.
+        """
+
+        self._occupy()
+        before = self._files()
+        lost = sources_mod.requests.ConnectionError
+
+        with mock.patch.object(
+            _FakeStream, "iter_content",
+            side_effect = lost("connection lost")
+        ):
+            with self.assertRaises(lost):
+                self._extract(b"", exists = "overwrite")
+
+        self.assertEqual(self._files(), before)
+        self.assertEqual(
+            [path.name for path in self.staging.iterdir()], ["out"]
+        )
+
+    def test_overwrite_keeps_old_files_on_failed_extraction(self) -> None:
+        """
+        An unreadable archive, a missing extension, and a member that
+        is rejected after others were written must all leave every old
+        file in place.
+        """
+
+        skill = "extensions/skills/skill"
+        cases = {
+            "corrupt": (b"not an archive", tarfile.ReadError),
+            "missing": (
+                _make_tarball({"extensions/skills/other/SKILL.md": b"x"}),
+                FileNotFoundError
+            ),
+            "unsafe": (
+                _make_tarball({
+                    f"{skill}/SKILL.md": b"new",
+                    f"{skill}/../../../../escape.txt": b"pwned",
+                }),
+                ExtractionError
+            ),
+        }
+
+        self._occupy()
+        before = self._files()
+
+        for label, (payload, error) in cases.items():
+            with self.subTest(case = label):
+                with self.assertRaises(error):
+                    self._extract(payload, exists = "overwrite")
+
+                self.assertEqual(self._files(), before)
+                self.assertEqual(
+                    [path.name for path in self.staging.iterdir()],
+                    ["out"]
+                )
+
+    def test_overwrite_restores_old_files_on_failed_swap(self) -> None:
+        """
+        When the new content cannot be moved into place, the old
+        content, which was moved aside by then, must come back.
+        """
+
+        self._occupy()
+        before = self._files()
+
+        rename = Path.rename
+        moved : List[Path] = []
+
+        def fail_second(path : Path, target : Path) -> Path:
+            moved.append(path)
+            if len(moved) == 2:
+                raise PermissionError("target is locked")
+            return rename(path, target)
+
+        with mock.patch.object(Path, "rename", fail_second):
+            with self.assertRaises(PermissionError):
+                self._extract(_make_tarball({
+                    "extensions/skills/skill/SKILL.md": b"new",
+                }), exists = "overwrite")
+
+        self.assertEqual(len(moved), 3)
+        self.assertEqual(self._files(), before)
+        self.assertEqual(
+            [path.name for path in self.staging.iterdir()], ["out"]
+        )
+
+    def test_overwrite_refuses_symlinked_destination(self) -> None:
+        """
+        A destination that is a symbolic link must be refused before
+        any download, with the link and its target left as they are.
+        """
+
+        self._occupy()
+        target = self.staging / "target"
+        self.destination.rename(target)
+
+        try:
+            self.destination.symlink_to(target, target_is_directory = True)
+        except OSError as error:
+            self.skipTest(f"symbolic links are not available: {error}")
+
+        with self.assertRaises(ValidationError):
+            self._extract(_make_tarball({
+                "extensions/skills/skill/SKILL.md": b"new",
+            }), exists = "overwrite")
+
+        self.assertTrue(self.destination.is_symlink())
+        self.assertEqual((target / "SKILL.md").read_bytes(), b"old")
+
+
+class TestSourcePath(unittest.TestCase):
+    """
+    Offline tests for the ``source`` directory of a remote: how it is
+    written into the request, and which values are refused.
+    """
+
+    def _list(self, source : str) -> str:
+        """
+        List ``source`` with the network mocked and return the URL that
+        was requested.
+
+        :type  source: str
+        :param source: Directory to list on the remote.
+
+        :rtype:   str
+        :returns: The URL of the only request.
+        """
+
+        payload = [
+            {"name": "skill", "type": "dir"},
+            {"name": "README.md", "type": "file"},
+        ]
+        with mock.patch.object(
+            sources_mod.requests, "get",
+            return_value = _FakeResponse(payload = payload)
+        ) as fake_get:
+            names = GithubManager().get(
+                _REMOTE, mode = "list", source = source
+            )
+
+        self.assertEqual(names, ["skill"])
+        fake_get.assert_called_once()
+        return str(fake_get.call_args.args[0])
+
+    def test_list_keeps_dot_folder(self) -> None:
+        """
+        A dot folder must reach the request with its dot, written with
+        a leading ``./`` or without one.
+        """
+
+        for source in ("./.claude/skills", ".claude/skills"):
+            with self.subTest(source = source):
+                self.assertIn(
+                    "/contents/.claude/skills?", self._list(source)
+                )
+
+    def test_list_plain_and_root_sources(self) -> None:
+        """
+        Only a leading ``./`` and outer slashes are dropped, and ``.``
+        stands for the root of the repository.
+        """
+
+        cases = {
+            "./skills": "/contents/skills?",
+            "skills/": "/contents/skills?",
+            ".": "/contents/?",
+            "./": "/contents/?",
+        }
+        for source, expected in cases.items():
+            with self.subTest(source = source):
+                self.assertIn(expected, self._list(source))
+
+    def test_parent_source_is_rejected(self) -> None:
+        """
+        A source above the repository root must raise
+        :class:`ValidationError` in both modes, before any request and
+        before the destination is created.
+        """
+
+        with tempfile.TemporaryDirectory() as staging:
+            destination = Path(staging) / "out"
+            for source in ("../x", "./../x", ".."):
+                for mode in ("extensions", "list"):
+                    with self.subTest(source = source, mode = mode), \
+                            mock.patch.object(
+                                sources_mod.requests, "get"
+                            ) as fake_get:
+                        with self.assertRaises(ValidationError):
+                            GithubManager().get(
+                                _REMOTE, mode = mode, name = "skill",
+                                source = source,
+                                destination = destination
+                            )
+                        fake_get.assert_not_called()
+                        self.assertFalse(destination.exists())
 
 
 if __name__ == "__main__":

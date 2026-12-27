@@ -165,7 +165,7 @@ $ polyskills manager https://github.com/PyUtility/polyskills \
 The `--exists` flag controls behavior when the destination directory already exists and is non-empty:
 
   * 🛑 `fail` (default) - raise `FileExistsError`, leave the destination untouched.
-  * 🧹 `overwrite` - remove the destination tree and re-extract from scratch.
+  * 🧹 `overwrite` - fetch first, then replace the destination tree; a failed fetch leaves the old files in place.
   * 🛠 `merge` - extract on top of the existing tree, overwriting on conflict.
 
 ### Authentication and Pagination

@@ -33,8 +33,12 @@ A `manager` call passes through four layers, each with one job:
 
   * `--source` defaults to `./<library>` and `--destination` to `./<library>/<name>`. Both expand `~` and environment
     variables, so `--destination ~/.claude/skills/<name>` works on every system.
+  * `--source` is relative to the root of the remote repository. It can name a dot folder, such as `./.claude/skills`,
+    and one that starts with `../` raises `ValidationError` before any request.
   * `--exists` decides what happens to a destination that is not empty: `fail` (the default) raises, `overwrite`
-    removes it first, and `merge` extracts on top of it.
+    replaces it, and `merge` extracts on top of it.
+  * `overwrite` extracts into a `.polyskills-*` directory next to the destination and swaps the two by renaming, so a
+    failed fetch leaves the old files in place. It refuses a destination that is a symbolic link.
   * `--version` defaults to `master` and also takes a tag or a commit SHA.
   * The token comes from `POLYSKILLS_REMOTE_TOKEN` first, then from `--token`.
 
